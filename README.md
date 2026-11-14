@@ -138,7 +138,7 @@ sus JSON/tablas/gráficos; `.gitignore` excluye datasets, pickles y bundles MLfl
 Los logs de Airflow, PostgreSQL y MLflow persisten en volúmenes. `docker compose down` los conserva;
 **no usar `down -v` si quieren conservar experimentos**.
 
-No se incluyen resultados del curso ni capturas fabricadas. Ver [VALIDACION.md](VALIDACION.md) para
+No se incluyen resultados del curso ni capturas fabricadas. Ver [docs/validacion.md](docs/validacion.md) para
 el alcance exacto de las pruebas realizadas y [docs/decisiones_diseno.md](docs/decisiones_diseno.md).
 
 ### Corrida final (10 % de muestra, 15 trials) — `auto-bde95c04df4aa4894f91`
@@ -200,7 +200,7 @@ Detalle y limitaciones: [docs/evidencia_idempotencia.md](docs/evidencia_idempote
 
 El DAG `automl_inference_pipeline` puntúa un mes por ejecución con el campeón registrado (alias `champion`), sin reentrenar.
 
-Detalle de las tareas y de las salidas: [`docs/INFERENCIA_KIM.md`](docs/INFERENCIA_KIM.md).
+Detalle de las tareas y de las salidas: [`docs/inferencia_mensual.md`](docs/inferencia_mensual.md).
 
 ```bash
 docker compose up -d
@@ -217,7 +217,7 @@ Las validaciones se ejecutan durante el posprocesamiento y detienen la generaci�
 
 Se ejecutaron 15 pruebas automatizadas, todas satisfactorias, incluyendo una prueba que comprueba el rechazo de un TLV incorrecto.
 
-Documentación y evidencias: [Validación de inferencia P3](docs/VALIDACION_INFERENCIA_P3.md).
+Documentación y evidencias: [Validación de inferencia P3](docs/validacion_inferencia_p3.md).
 
 ### Clientes por grupo de ejecución y mes
 
@@ -238,6 +238,39 @@ Clientes puntuados por grupo (1 = 5 % de mayor puntuación TLV, 10 = 3,5 % de me
 | **Total** | **244 666** | **240 726** | **263 753** | **317 378** |
 
 
+## Monitoreo mensual (P3)
+
+El DAG `automl_monitoring_pipeline` (centralizado, D11) se dispara después de la inferencia de cada mes y no la bloquea. Mide tres dimensiones contra la referencia p6 (D10): **datos** (PSI/KL por variable), **calidad predictiva sin target** (PSI/KL del score, deciles, grupos de ejecución con cortes TLV de la referencia y matriz de transición de deciles) y **tecnológica** (filas, rango de `p_fecinformacion`, tiempos, CPU y RAM). Cada dimensión tiene su semáforo y plan de acción (D12). Los cortes de la referencia quedan en `data/output/inference/referencia_cortes.json`.
+
+```bash
+docker compose exec airflow-scheduler airflow dags trigger automl_monitoring_pipeline --conf '{"mes": "p7"}'   # luego p8, p9 y p10
+python scripts/graficos_monitoreo.py   # regenera docs/img/psi_*.png desde los reportes
+```
+
+Reporte por corrida: `data/output/inference/<mes>/<corrida>/monitoring_report.json`. Los cuatro reportes entregados están en `docs/evidencias/monitoreo_p3/reports/`. Decisiones: [docs/decisiones_diseno.md](docs/decisiones_diseno.md) (D10–D14).
+
+### Simulación p7–p10
+
+Clientes por grupo de ejecución: ver la tabla "Clientes por grupo de ejecución y mes" más arriba.
+
+| Mes | Clientes puntuados | PSI del score | Variables en alerta (alta / moderada) | Estado general |
+|---|---:|---:|---|---|
+| p7 | 244 666 | 0.0027 | 0 / 2 | moderado |
+| p8 | 240 726 | 0.0092 | 1 / 2 | alto |
+| p9 | 263 753 | 0.0191 | 3 / 2 | alto |
+| p10 | 317 378 | 0.0379 | 3 / 1 | alto |
+
+![PSI del score](docs/img/psi_score_evolucion.png)
+![PSI de las variables más inestables](docs/img/psi_variables_inestables.png)
+
+Runs de monitoreo p7–p10 en el gestor de experimentos (PSI y KL del score por mes):
+
+![MLflow: runs de monitoreo p7-p10](docs/img/mlflow_evidencia_monitoring.png)
+
+**¿En qué mes y variables empieza a moverse la población?** En p7 ya hay movimiento moderado en `senthtml_1m` (PSI 0.127) y `ctd_camptototrcnl06m` (0.123). En p8 aparece la primera alerta alta (`ctd_sms_received`, 0.283). En p9 y p10 el cambio es fuerte: `ctd_camptototrcnl06m` (1.39 y 2.25), `senthtml_1m` (0.45 y 1.95) y `grp_campecs06m` (0.34 y 0.26). Todo apunta a variables de campañas y mensajes recibidos; el score casi no se mueve (PSI máximo 0.038, estable).
+
+**¿El monitoreo anticipa la caída del backtesting?** Solo en parte. En el backtesting del parcial el AUC de catb va de 0.8285 (p7, decay 3.1 %) a 0.8539 (p10) frente a 0.8554 de referencia, sin alerta de decay (umbral 10 %). El mes más bajo es p7, y ahí el monitoreo marca solo drift moderado; en p9–p10 el drift de entradas es alto pero el AUC se recupera. Es decir, el drift de datos no se tradujo en pérdida de desempeño: sirve como señal temprana de cambio de población, no como predictor de AUC. Confirmarlo exige el target (S13).
+
 ## Pruebas
 
 ```powershell
@@ -247,7 +280,7 @@ python tests/test_contratos.py
 
 La integración crea datos temporales sintéticos, prueba los nueve modelos, ambos modos, backtesting
 sin fit, artefactos, reejecución, registro y protección ante cambios de datos. Requiere dependencias locales
-completas o un entorno de pruebas con servidor MLflow. Ver límites de plataforma en VALIDACION.md.
+completas o un entorno de pruebas con servidor MLflow. Ver límites de plataforma en docs/validacion.md.
 
 ## Git y entrega
 
@@ -256,3 +289,5 @@ Tag `v3.0-parcial` solo después de validar. El repo sigue privado, con acceso d
 La entrega es la URL del mismo repo P2, no este ZIP. Este paquete no incluye ni inventa historial Git.
 
 Los notebooks heredados son material de P2; el reporte de P3 se consulta en data/output/runs/<clave>/report.md.
+
+La entrega de la P3 es por push a `main` (último commit antes del sábado 14/11 9:00 a.m.); la URL y el hash se registran en el aula virtual.
