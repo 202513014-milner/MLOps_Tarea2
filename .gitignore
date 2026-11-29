@@ -26,5 +26,12 @@ data/output/runs/*/prepare_data/dataset.joblib
 # MLflow model bundles are stored by the tracking server, not Git.
 **/mlflow_model/
 
-# Resultados generados; evidencias seleccionadas en docs/
-data/output/
+# Resultados generados: solo se versionan los agregados de cada mes (nunca scores por cliente)
+data/output/**
+!data/output/**/
+!data/output/inference/referencia_cortes.json
+!data/output/inference/linea_base_tecnica.json
+!data/output/inference/*/*/monitoring_report.json
+!data/output/inference/*/*/resumen_grupos.csv
+!data/output/inference/*/*/compute_logs.json
+!data/output/inference/*/*/inference_context.json

@@ -130,3 +130,37 @@ def nivel_alerta(valor, moderado=0.10, alto=0.25):
     if valor >= moderado:
         return "moderado"
     return "estable"
+
+
+def conteos_por_cortes(valores, cortes):
+    """Cuenta valores por intervalo definido por `cortes` (len(cortes)+1 intervalos, sin nulos)."""
+    x = pd.to_numeric(pd.Series(valores), errors="coerce").dropna().to_numpy(dtype=float)
+    codigos = np.searchsorted(np.asarray(cortes, dtype=float), x, side="right")
+    return np.bincount(codigos, minlength=len(cortes) + 1)
+
+
+def cortes_cuantiles(valores, cuantiles):
+    """Cortes internos por cuantiles de la referencia (se guardan para medir todos los meses igual)."""
+    x = pd.to_numeric(pd.Series(valores), errors="coerce").dropna().to_numpy(dtype=float)
+    return [float(c) for c in np.quantile(x, list(cuantiles))]
+
+
+def matriz_transicion(decil_previo, decil_actual, n=10):
+    """Matriz n x n (filas = decil previo, columnas = decil actual) en proporciones por fila.
+
+    Devuelve tambien la persistencia (proporcion en la diagonal) y el salto medio absoluto de decil.
+    """
+    a = np.asarray(decil_previo, dtype=int)
+    b = np.asarray(decil_actual, dtype=int)
+    cuentas = np.zeros((n, n))
+    np.add.at(cuentas, (a, b), 1)
+    filas = cuentas.sum(axis=1, keepdims=True)
+    prop = np.divide(cuentas, filas, out=np.zeros_like(cuentas), where=filas > 0)
+    total = cuentas.sum()
+    return {
+        "clientes_comunes": int(total),
+        "persistencia_diagonal": float(np.trace(cuentas) / total) if total else None,
+        "salto_medio_decil": float(np.abs(a - b).mean()) if len(a) else None,
+        "matriz": prop.round(4).tolist(),
+    }
+

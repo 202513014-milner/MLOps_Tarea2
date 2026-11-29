@@ -1,8 +1,8 @@
-# Inferencia mensual P3 (parte de Kim)
+# Inferencia mensual P3
 
-Rama `p3-inferencia`, creada desde `refactor/limpieza-p3`. Incluye **solo** la inferencia mensual de p7 a p10,
-el cálculo del TLV, la asignación de grupos de ejecución y el DAG de inferencia. El monitoreo (Milner) y las
-validaciones de resultados (Rosabel) van en sus propias ramas.
+Inferencia mensual de p7 a p10 con el campeón registrado: cálculo del TLV, asignación de grupos de ejecución y DAG de inferencia.
+Al terminar, el DAG dispara el monitoreo (`disparar_monitoreo`). Las validaciones de resultados están en
+[VALIDACION_INFERENCIA_P3.md](VALIDACION_INFERENCIA_P3.md) y el monitoreo en [resultados_monitoreo.md](resultados_monitoreo.md).
 
 ## Qué agrega
 
@@ -12,7 +12,7 @@ validaciones de resultados (Rosabel) van en sus propias ramas.
 | `src/posprocessing.py` | `puntuar` (TLV) y `grupos_mes` (grupo de ejecución 1-10). |
 | `dags/inference_dag.py` | DAG `automl_inference_pipeline`, un mes por ejecución. |
 | `config/config.yaml` | Secciones `inference` y `postprocessing`. |
-| `tests/test_inferencia.py` | 8 pruebas sin Docker, Airflow ni MLflow (champion falso). |
+| `tests/test_inferencia.py` | Pruebas sin Docker, Airflow ni MLflow (champion falso). |
 
 ## Cómo correrlo
 
@@ -34,6 +34,7 @@ python -m pytest tests/test_inferencia.py
 3. **generar_scores**: `predict_proba` del estimador; falla si algún score no es finito o sale de [0, 1].
 4. **posprocesar**: calcula TLV y grupo de ejecución.
 5. **registrar_inferencia**: run de MLflow (experimento `<exp>-inference`) con tags de modelo, mes y datos.
+6. **disparar_monitoreo**: lanza `automl_monitoring_pipeline` sin esperar su resultado.
 
 TLV = `prob × prob_value_contact × ln(monto + 1) × prob_frescura`, con `prob_frescura` según `grp_campecs06m`
 (`postprocessing.freshness_prob`). Nulos de contacto se rellenan con `contact_fill`; monto nulo cuenta como 0.
@@ -52,12 +53,7 @@ sección `postprocessing`: la misma entrada, modelo y configuración reutilizan 
 
 Convención: `grupo_ejec_tlv` 1 = 5 % de mayor TLV y 10 = 3,5 % de menor TLV (cortes `postprocessing.dist_ge`).
 
-## Fuera de esta rama
+## Ejecución real y límites
 
-- Monitoreo (incluidos los deciles del score con cortes fijos de la referencia), PSI/KL, drift, alertas y DAG de monitoreo: rama de Milner. Necesita su propia sección `monitoring` en la config.
-- Validaciones de probabilidades, TLV, deciles, integridad e idempotencia sobre estas salidas: rama de Rosabel.
-
-## Límites
-
-Las pruebas usan un champion falso y datos sintéticos. No se ejecutó el DAG en Airflow real (se comprobó su estructura con
-un Airflow simulado) ni se corrió con el champion CatBoost registrado ni con los CSV reales p7 a p10.
+p7 a p10 se ejecutaron en Airflow (Docker) con el champion CatBoost registrado (versión 1) y los CSV del curso, con
+inferencia y monitoreo en éxito. Las pruebas automatizadas usan un champion falso y datos sintéticos.

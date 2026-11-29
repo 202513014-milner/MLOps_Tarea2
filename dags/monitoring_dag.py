@@ -13,6 +13,7 @@ MON = CFG.get("monitoring", {})
 
 
 def _monitorear(dag_run, **_):
+    """Monitorea la inferencia del mes recibido por --conf (opcional: key e inference_run_id)."""
     conf = dag_run.conf or {}
     mes = conf.get("mes")
 

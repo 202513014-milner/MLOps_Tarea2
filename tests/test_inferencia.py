@@ -88,9 +88,9 @@ def test_flujo_mensual_genera_salidas_completas(entorno):
     assert set(s['grupo_ejec_tlv']) == set(range(1, 11))
     assert pd.read_csv(d / 'resumen_grupos.csv')['clientes'].sum() == 3000
     assert 'target' not in pd.read_pickle(d / 'datos.pkl') and ctx['target_descartado'] is True   # el target nunca llega al scoring
-    assert set(json.loads((d / 'compute_logs.json').read_text())) == {'cargar_datos', 'preprocesar_datos', 'generar_scores', 'posprocesar'}
+    assert set(json.loads((d / 'compute_logs.json').read_text())) == {'cargar_datos', 'preprocesar_datos', 'generar_scores', 'posprocesar', 'registrar_inferencia'}
     assert json.loads((d / 'inference_context.json').read_text())['inference_run_id'] == ctx['inference_run_id']
-    assert runs == [('inference', ctx['key'])]
+    assert runs == [('inference', ctx['key'])] * 2   # el segundo registro agrega el tiempo de la propia tarea al mismo run
 
 
 def test_p7_a_p10_cada_mes_en_su_carpeta(entorno):
