@@ -1,3 +1,5 @@
+#Considerar distintos PSI: ultimo mes, tres ultimos meses para poder monitorear
+#Complementar con matrices de transicion
 input_dir: data/input
 output_dir: data/output
 random_seed: 42
@@ -295,12 +297,26 @@ monitoring:
   bins: 10
   max_categories: 20
   epsilon: 1.0e-6
-  psi:
+  psi:  # hasta 0.10 normal, 0.10, 0.25
     warn: 0.10
     alarm: 0.25
   kl:
     warn: 0.10
     alarm: 0.25
+  shap: {enabled: true, sample_size: 5000, top: 10}  # TreeSHAP de CatBoost, informativo
+  ks: {warn: 0.05, alarm: 0.10}       # extra: estadistico D de Kolmogorov-Smirnov (informativo)
+  preprocesadas: true                 # extra: PSI tambien despues del preprocesamiento
+  tecnologica:                        # preliminar: sin historico para calibrar
+    tiempo_ratio: {warn: 1.5, alarm: 2.0}   # vs linea base (primer mes)
+    ram_ratio: {warn: 1.5, alarm: 2.0}
+    cpu_fraction: {warn: 0.70, alarm: 0.90} # nucleos usados / disponibles
+  score_bins: 10                      # deciles del score
+  reference_artifact: referencia_cortes.json   # cortes de la referencia, bajo output/inference/
+  volume_deviation: {warn: 0.25, alarm: 0.50}  # |filas/filas_referencia - 1|
+  plan_accion:
+    estable: "Entregar scores y registrar el mes. Responsable: operacion del pipeline. Plazo: cierre mensual."
+    moderado: "Entregar scores con nota. Area de datos revisa primero las variables con mayor peso SHAP x PSI antes del siguiente mes. No se reentrena."
+    alto: "Entregar scores marcados en revision. Area de datos y responsable del modelo revisan en 2 dias habiles fuente, nulos y definiciones; si es error de datos, corregir y repetir el mes; si es cambio de poblacion, mantener en observacion hasta tener target. No se reentrena."
 
 # ---------------- Práctica 3: inferencia mensual y posprocesamiento (TLV y grupos de ejecución) ----------------
 inference:
@@ -318,7 +334,9 @@ inference:
 postprocessing:
   amount_col: monto
   contact_col: prob_value_contact
-  contact_fill: 1.0e-06
+  contact_fill: 1.0e-06 #variable si es que es 0
   freshness_col: grp_campecs06m
   freshness_prob: {G1: 0.066, G2: 0.028, G3: 0.022, G4: 0.008, default: 0.004}
   dist_ge: [0, 0.035, 0.087, 0.237, 0.393, 0.529, 0.664, 0.787, 0.862, 0.95, 1.0]
+
+#Se puede incluir PSI con deep learning

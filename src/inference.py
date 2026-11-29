@@ -217,7 +217,12 @@ def registrar_inferencia(cfg, ctx):
     logs = compute_logs(d)
     tags = {k: ctx[k] for k in ('mes', 'model_name', 'model_version', 'data_hash', 'n_clientes')}
     metricas = {'n_clientes': ctx['n_clientes'], 'score_medio': np.load(d / 'scores.npy').mean(), **{f'{t}_seg': v['wall_seconds'] for t, v in logs.items()}}
-    rid = registrar_run(cfg, 'inference', ctx['key'], f"inferencia_{ctx['mes']}", tags, metricas, [d / 'resumen_grupos.csv', d / 'compute_logs.json'])
+    with medir(d, 'registrar_inferencia'):
+        rid = registrar_run(cfg, 'inference', ctx['key'], f"inferencia_{ctx['mes']}", tags, metricas, [d / 'resumen_grupos.csv', d / 'compute_logs.json'])
+    # La tarea se mide a si misma: su tiempo se agrega al run una vez terminada.
+    logs = compute_logs(d)
+    registrar_run(cfg, 'inference', ctx['key'], f"inferencia_{ctx['mes']}", tags,
+                  {'registrar_inferencia_seg': logs['registrar_inferencia']['wall_seconds']}, [d / 'compute_logs.json'])
     ctx = {**ctx, 'inference_run_id': rid}
     (d / 'inference_context.json').write_text(json.dumps(ctx))  # punto de entrega: lo lee quien monitorea o valida el mes
     return ctx

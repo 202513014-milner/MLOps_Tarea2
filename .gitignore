@@ -1,8 +1,6 @@
 # datos y credenciales (nunca al repositorio)
-# Ignorar las corridas excepto la seleccionada al 10%
-/data/output/runs/*
-!/data/output/runs/auto-39583d620951b9bf7e2d/
-data/input/
+data/input/*
+!data/input/README.txt
 .env
 .env.*
 !.env.example
@@ -17,14 +15,11 @@ __pycache__/
 *.pyc
 .venv/
 .hash_cache.json
-# data/output/ SÍ se versiona (evidencia de al menos una corrida completa); solo se excluye lo pesado y regenerable
-data/output/runs/*/prepare_data/dataset.joblib
-
 *.pkl
 *.joblib
 *.lock
 # MLflow model bundles are stored by the tracking server, not Git.
 **/mlflow_model/
 
-# Resultados generados; evidencias seleccionadas en docs/
+# Nada de data/ en el repositorio (solo el README de entrada); las evidencias van en docs/
 data/output/

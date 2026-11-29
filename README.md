@@ -138,7 +138,7 @@ sus JSON/tablas/gráficos; `.gitignore` excluye datasets, pickles y bundles MLfl
 Los logs de Airflow, PostgreSQL y MLflow persisten en volúmenes. `docker compose down` los conserva;
 **no usar `down -v` si quieren conservar experimentos**.
 
-No se incluyen resultados del curso ni capturas fabricadas. Ver [VALIDACION.md](VALIDACION.md) para
+No se incluyen resultados del curso ni capturas fabricadas. Ver [docs/validacion.md](docs/validacion.md) para
 el alcance exacto de las pruebas realizadas y [docs/decisiones_diseno.md](docs/decisiones_diseno.md).
 
 ### Corrida final (10 % de muestra, 15 trials) — `auto-bde95c04df4aa4894f91`
@@ -200,7 +200,7 @@ Detalle y limitaciones: [docs/evidencia_idempotencia.md](docs/evidencia_idempote
 
 El DAG `automl_inference_pipeline` puntúa un mes por ejecución con el campeón registrado (alias `champion`), sin reentrenar.
 
-Detalle de las tareas y de las salidas: [`docs/INFERENCIA_KIM.md`](docs/INFERENCIA_KIM.md).
+Detalle de las tareas y de las salidas: [`docs/inferencia_mensual.md`](docs/inferencia_mensual.md).
 
 ```bash
 docker compose up -d
@@ -238,6 +238,86 @@ Clientes puntuados por grupo (1 = 5 % de mayor puntuación TLV, 10 = 3,5 % de me
 | **Total** | **244 666** | **240 726** | **263 753** | **317 378** |
 
 
+## Monitoreo mensual (P3)
+
+### Cambios de esta versión
+
+| Cambio | Dónde |
+|---|---|
+| La inferencia dispara el monitoreo (`disparar_monitoreo`) | `dags/inference_dag.py` |
+| Semáforo por dimensión: datos, calidad predictiva (score, deciles, grupos, transición) y tecnológica (tiempo, RAM, CPU, fechas, volumen) | `src/monitoring_p3.py`, `src/monitoring_extras.py` |
+| PSI/KL por variable y métricas tecnológicas registrados en MLflow | `src/monitoring_p3.py` |
+| SHAP y PSI ponderado por contribución | `src/explicabilidad.py` |
+| KS junto al PSI y drift en variables preprocesadas | `src/monitoring_extras.py` |
+| Tiempo de `registrar_inferencia` incluido en los compute logs | `src/inference.py` |
+| Plan de acción por nivel (preliminar) | `docs/plan_de_accion.md`, `config/config.yaml` |
+| Resumen y gráficos de p7–p10 | `scripts/resumen_monitoreo.py`, `scripts/graficos_monitoreo.py` |
+
+El campeón no cambia ni se reentrena. Umbrales en `config/config.yaml` (sección `monitoring`); los de KS y tecnológicos son iniciales, sin histórico para calibrarlos.
+
+### Ejecución
+
+El DAG `automl_monitoring_pipeline` (centralizado, D11) lo dispara automáticamente la inferencia de cada mes y no la bloquea. Mide tres dimensiones contra la referencia p6 (D10): **datos** (PSI/KL por variable), **calidad predictiva sin target** (PSI/KL del score, deciles, grupos de ejecución con cortes TLV de la referencia y matriz de transición de deciles) y **tecnológica** (filas, rango de `p_fecinformacion`, tiempos, CPU y RAM). Cada dimensión tiene su semáforo y plan de acción (D12). Los cortes de la referencia quedan en `data/output/inference/referencia_cortes.json`.
+
+```bash
+# El campeón vive en el volumen de MLflow del proyecto Docker donde se entrenó: usar el mismo -p <proyecto> (ver `docker volume ls`).
+# El monitoreo se dispara solo. Para repetir un mes a mano:
+docker compose exec airflow-scheduler airflow dags trigger automl_monitoring_pipeline --conf '{"mes": "p7"}'
+python scripts/resumen_monitoreo.py    # copia los reportes y genera docs/resultados_monitoreo.md
+python scripts/graficos_monitoreo.py   # regenera los gráficos de PSI y SHAP
+python -m pytest tests/test_inferencia.py tests/test_inferencia_p3.py tests/test_monitoring_p3.py tests/test_data_quality.py
+```
+
+Reporte por corrida: `data/output/inference/<mes>/<corrida>/monitoring_report.json`. Los cuatro reportes entregados están en `docs/evidencias/monitoreo_p3/reports/`. Decisiones: [docs/decisiones_diseno.md](docs/decisiones_diseno.md) (D10–D14).
+
+### Explicabilidad (SHAP)
+
+Cada reporte incluye `explicabilidad`: importancia SHAP por variable, las alertas prioritarias (en alerta y entre las 10 más importantes) y el PSI ponderado por contribución (suma de peso SHAP × PSI) con su ranking. No modifica el semáforo.
+
+### Plan de acción, extras y resultados
+
+- Plan de acción (preliminar): [docs/plan_de_accion.md](docs/plan_de_accion.md).
+- KS junto al PSI y drift en variables preprocesadas: secciones `ks` y `datos_preprocesados` de cada reporte.
+- Resultados de p7–p10: [docs/resultados_monitoreo.md](docs/resultados_monitoreo.md) (se regenera con `python scripts/resumen_monitoreo.py`).
+
+### Simulación p7–p10
+
+Clientes por grupo de ejecución: ver la tabla "Clientes por grupo de ejecución y mes" más arriba.
+
+| Mes | Clientes puntuados | PSI del score | Variables en alerta (alta / moderada) | Estado general |
+|---|---:|---:|---|---|
+| p7 | 244 666 | 0.0027 | 0 / 2 | moderado |
+| p8 | 240 726 | 0.0092 | 1 / 2 | alto |
+| p9 | 263 753 | 0.0191 | 3 / 2 | alto |
+| p10 | 317 378 | 0.0379 | 3 / 1 | alto |
+
+![PSI del score](docs/img/psi_score_evolucion.png)
+![PSI de las variables más inestables](docs/img/psi_variables_inestables.png)
+
+Runs de monitoreo p7–p10 en el experimento `automl-venta-financiera` (filtro `tags.etapa = 'monitoring'`). Conservan su fecha de creación porque el pipeline reutiliza el run de cada corrida; el experimento `-monitoring` es historial de la versión anterior.
+
+![MLflow: runs de monitoreo p7-p10](docs/img/mlflow_evidencia_monitoring.png)
+
+Inferencia: la última tarea dispara el monitoreo.
+
+![Airflow: DAG de inferencia](docs/img/airflow_inferencia_p3.png)
+
+Monitoreo: corridas en éxito.
+
+![Airflow: DAG de monitoreo](docs/img/airflow_monitoreo_p3.png)
+
+**¿En qué mes y variables empieza a moverse la población?** En p7 ya hay movimiento moderado en `senthtml_1m` (PSI 0.127) y `ctd_camptototrcnl06m` (0.123). En p8 aparece la primera alerta alta (`ctd_sms_received`, 0.283). En p9 y p10 el cambio es fuerte: `ctd_camptototrcnl06m` (1.39 y 2.25), `senthtml_1m` (0.45 y 1.95) y `grp_campecs06m` (0.34 y 0.26); en p10 se suma `mnt_ptm` con alerta moderada (0.197). Casi todo apunta a variables de campañas y mensajes recibidos; el score casi no se mueve (PSI máximo 0.038, estable).
+
+**¿El monitoreo anticipa la caída del backtesting?** Solo en parte. En el backtesting del parcial el AUC de catb va de 0.8285 (p7, decay 3.1 %) a 0.8539 (p10) frente a 0.8554 de referencia, sin alerta de decay (umbral 10 %). El mes más bajo es p7, y ahí el monitoreo marca solo drift moderado; en p9–p10 el drift de entradas es alto pero el AUC se recupera. Es decir, el drift de datos no se tradujo en pérdida de desempeño: sirve como señal temprana de cambio de población, no como predictor de AUC. Confirmarlo exige el target (S13).
+
+**Semáforo por dimensión.** Datos: moderado en p7 y alto de p8 a p10. Calidad predictiva: estable los cuatro meses (PSI de grupos de ejecución de 0.002 a 0.096, cerca del umbral 0.10 en p10; la permanencia en el mismo decil baja de 56.6 % a 49.5 %). Tecnológica: estable de p7 a p9 y moderada en p10 porque el volumen supera en 34 % al de la referencia; tiempo y RAM no generan alerta. Resumen completo: [docs/resultados_monitoreo.md](docs/resultados_monitoreo.md).
+
+**SHAP.** El PSI ponderado por contribución sube de 0.005 (p7) a 0.019, 0.062 y 0.078 (p10). Alertas prioritarias: `ctd_sms_received` en p8; `grp_campecs06m`, `ctd_sms_received` y `ctd_camptot06m` en p9; `grp_campecs06m` y `mnt_ptm` en p10. Es informativo y no cambia el semáforo.
+
+![SHAP: importancia y drift](docs/img/shap_importancia_drift.png)
+
+**KS y datos preprocesados (informativos).** Toda variable numérica que alerta por PSI también alerta por KS; KS señala además otras, sobre todo en p9 y p10, con sus umbrales sin calibrar. En las columnas preprocesadas aparecen en p9 `ctd_campecsm01`, `max_campecs06m` y `ctd_camptotm01`, que no alertaban en la entrada.
+
 ## Pruebas
 
 ```powershell
@@ -247,7 +327,7 @@ python tests/test_contratos.py
 
 La integración crea datos temporales sintéticos, prueba los nueve modelos, ambos modos, backtesting
 sin fit, artefactos, reejecución, registro y protección ante cambios de datos. Requiere dependencias locales
-completas o un entorno de pruebas con servidor MLflow. Ver límites de plataforma en VALIDACION.md.
+completas o un entorno de pruebas con servidor MLflow. Ver límites de plataforma en docs/validacion.md.
 
 ## Git y entrega
 
@@ -256,3 +336,5 @@ Tag `v3.0-parcial` solo después de validar. El repo sigue privado, con acceso d
 La entrega es la URL del mismo repo P2, no este ZIP. Este paquete no incluye ni inventa historial Git.
 
 Los notebooks heredados son material de P2; el reporte de P3 se consulta en data/output/runs/<clave>/report.md.
+
+La entrega de la P3 es por push a `main` (último commit antes del sábado 14/11 9:00 a.m.); la URL y el hash se registran en el aula virtual.

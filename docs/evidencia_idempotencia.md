@@ -40,7 +40,7 @@ mismo experimento.
   cada tarea recalcula el hash de los ~1.1 GB de CSV al verificar la identidad de la corrida; no se midió.
 - No se probaron aquí la reanudación tras una tarea incompleta ni el rechazo de una etiqueta manual incompatible con
   datos o configuración distintos; esos casos los cubre `tests/test_integracion.py` con datos sintéticos
-  (`VALIDACION.md`).
+  (`docs/validacion.md`).
 
 ## Capturas
 
