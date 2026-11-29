@@ -1,0 +1,2603 @@
+{
+  "mes": "p8",
+  "key": "388c61c21e78",
+  "fecha_monitoreo_utc": "2026-11-29T02:10:18.216680+00:00",
+  "estado_general": "alto",
+  "semaforo": {
+    "datos": "alto",
+    "calidad_predictiva": "estable",
+    "tecnologica": "estable"
+  },
+  "plan_accion": "Entregar scores marcados en revision. Area de datos y responsable del modelo revisan en 2 dias habiles fuente, nulos y definiciones; si es error de datos, corregir y repetir el mes; si es cambio de poblacion, mantener en observacion hasta tener target. No se reentrena.",
+  "reentrena_modelo": false,
+  "model_name": "automl-venta-financiera",
+  "model_version": "1",
+  "inference_run_id": "b2feb61dbda44d4491f496fef4330b74",
+  "referencias": [
+    "p6_extrac.csv"
+  ],
+  "filas_referencia": 236914,
+  "filas_actuales": 240726,
+  "variables_predictoras": {
+    "monto": {
+      "psi": 0.014934262206908326,
+      "kl": 0.007300813075724484,
+      "distribucion_actual": [
+        22661,
+        22270,
+        23038,
+        25874,
+        21299,
+        23838,
+        22647,
+        26486,
+        31890,
+        20723,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "grp_campecs06m": {
+      "psi": 0.021604974252129372,
+      "kl": 0.010477564424925754,
+      "distribucion_actual": [
+        99448.0,
+        53389.0,
+        56908.0,
+        21095.0,
+        9886.0,
+        0.0,
+        0.0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "tea": {
+      "psi": 0.003493467212658894,
+      "kl": 0.0017634448691711685,
+      "distribucion_actual": [
+        3005,
+        39326,
+        39663,
+        31142,
+        32556,
+        11662,
+        24022,
+        59350,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "ingreso_neto": {
+      "psi": 0.0359614513232372,
+      "kl": 0.01682965708187172,
+      "distribucion_actual": [
+        39021,
+        21748,
+        21872,
+        22002,
+        22807,
+        22829,
+        23450,
+        23640,
+        22805,
+        20552,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "mnt_ptm": {
+      "psi": 0.00529104887749605,
+      "kl": 0.002604498795535485,
+      "distribucion_actual": [
+        137857,
+        23545,
+        23814,
+        27920,
+        27590,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "ent_1erlntcrallsfm01": {
+      "psi": 0.001924876702741323,
+      "kl": 0.0008735632216987617,
+      "distribucion_actual": [
+        152350.0,
+        22652.0,
+        14761.0,
+        13157.0,
+        10570.0,
+        7775.0,
+        7827.0,
+        5881.0,
+        2148.0,
+        1744.0,
+        1236.0,
+        437.0,
+        64.0,
+        12.0,
+        0.0,
+        112.0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "sldvig_tcrsrcf": {
+      "psi": 0.0002658730106901256,
+      "kl": 0.00013243334273005684,
+      "distribucion_actual": [
+        11277,
+        10784,
+        10698,
+        10668,
+        10748,
+        10621,
+        10429,
+        10467,
+        10228,
+        10628,
+        134178
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "ant_ultprdallsf": {
+      "psi": 0.014927855661917174,
+      "kl": 0.00751852402334366,
+      "distribucion_actual": [
+        14246,
+        25261,
+        24633,
+        21872,
+        24791,
+        28221,
+        31148,
+        21116,
+        24493,
+        24932,
+        13
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "nro_configuracion_6m": {
+      "psi": 0.0015204924713493827,
+      "kl": 0.0007563786343551294,
+      "distribucion_actual": [
+        69847,
+        32881,
+        19873,
+        17147,
+        19413,
+        19739,
+        61826
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "nro_transfer_6m": {
+      "psi": 0.0029658786507520477,
+      "kl": 0.0014574875935893152,
+      "distribucion_actual": [
+        50975,
+        17418,
+        17108,
+        17790,
+        18235,
+        17849,
+        18770,
+        20755,
+        61826
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "nro_producto_6m": {
+      "psi": 0.0012023153379719378,
+      "kl": 0.000601023481264229,
+      "distribucion_actual": [
+        39546,
+        20467,
+        24256,
+        24939,
+        15472,
+        18468,
+        18930,
+        16822,
+        61826
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "cre_sldtotfinprm03": {
+      "psi": 0.028225419890091086,
+      "kl": 0.014217483501068141,
+      "distribucion_actual": [
+        20398,
+        20146,
+        20215,
+        9500,
+        110199,
+        28586,
+        31587,
+        95
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "ctd_campecsm01": {
+      "psi": 0.00037546468020891843,
+      "kl": 0.0002954900244849967,
+      "distribucion_actual": [
+        240726,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "max_campecs06m": {
+      "psi": 0.0,
+      "kl": 0.0,
+      "distribucion_actual": [
+        240726,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "ctd_camptotm01": {
+      "psi": 0.023051591277683463,
+      "kl": 0.011814419862433775,
+      "distribucion_actual": [
+        12963,
+        32254,
+        62877,
+        68617,
+        41857,
+        22158,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "ctd_camptot06m": {
+      "psi": 0.006242941984522924,
+      "kl": 0.0031929892977261218,
+      "distribucion_actual": [
+        19964,
+        25067,
+        17974,
+        31743,
+        23598,
+        23190,
+        31383,
+        24903,
+        22273,
+        20631,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "ctd_camptototrcnl06m": {
+      "psi": 0.21219767089325595,
+      "kl": 0.11797733654652873,
+      "distribucion_actual": [
+        13797,
+        90662,
+        20061,
+        38464,
+        18604,
+        52210,
+        6928,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "moderado",
+      "nivel_kl": "moderado",
+      "nivel": "moderado"
+    },
+    "ctd_sms_received": {
+      "psi": 0.2827366833105842,
+      "kl": 0.1812235741778374,
+      "distribucion_actual": [
+        195018,
+        20008,
+        21548,
+        4152,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "alto",
+      "nivel_kl": "moderado",
+      "nivel": "alto"
+    },
+    "prm_cnt_fee_amt_u7d": {
+      "psi": 0.018476819864036115,
+      "kl": 0.009036423209222572,
+      "distribucion_actual": [
+        147141,
+        21977,
+        71608
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "telefonos_6meses": {
+      "psi": 0.005076368514971555,
+      "kl": 0.0025452582224202124,
+      "distribucion_actual": [
+        27472,
+        25368,
+        16201,
+        12055,
+        14919,
+        14470,
+        130241
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "prom_score_acepta_12meses": {
+      "psi": 0.015012673980442743,
+      "kl": 0.007609055567061478,
+      "distribucion_actual": [
+        154838,
+        14151,
+        71737
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "dif_no_gestionado_4meses": {
+      "psi": 0.007385341112073709,
+      "kl": 0.003567438697392407,
+      "distribucion_actual": [
+        186580,
+        30531,
+        22993,
+        622
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "dif_contacto_efectivo_10meses": {
+      "psi": 0.009269547782607367,
+      "kl": 0.004774380345645982,
+      "distribucion_actual": [
+        174656,
+        25878,
+        18528,
+        21042,
+        622
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "ctd_app_productos_m1": {
+      "psi": 0.0018855289038486886,
+      "kl": 0.0009608647669529578,
+      "distribucion_actual": [
+        217978,
+        22126,
+        622
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "monto_consumos_ecommerce_tc": {
+      "psi": 0.00256644382511235,
+      "kl": 0.001287891417597387,
+      "distribucion_actual": [
+        138688,
+        24701,
+        25432,
+        26004,
+        25901,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "avg_sald_pas_3m": {
+      "psi": 0.00023310917279738524,
+      "kl": 0.00011663572006798597,
+      "distribucion_actual": [
+        43166,
+        22357,
+        22042,
+        22653,
+        22377,
+        22127,
+        22435,
+        22735,
+        22106,
+        18728
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "act_avg6m_max12m": {
+      "psi": 0.00045480245371807535,
+      "kl": 0.00022744856132734677,
+      "distribucion_actual": [
+        20963,
+        19987,
+        19767,
+        20088,
+        19808,
+        20485,
+        20246,
+        20999,
+        20856,
+        20912,
+        36615
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "act_1m_avg3m": {
+      "psi": 0.004639428008471656,
+      "kl": 0.00232483667534315,
+      "distribucion_actual": [
+        20336,
+        21283,
+        20985,
+        20458,
+        19554,
+        18875,
+        17709,
+        17673,
+        18173,
+        17115,
+        48565
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "pas_avg6m_max12m": {
+      "psi": 0.0020898819375043394,
+      "kl": 0.0010383116776560503,
+      "distribucion_actual": [
+        18267,
+        17983,
+        18036,
+        18238,
+        18155,
+        18849,
+        18781,
+        19214,
+        16879,
+        20689,
+        55635
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "pas_1m_avg6m": {
+      "psi": 0.004381013067471951,
+      "kl": 0.0021883477404399613,
+      "distribucion_actual": [
+        17211,
+        20242,
+        19853,
+        19053,
+        19463,
+        18893,
+        17211,
+        17451,
+        17027,
+        16017,
+        58305
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "pas_1m_avg3m": {
+      "psi": 0.016766433223805652,
+      "kl": 0.008444649011940607,
+      "distribucion_actual": [
+        17809,
+        21053,
+        20065,
+        20009,
+        10973,
+        29262,
+        13877,
+        16919,
+        16116,
+        14435,
+        60208
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "prop_atm_4m": {
+      "psi": 0.0006253966973207249,
+      "kl": 0.00031400034188845655,
+      "distribucion_actual": [
+        59872,
+        162126,
+        18728
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "cnl_atm_p4m_p12m": {
+      "psi": 0.0009264775946278173,
+      "kl": 0.00046432774870667874,
+      "distribucion_actual": [
+        16921,
+        7093,
+        112953,
+        20811,
+        18564,
+        64384
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "cnl_age_p4m_p12m": {
+      "psi": 0.00019133305131970534,
+      "kl": 9.557166690750667e-05,
+      "distribucion_actual": [
+        20010,
+        69879,
+        10651,
+        12092,
+        128094
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "max_nact_12m": {
+      "psi": 1.2767748362532644e-05,
+      "kl": 6.3650582886300914e-06,
+      "distribucion_actual": [
+        7828,
+        214170,
+        18728
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "nprod_1m": {
+      "psi": 7.334275634169293e-05,
+      "kl": 3.668136006751329e-05,
+      "distribucion_actual": [
+        3,
+        50061,
+        115593,
+        56341,
+        18728
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "senthtml_1m": {
+      "psi": 0.22744089945682622,
+      "kl": 0.11241111505612653,
+      "distribucion_actual": [
+        19461,
+        6488,
+        37249,
+        14804,
+        10574,
+        10139,
+        12803,
+        15154,
+        24654,
+        48699,
+        40701
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "moderado",
+      "nivel_kl": "moderado",
+      "nivel": "moderado"
+    },
+    "openhtml_1m": {
+      "psi": 0.006637434579483199,
+      "kl": 0.00328116020718407,
+      "distribucion_actual": [
+        95100,
+        16928,
+        21933,
+        22034,
+        19078,
+        24952,
+        40701
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "avg_openhtml_6m": {
+      "psi": 0.006029929736819722,
+      "kl": 0.0029689137200745183,
+      "distribucion_actual": [
+        62783,
+        18177,
+        20085,
+        21333,
+        20154,
+        21402,
+        20176,
+        25667,
+        30949
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "bpitrx_1m": {
+      "psi": 7.851373160675395e-05,
+      "kl": 3.931393601479521e-05,
+      "distribucion_actual": [
+        173994,
+        66732
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "apppag_1m": {
+      "psi": 0.001180860728691379,
+      "kl": 0.0005899852992729358,
+      "distribucion_actual": [
+        54671,
+        28332,
+        22519,
+        16374,
+        12191,
+        21578,
+        18329,
+        66732
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "cre_lin_tc_rccibk_m07": {
+      "psi": 0.004059351983208743,
+      "kl": 0.00206304356126996,
+      "distribucion_actual": [
+        24147,
+        3607,
+        170688,
+        21389,
+        20895,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "lin_tcrrstsf03m": {
+      "psi": 0.001533389594359463,
+      "kl": 0.0007660438931804681,
+      "distribucion_actual": [
+        45601,
+        23525,
+        22991,
+        23980,
+        24393,
+        24287,
+        25174,
+        25605,
+        25170,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "max_usotcribksf06m": {
+      "psi": 0.0008779759938630314,
+      "kl": 0.00043994455341018514,
+      "distribucion_actual": [
+        71964,
+        24650,
+        25211,
+        24693,
+        24577,
+        23774,
+        22806,
+        23051,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "max_usotcrrstsf03m": {
+      "psi": 0.0005800470849332546,
+      "kl": 0.0002907683130652372,
+      "distribucion_actual": [
+        95598,
+        24424,
+        24940,
+        24868,
+        24537,
+        23511,
+        22848,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "prom_pct_saldopprcc6m": {
+      "psi": 0.00010331369689350209,
+      "kl": 5.148884092723814e-05,
+      "distribucion_actual": [
+        191535,
+        24383,
+        24808,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "prm_lintcribksf03m": {
+      "psi": 0.0008211574072943002,
+      "kl": 0.00040999538651902373,
+      "distribucion_actual": [
+        23176,
+        24114,
+        23665,
+        23362,
+        22907,
+        24572,
+        24750,
+        25299,
+        24865,
+        24016,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "prom_sow_lintcribksf3m": {
+      "psi": 0.0006769202803778213,
+      "kl": 0.00033824309652885805,
+      "distribucion_actual": [
+        25085,
+        24372,
+        24249,
+        24764,
+        24824,
+        23504,
+        23227,
+        23848,
+        46853,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "prom_uso_tc_rccsf3m": {
+      "psi": 0.001155597457881278,
+      "kl": 0.0005789405056606453,
+      "distribucion_actual": [
+        48062,
+        23870,
+        25397,
+        25212,
+        24944,
+        24055,
+        23523,
+        22932,
+        22731,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "dsv_svppallsf06m": {
+      "psi": 0.0010819197721713822,
+      "kl": 0.0005468202111380376,
+      "distribucion_actual": [
+        169024,
+        25044,
+        24740,
+        21918,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "prm_svprmlibdis06m": {
+      "psi": 0.0,
+      "kl": 0.0,
+      "distribucion_actual": [
+        240726,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "prm_svprmecs06m": {
+      "psi": 0.0015209156714661408,
+      "kl": 0.0007741882167129361,
+      "distribucion_actual": [
+        219395,
+        21331,
+        0
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "flg_saltotppe12m": {
+      "psi": 0.009361141540938261,
+      "kl": 0.005998237671498348,
+      "distribucion_actual": [
+        240471,
+        255
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "num_incrsaldispefe06m": {
+      "psi": 0.009664446565598953,
+      "kl": 0.006150146782233915,
+      "distribucion_actual": [
+        192869,
+        47602,
+        255
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "seg_un": {
+      "psi": 0.010195050107884358,
+      "kl": 0.006416377786400276,
+      "distribucion_actual": [
+        38548,
+        150485,
+        51438,
+        255
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "beta_pctusotcr12m": {
+      "psi": 0.016858458868240396,
+      "kl": 0.01050642796445697,
+      "distribucion_actual": [
+        20749,
+        21013,
+        24350,
+        23355,
+        19963,
+        53957,
+        26848,
+        26652,
+        23562,
+        277
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "rat_disefepnm01": {
+      "psi": 0.0004902135644937478,
+      "kl": 0.00024610917023927753,
+      "distribucion_actual": [
+        169346,
+        19871,
+        20302,
+        31207
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "pct_usotcrm01": {
+      "psi": 0.009338322562678365,
+      "kl": 0.005512220640987914,
+      "distribucion_actual": [
+        49728,
+        24803,
+        25400,
+        24087,
+        24338,
+        24195,
+        23598,
+        22574,
+        21652,
+        351
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "beta_saltotppe12m": {
+      "psi": 0.00037154567885792054,
+      "kl": 0.0001848563771965359,
+      "distribucion_actual": [
+        9973,
+        10042,
+        9806,
+        9599,
+        9691,
+        9515,
+        9570,
+        9279,
+        9322,
+        9247,
+        144682
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "ctd_entrdm01": {
+      "psi": 0.007747438973087813,
+      "kl": 0.004811215554873371,
+      "distribucion_actual": [
+        19581,
+        55122,
+        70481,
+        52544,
+        42672,
+        326
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    },
+    "prm_saltotrdpj03m": {
+      "psi": 0.0010860267599507615,
+      "kl": 0.0005545734805387677,
+      "distribucion_actual": [
+        1700,
+        1708,
+        1619,
+        1630,
+        1653,
+        1536,
+        1671,
+        1667,
+        1745,
+        1783,
+        224014
+      ],
+      "n_actual": 240726,
+      "nivel_psi": "estable",
+      "nivel_kl": "estable",
+      "nivel": "estable"
+    }
+  },
+  "probabilidad": {
+    "psi": 0.009168826630132038,
+    "kl": 0.004737135402812488,
+    "distribucion_actual": [
+      24840,
+      24354,
+      25135,
+      25095,
+      25906,
+      25528,
+      25478,
+      24054,
+      22105,
+      18231,
+      0
+    ],
+    "n_actual": 240726,
+    "nivel_psi": "estable",
+    "nivel_kl": "estable",
+    "nivel": "estable"
+  },
+  "calidad_predictiva": {
+    "deciles": {
+      "referencia": [
+        23692,
+        23691,
+        23691,
+        23692,
+        23691,
+        23691,
+        23692,
+        23691,
+        23691,
+        23692
+      ],
+      "actual": [
+        24840,
+        24354,
+        25135,
+        25095,
+        25906,
+        25528,
+        25478,
+        24054,
+        22105,
+        18231
+      ],
+      "psi": 0.009168835798866981,
+      "kl": 0.004737140139900564,
+      "nivel": "estable"
+    },
+    "grupos_ejec_tlv": {
+      "referencia": [
+        11846,
+        20848,
+        17769,
+        29140,
+        31984,
+        32220,
+        36958,
+        35537,
+        12320,
+        8292
+      ],
+      "actual": [
+        10078,
+        19644,
+        19302,
+        32985,
+        35004,
+        33272,
+        36724,
+        34408,
+        11548,
+        7761
+      ],
+      "psi": 0.005566044088953928,
+      "kl": 0.0027922982608406745,
+      "nivel": "estable",
+      "nota": "grupos 1..10 con cortes TLV fijos de la referencia"
+    },
+    "transicion_deciles": {
+      "clientes_comunes": 174620,
+      "persistencia_diagonal": 0.5295212461344634,
+      "salto_medio_decil": 0.5595292635436949,
+      "matriz": [
+        [
+          0.8671,
+          0.121,
+          0.0102,
+          0.0015,
+          0.0002,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.2094,
+          0.603,
+          0.1605,
+          0.0235,
+          0.0031,
+          0.0005,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.027,
+          0.2868,
+          0.4906,
+          0.1627,
+          0.0289,
+          0.0034,
+          0.0004,
+          0.0001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0046,
+          0.0632,
+          0.3047,
+          0.4246,
+          0.1673,
+          0.031,
+          0.0043,
+          0.0003,
+          0.0,
+          0.0
+        ],
+        [
+          0.001,
+          0.0113,
+          0.088,
+          0.3031,
+          0.4152,
+          0.154,
+          0.0244,
+          0.0028,
+          0.0001,
+          0.0
+        ],
+        [
+          0.0001,
+          0.0021,
+          0.0156,
+          0.0878,
+          0.3144,
+          0.4109,
+          0.1508,
+          0.0178,
+          0.0005,
+          0.0001
+        ],
+        [
+          0.0,
+          0.0003,
+          0.0019,
+          0.0165,
+          0.086,
+          0.3158,
+          0.4337,
+          0.1361,
+          0.0094,
+          0.0003
+        ],
+        [
+          0.0,
+          0.0,
+          0.0005,
+          0.0024,
+          0.0132,
+          0.0758,
+          0.3307,
+          0.4669,
+          0.1074,
+          0.003
+        ],
+        [
+          0.0,
+          0.0001,
+          0.0,
+          0.0001,
+          0.0019,
+          0.0098,
+          0.0573,
+          0.3308,
+          0.5267,
+          0.0733
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0001,
+          0.0038,
+          0.0321,
+          0.308,
+          0.6561
+        ]
+      ],
+      "mes_previo": "p7"
+    }
+  },
+  "tecnologica": {
+    "filas": 240726,
+    "filas_referencia": 236914,
+    "desviacion_volumen_vs_referencia": 0.016090226833365584,
+    "p_fecinformacion_min": "20221001",
+    "p_fecinformacion_max": "20221001",
+    "fecha_proceso_utc": "2026-11-29T02:10:18.201396+00:00",
+    "tiempos_tareas_seg": {
+      "cargar_datos": 6.393,
+      "generar_scores": 2.851,
+      "posprocesar": 6.709,
+      "preprocesar_datos": 5.746,
+      "registrar_inferencia": 5.089
+    },
+    "cpu_cores_equiv_max": 0.9890000000000001,
+    "ram_rss_mb_max": 865.875,
+    "compute_logs_disponibles": true,
+    "periodos_distintos": 1,
+    "tiempo_total_seg": 26.787999999999997,
+    "razon_tiempo_vs_base": 0.43937803437869044,
+    "razon_ram_vs_base": 0.9890989218864588,
+    "cpu_fraccion_max": 0.061812500000000006,
+    "linea_base_mes": "p7",
+    "niveles": {
+      "rango_fechas": "estable",
+      "tiempo": "estable",
+      "ram": "estable",
+      "cpu": "estable",
+      "volumen": "estable",
+      "logs": "estable"
+    },
+    "nivel": "estable"
+  },
+  "explicabilidad": {
+    "disponible": true,
+    "psi_ponderado": 0.019157236894858248,
+    "ranking_ponderado": [
+      "ctd_sms_received",
+      "senthtml_1m",
+      "ctd_camptototrcnl06m",
+      "grp_campecs06m",
+      "monto",
+      "cre_sldtotfinprm03",
+      "flg_saltotppe12m",
+      "pct_usotcrm01",
+      "beta_pctusotcr12m",
+      "ctd_camptot06m"
+    ],
+    "unidad": "media de |SHAP| en log-odds",
+    "top_referencia": [
+      "nro_producto_6m",
+      "grp_campecs06m",
+      "prm_svprmecs06m",
+      "prom_uso_tc_rccsf3m",
+      "max_usotcribksf06m",
+      "mnt_ptm",
+      "ctd_sms_received",
+      "ctd_camptot06m",
+      "flg_saltotppe12m",
+      "monto"
+    ],
+    "alertas_prioritarias": [
+      "ctd_sms_received"
+    ],
+    "variables": {
+      "nro_producto_6m": {
+        "shap_referencia": 0.28090090917552113,
+        "shap_mes": 0.27732634008759266,
+        "ranking_referencia": 1,
+        "psi": 0.0012023153379719378,
+        "nivel": "estable",
+        "peso": 0.07218297127340038,
+        "psi_x_peso": 8.678669350239706e-05
+      },
+      "grp_campecs06m": {
+        "shap_referencia": 0.2546584480447938,
+        "shap_mes": 0.24501116651591956,
+        "ranking_referencia": 2,
+        "psi": 0.021604974252129372,
+        "nivel": "estable",
+        "peso": 0.06543945868206524,
+        "psi_x_peso": 0.0014138178198993036
+      },
+      "prm_svprmecs06m": {
+        "shap_referencia": 0.20904598414033654,
+        "shap_mes": 0.20570971491811138,
+        "ranking_referencia": 3,
+        "psi": 0.0015209156714661408,
+        "nivel": "estable",
+        "peso": 0.0537184458117681,
+        "psi_x_peso": 8.170122608192278e-05
+      },
+      "prom_uso_tc_rccsf3m": {
+        "shap_referencia": 0.16506751466160205,
+        "shap_mes": 0.16562575494301376,
+        "ranking_referencia": 4,
+        "psi": 0.001155597457881278,
+        "nivel": "estable",
+        "peso": 0.042417319701677725,
+        "psi_x_peso": 4.901734681739623e-05
+      },
+      "max_usotcribksf06m": {
+        "shap_referencia": 0.1603051862244702,
+        "shap_mes": 0.1619018469956984,
+        "ranking_referencia": 5,
+        "psi": 0.0008779759938630314,
+        "nivel": "estable",
+        "peso": 0.041193546458006276,
+        "psi_x_peso": 3.6166944892211016e-05
+      },
+      "mnt_ptm": {
+        "shap_referencia": 0.14300629447679392,
+        "shap_mes": 0.14620965362583194,
+        "ranking_referencia": 6,
+        "psi": 0.00529104887749605,
+        "nivel": "estable",
+        "peso": 0.036748258581405145,
+        "psi_x_peso": 0.00019443683231707828
+      },
+      "ctd_sms_received": {
+        "shap_referencia": 0.133960421500146,
+        "shap_mes": 0.10380694124242221,
+        "ranking_referencia": 7,
+        "psi": 0.2827366833105842,
+        "nivel": "alto",
+        "peso": 0.03442374496152147,
+        "psi_x_peso": 0.009732855477550015
+      },
+      "ctd_camptot06m": {
+        "shap_referencia": 0.12691594007207196,
+        "shap_mes": 0.12384398549721246,
+        "ranking_referencia": 8,
+        "psi": 0.006242941984522924,
+        "nivel": "estable",
+        "peso": 0.03261352796346633,
+        "psi_x_peso": 0.0002036043629865364
+      },
+      "flg_saltotppe12m": {
+        "shap_referencia": 0.12111222295274637,
+        "shap_mes": 0.12207448402848395,
+        "ranking_referencia": 9,
+        "psi": 0.009361141540938261,
+        "nivel": "estable",
+        "peso": 0.03112214957194446,
+        "psi_x_peso": 0.0002913388472012232
+      },
+      "monto": {
+        "shap_referencia": 0.12049848220799582,
+        "shap_mes": 0.11932773378410043,
+        "ranking_referencia": 10,
+        "psi": 0.014934262206908326,
+        "nivel": "estable",
+        "peso": 0.03096443690850853,
+        "psi_x_peso": 0.0004624310198809362
+      },
+      "pct_usotcrm01": {
+        "shap_referencia": 0.11091494606655274,
+        "shap_mes": 0.11243565625181111,
+        "ranking_referencia": 11,
+        "psi": 0.009338322562678365,
+        "nivel": "estable",
+        "peso": 0.02850176024425064,
+        "psi_x_peso": 0.000266158630764935
+      },
+      "beta_saltotppe12m": {
+        "shap_referencia": 0.10503223372346744,
+        "shap_mes": 0.10548603853203622,
+        "ranking_referencia": 12,
+        "psi": 0.00037154567885792054,
+        "nivel": "estable",
+        "peso": 0.026990082488144582,
+        "psi_x_peso": 1.0028048520488952e-05
+      },
+      "pas_avg6m_max12m": {
+        "shap_referencia": 0.10437240616983927,
+        "shap_mes": 0.10609101262400396,
+        "ranking_referencia": 13,
+        "psi": 0.0020898819375043394,
+        "nivel": "estable",
+        "peso": 0.026820526919639178,
+        "psi_x_peso": 5.605173476370282e-05
+      },
+      "ctd_app_productos_m1": {
+        "shap_referencia": 0.09638688177214184,
+        "shap_mes": 0.09485943424449862,
+        "ranking_referencia": 14,
+        "psi": 0.0018855289038486886,
+        "nivel": "estable",
+        "peso": 0.02476849056313933,
+        "psi_x_peso": 4.6701704861502694e-05
+      },
+      "dsv_svppallsf06m": {
+        "shap_referencia": 0.09146295819998815,
+        "shap_mes": 0.09014956980737879,
+        "ranking_referencia": 15,
+        "psi": 0.0010819197721713822,
+        "nivel": "estable",
+        "peso": 0.023503192295489004,
+        "psi_x_peso": 2.542856845363565e-05
+      },
+      "num_incrsaldispefe06m": {
+        "shap_referencia": 0.07074016790108978,
+        "shap_mes": 0.06995714353460432,
+        "ranking_referencia": 16,
+        "psi": 0.009664446565598953,
+        "nivel": "estable",
+        "peso": 0.018178066858050818,
+        "psi_x_peso": 0.0001756809558155174
+      },
+      "dif_no_gestionado_4meses": {
+        "shap_referencia": 0.07060012963646195,
+        "shap_mes": 0.07313139639736953,
+        "ranking_referencia": 17,
+        "psi": 0.007385341112073709,
+        "nivel": "estable",
+        "peso": 0.0181420812926695,
+        "psi_x_peso": 0.0001339854588293354
+      },
+      "cnl_age_p4m_p12m": {
+        "shap_referencia": 0.06888230943186431,
+        "shap_mes": 0.06891152624262754,
+        "ranking_referencia": 18,
+        "psi": 0.00019133305131970534,
+        "nivel": "estable",
+        "peso": 0.017700653862458306,
+        "psi_x_peso": 3.386720113858076e-06
+      },
+      "ctd_campecsm01": {
+        "shap_referencia": 0.06769517548863448,
+        "shap_mes": 0.07092694097273188,
+        "ranking_referencia": 19,
+        "psi": 0.00037546468020891843,
+        "nivel": "estable",
+        "peso": 0.01739559662510955,
+        "psi_x_peso": 6.531432123890098e-06
+      },
+      "lin_tcrrstsf03m": {
+        "shap_referencia": 0.06571742142901375,
+        "shap_mes": 0.06462081283615397,
+        "ranking_referencia": 20,
+        "psi": 0.001533389594359463,
+        "nivel": "estable",
+        "peso": 0.016887374117427138,
+        "psi_x_peso": 2.589492374771809e-05
+      },
+      "avg_sald_pas_3m": {
+        "shap_referencia": 0.062100564083052985,
+        "shap_mes": 0.06390497816331867,
+        "ranking_referencia": 21,
+        "psi": 0.00023310917279738524,
+        "nivel": "estable",
+        "peso": 0.01595795202808694,
+        "psi_x_peso": 3.7199449968077026e-06
+      },
+      "telefonos_6meses": {
+        "shap_referencia": 0.06054221142484748,
+        "shap_mes": 0.06133773392175549,
+        "ranking_referencia": 22,
+        "psi": 0.005076368514971555,
+        "nivel": "estable",
+        "peso": 0.015557502896429673,
+        "psi_x_peso": 7.897561787501437e-05
+      },
+      "seg_un": {
+        "shap_referencia": 0.05793661463469832,
+        "shap_mes": 0.058374946952742014,
+        "ranking_referencia": 23,
+        "psi": 0.010195050107884358,
+        "nivel": "estable",
+        "peso": 0.014887943944821297,
+        "psi_x_peso": 0.00015178333452082663
+      },
+      "nprod_1m": {
+        "shap_referencia": 0.054531857023880755,
+        "shap_mes": 0.05431485400966456,
+        "ranking_referencia": 24,
+        "psi": 7.334275634169293e-05,
+        "nivel": "estable",
+        "peso": 0.014013025022216569,
+        "psi_x_peso": 1.027753879814476e-06
+      },
+      "apppag_1m": {
+        "shap_referencia": 0.0537655150922521,
+        "shap_mes": 0.052728837760907706,
+        "ranking_referencia": 25,
+        "psi": 0.001180860728691379,
+        "nivel": "estable",
+        "peso": 0.013816098505322356,
+        "psi_x_peso": 1.631488814866683e-05
+      },
+      "max_usotcrrstsf03m": {
+        "shap_referencia": 0.04961053612125046,
+        "shap_mes": 0.049835967613600804,
+        "ranking_referencia": 26,
+        "psi": 0.0005800470849332546,
+        "nivel": "estable",
+        "peso": 0.012748395561299522,
+        "psi_x_peso": 7.39466968290783e-06
+      },
+      "beta_pctusotcr12m": {
+        "shap_referencia": 0.0482397216213022,
+        "shap_mes": 0.0452648763155003,
+        "ranking_referencia": 27,
+        "psi": 0.016858458868240396,
+        "nivel": "estable",
+        "peso": 0.012396138019800797,
+        "psi_x_peso": 0.00020897978293184268
+      },
+      "prom_score_acepta_12meses": {
+        "shap_referencia": 0.04756369894271683,
+        "shap_mes": 0.04396625607118022,
+        "ranking_referencia": 28,
+        "psi": 0.015012673980442743,
+        "nivel": "estable",
+        "peso": 0.01222242079783907,
+        "psi_x_peso": 0.00018349121868974086
+      },
+      "prm_svprmlibdis06m": {
+        "shap_referencia": 0.04584391240886499,
+        "shap_mes": 0.04451231712814164,
+        "ranking_referencia": 29,
+        "psi": 0.0,
+        "nivel": "estable",
+        "peso": 0.011780488080946937,
+        "psi_x_peso": 0.0
+      },
+      "cre_lin_tc_rccibk_m07": {
+        "shap_referencia": 0.044582478097465704,
+        "shap_mes": 0.043307886400558646,
+        "ranking_referencia": 30,
+        "psi": 0.004059351983208743,
+        "nivel": "estable",
+        "peso": 0.011456337913792723,
+        "psi_x_peso": 4.6505308030664e-05
+      },
+      "cre_sldtotfinprm03": {
+        "shap_referencia": 0.04391051795980426,
+        "shap_mes": 0.041976808657358713,
+        "ranking_referencia": 31,
+        "psi": 0.028225419890091086,
+        "nivel": "estable",
+        "peso": 0.011283664641014603,
+        "psi_x_peso": 0.00031848617239161106
+      },
+      "openhtml_1m": {
+        "shap_referencia": 0.04152080479854626,
+        "shap_mes": 0.04458191676816571,
+        "ranking_referencia": 32,
+        "psi": 0.006637434579483199,
+        "nivel": "estable",
+        "peso": 0.010669581201494768,
+        "psi_x_peso": 7.081864721540526e-05
+      },
+      "nro_transfer_6m": {
+        "shap_referencia": 0.04113368748577542,
+        "shap_mes": 0.04225803103345712,
+        "ranking_referencia": 33,
+        "psi": 0.0029658786507520477,
+        "nivel": "estable",
+        "peso": 0.010570103852171869,
+        "psi_x_peso": 3.134964535138852e-05
+      },
+      "cnl_atm_p4m_p12m": {
+        "shap_referencia": 0.04111759955182516,
+        "shap_mes": 0.04148724792687207,
+        "ranking_referencia": 34,
+        "psi": 0.0009264775946278173,
+        "nivel": "estable",
+        "peso": 0.010565969743536945,
+        "psi_x_peso": 9.789134232902406e-06
+      },
+      "prop_atm_4m": {
+        "shap_referencia": 0.03861702526393911,
+        "shap_mes": 0.03926641502673454,
+        "ranking_referencia": 35,
+        "psi": 0.0006253966973207249,
+        "nivel": "estable",
+        "peso": 0.009923398373728038,
+        "psi_x_peso": 6.206060569127368e-06
+      },
+      "senthtml_1m": {
+        "shap_referencia": 0.03799609389350923,
+        "shap_mes": 0.05056353344749537,
+        "ranking_referencia": 36,
+        "psi": 0.22744089945682622,
+        "nivel": "moderado",
+        "peso": 0.009763837938676233,
+        "psi_x_peso": 0.0022206960829232064
+      },
+      "prom_sow_lintcribksf3m": {
+        "shap_referencia": 0.03732550594372159,
+        "shap_mes": 0.03725960479054438,
+        "ranking_referencia": 37,
+        "psi": 0.0006769202803778213,
+        "nivel": "estable",
+        "peso": 0.009591517276354832,
+        "psi_x_peso": 6.49269256395883e-06
+      },
+      "monto_consumos_ecommerce_tc": {
+        "shap_referencia": 0.036272203312204425,
+        "shap_mes": 0.03700536852025208,
+        "ranking_referencia": 38,
+        "psi": 0.00256644382511235,
+        "nivel": "estable",
+        "peso": 0.009320850606687726,
+        "psi_x_peso": 2.3921439484328416e-05
+      },
+      "ant_ultprdallsf": {
+        "shap_referencia": 0.035965500285514006,
+        "shap_mes": 0.03547606392641573,
+        "ranking_referencia": 39,
+        "psi": 0.014927855661917174,
+        "nivel": "estable",
+        "peso": 0.009242037277709763,
+        "psi_x_peso": 0.00013796379850370926
+      },
+      "max_campecs06m": {
+        "shap_referencia": 0.035854661377654994,
+        "shap_mes": 0.0356510882664673,
+        "ranking_referencia": 40,
+        "psi": 0.0,
+        "nivel": "estable",
+        "peso": 0.009213555056967063,
+        "psi_x_peso": 0.0
+      },
+      "rat_disefepnm01": {
+        "shap_referencia": 0.03558605532275142,
+        "shap_mes": 0.036189740073750476,
+        "ranking_referencia": 41,
+        "psi": 0.0004902135644937478,
+        "nivel": "estable",
+        "peso": 0.009144531488471417,
+        "psi_x_peso": 4.482773376588891e-06
+      },
+      "ent_1erlntcrallsfm01": {
+        "shap_referencia": 0.034650998156587,
+        "shap_mes": 0.03459709974063219,
+        "ranking_referencia": 42,
+        "psi": 0.001924876702741323,
+        "nivel": "estable",
+        "peso": 0.008904250299057184,
+        "psi_x_peso": 1.7139583956032634e-05
+      },
+      "bpitrx_1m": {
+        "shap_referencia": 0.032228180055542656,
+        "shap_mes": 0.030795369273601585,
+        "ranking_referencia": 43,
+        "psi": 7.851373160675395e-05,
+        "nivel": "estable",
+        "peso": 0.008281659899112696,
+        "psi_x_peso": 6.502240225773512e-07
+      },
+      "ctd_camptototrcnl06m": {
+        "shap_referencia": 0.031496787916355504,
+        "shap_mes": 0.03457744800896767,
+        "ranking_referencia": 44,
+        "psi": 0.21219767089325595,
+        "nivel": "moderado",
+        "peso": 0.008093714413540953,
+        "psi_x_peso": 0.0017174673474285654
+      },
+      "ctd_camptotm01": {
+        "shap_referencia": 0.028247499228088384,
+        "shap_mes": 0.02604968444415522,
+        "ranking_referencia": 45,
+        "psi": 0.023051591277683463,
+        "nivel": "estable",
+        "peso": 0.0072587462650483625,
+        "psi_x_peso": 0.00016732565209030625
+      },
+      "ctd_entrdm01": {
+        "shap_referencia": 0.027965898540794138,
+        "shap_mes": 0.028383719633598144,
+        "ranking_referencia": 46,
+        "psi": 0.007747438973087813,
+        "nivel": "estable",
+        "peso": 0.007186383472128995,
+        "psi_x_peso": 5.567606738752629e-05
+      },
+      "pas_1m_avg6m": {
+        "shap_referencia": 0.02461042660590824,
+        "shap_mes": 0.025054203838897525,
+        "ranking_referencia": 47,
+        "psi": 0.004381013067471951,
+        "nivel": "estable",
+        "peso": 0.006324129465919189,
+        "psi_x_peso": 2.7706093830576378e-05
+      },
+      "act_1m_avg3m": {
+        "shap_referencia": 0.023574335737621917,
+        "shap_mes": 0.023899622214429865,
+        "ranking_referencia": 48,
+        "psi": 0.004639428008471656,
+        "nivel": "estable",
+        "peso": 0.006057885694755697,
+        "psi_x_peso": 2.8105124564369357e-05
+      },
+      "nro_configuracion_6m": {
+        "shap_referencia": 0.022746405493368746,
+        "shap_mes": 0.021132410267378707,
+        "ranking_referencia": 49,
+        "psi": 0.0015204924713493827,
+        "nivel": "estable",
+        "peso": 0.005845132858843858,
+        "psi_x_peso": 8.88748050590898e-06
+      },
+      "prm_cnt_fee_amt_u7d": {
+        "shap_referencia": 0.021745108047096437,
+        "shap_mes": 0.022466987870765585,
+        "ranking_referencia": 50,
+        "psi": 0.018476819864036115,
+        "nivel": "estable",
+        "peso": 0.005587829936569437,
+        "psi_x_peso": 0.00010324532716886185
+      },
+      "pas_1m_avg3m": {
+        "shap_referencia": 0.020601701445413307,
+        "shap_mes": 0.020919876796263313,
+        "ranking_referencia": 51,
+        "psi": 0.016766433223805652,
+        "nivel": "estable",
+        "peso": 0.005294009293107091,
+        "psi_x_peso": 8.876165329908661e-05
+      },
+      "act_avg6m_max12m": {
+        "shap_referencia": 0.0204960831425935,
+        "shap_mes": 0.020486528893940936,
+        "ranking_referencia": 52,
+        "psi": 0.00045480245371807535,
+        "nivel": "estable",
+        "peso": 0.005266868608725669,
+        "psi_x_peso": 2.39538476665914e-06
+      },
+      "dif_contacto_efectivo_10meses": {
+        "shap_referencia": 0.018394563326812084,
+        "shap_mes": 0.01888404467636844,
+        "ranking_referencia": 53,
+        "psi": 0.009269547782607367,
+        "nivel": "estable",
+        "peso": 0.004726842074321519,
+        "psi_x_peso": 4.3815688468762245e-05
+      },
+      "max_nact_12m": {
+        "shap_referencia": 0.017165790249790917,
+        "shap_mes": 0.017257143333191338,
+        "ranking_referencia": 54,
+        "psi": 1.2767748362532644e-05,
+        "nivel": "estable",
+        "peso": 0.004411084848827013,
+        "psi_x_peso": 5.631962135560365e-08
+      },
+      "sldvig_tcrsrcf": {
+        "shap_referencia": 0.01038344463776264,
+        "shap_mes": 0.010340123793349493,
+        "ranking_referencia": 55,
+        "psi": 0.0002658730106901256,
+        "nivel": "estable",
+        "peso": 0.002668228765106037,
+        "psi_x_peso": 7.094100149887381e-07
+      },
+      "prm_saltotrdpj03m": {
+        "shap_referencia": 0.01003778813314831,
+        "shap_mes": 0.009448294694227246,
+        "ranking_referencia": 56,
+        "psi": 0.0010860267599507615,
+        "nivel": "estable",
+        "peso": 0.0025794055796764387,
+        "psi_x_peso": 2.8013034842949184e-06
+      },
+      "prom_pct_saldopprcc6m": {
+        "shap_referencia": 0.008138135496261273,
+        "shap_mes": 0.008337974741308145,
+        "ranking_referencia": 57,
+        "psi": 0.00010331369689350209,
+        "nivel": "estable",
+        "peso": 0.002091252756959246,
+        "psi_x_peso": 2.1605505346018815e-07
+      },
+      "prm_lintcribksf03m": {
+        "shap_referencia": 0.007614232877638102,
+        "shap_mes": 0.007109413582312831,
+        "ranking_referencia": 58,
+        "psi": 0.0008211574072943002,
+        "nivel": "estable",
+        "peso": 0.001956625753504068,
+        "psi_x_peso": 1.606697730792657e-06
+      },
+      "avg_openhtml_6m": {
+        "shap_referencia": 0.005905903787794663,
+        "shap_mes": 0.0064079727942723975,
+        "ranking_referencia": 59,
+        "psi": 0.006029929736819722,
+        "nivel": "estable",
+        "peso": 0.0015176372504777879,
+        "psi_x_peso": 9.151245986361335e-06
+      },
+      "ingreso_neto": {
+        "shap_referencia": 0.0052426421099891615,
+        "shap_mes": 0.012588699867980698,
+        "ranking_referencia": 60,
+        "psi": 0.0359614513232372,
+        "nivel": "estable",
+        "peso": 0.001347199216737333,
+        "psi_x_peso": 4.8447239055402886e-05
+      },
+      "tea": {
+        "shap_referencia": 0.0029734193597282387,
+        "shap_mes": 0.0028126810864044422,
+        "ranking_referencia": 61,
+        "psi": 0.003493467212658894,
+        "nivel": "estable",
+        "peso": 0.0007640781400708253,
+        "psi_x_peso": 2.669281930246818e-06
+      }
+    },
+    "nivel_ponderado": "estable"
+  },
+  "ks": {
+    "disponible": true,
+    "umbral": {
+      "warn": 0.05,
+      "alarm": 0.1
+    },
+    "variables": {
+      "monto": {
+        "ks": 0.0291247462220503,
+        "nivel_ks": "estable",
+        "psi": 0.014934262206908326,
+        "nivel_psi": "estable"
+      },
+      "tea": {
+        "ks": 0.015159887798742833,
+        "nivel_ks": "estable",
+        "psi": 0.003493467212658894,
+        "nivel_psi": "estable"
+      },
+      "ingreso_neto": {
+        "ks": 0.06579003714245032,
+        "nivel_ks": "moderado",
+        "psi": 0.0359614513232372,
+        "nivel_psi": "estable"
+      },
+      "mnt_ptm": {
+        "ks": 0.03292974493958001,
+        "nivel_ks": "estable",
+        "psi": 0.00529104887749605,
+        "nivel_psi": "estable"
+      },
+      "sldvig_tcrsrcf": {
+        "ks": 0.009012475504059148,
+        "nivel_ks": "estable",
+        "psi": 0.0002658730106901256,
+        "nivel_psi": "estable"
+      },
+      "ant_ultprdallsf": {
+        "ks": 0.03316095910534861,
+        "nivel_ks": "estable",
+        "psi": 0.014927855661917174,
+        "nivel_psi": "estable"
+      },
+      "nro_configuracion_6m": {
+        "ks": 0.016788239887471912,
+        "nivel_ks": "estable",
+        "psi": 0.0015204924713493827,
+        "nivel_psi": "estable"
+      },
+      "nro_transfer_6m": {
+        "ks": 0.021603193786861152,
+        "nivel_ks": "estable",
+        "psi": 0.0029658786507520477,
+        "nivel_psi": "estable"
+      },
+      "nro_producto_6m": {
+        "ks": 0.013215657074539422,
+        "nivel_ks": "estable",
+        "psi": 0.0012023153379719378,
+        "nivel_psi": "estable"
+      },
+      "cre_sldtotfinprm03": {
+        "ks": 0.07448946881946272,
+        "nivel_ks": "moderado",
+        "psi": 0.028225419890091086,
+        "nivel_psi": "estable"
+      },
+      "ctd_campecsm01": {
+        "ks": 0.02415353609336221,
+        "nivel_ks": "estable",
+        "psi": 0.00037546468020891843,
+        "nivel_psi": "estable"
+      },
+      "max_campecs06m": {
+        "ks": 0.0016949149159161403,
+        "nivel_ks": "estable",
+        "psi": 0.0,
+        "nivel_psi": "estable"
+      },
+      "ctd_camptotm01": {
+        "ks": 0.03632336576592132,
+        "nivel_ks": "estable",
+        "psi": 0.023051591277683463,
+        "nivel_psi": "estable"
+      },
+      "ctd_camptot06m": {
+        "ks": 0.024069507662000444,
+        "nivel_ks": "estable",
+        "psi": 0.006242941984522924,
+        "nivel_psi": "estable"
+      },
+      "ctd_camptototrcnl06m": {
+        "ks": 0.15573217419151897,
+        "nivel_ks": "alto",
+        "psi": 0.21219767089325595,
+        "nivel_psi": "moderado"
+      },
+      "ctd_sms_received": {
+        "ks": 0.14897550223163747,
+        "nivel_ks": "alto",
+        "psi": 0.2827366833105842,
+        "nivel_psi": "alto"
+      },
+      "prm_cnt_fee_amt_u7d": {
+        "ks": 0.009128134437302315,
+        "nivel_ks": "estable",
+        "psi": 0.018476819864036115,
+        "nivel_psi": "estable"
+      },
+      "telefonos_6meses": {
+        "ks": 0.04535762423637424,
+        "nivel_ks": "estable",
+        "psi": 0.005076368514971555,
+        "nivel_psi": "estable"
+      },
+      "prom_score_acepta_12meses": {
+        "ks": 0.039231856591499636,
+        "nivel_ks": "estable",
+        "psi": 0.015012673980442743,
+        "nivel_psi": "estable"
+      },
+      "dif_no_gestionado_4meses": {
+        "ks": 0.028478273201617,
+        "nivel_ks": "estable",
+        "psi": 0.007385341112073709,
+        "nivel_psi": "estable"
+      },
+      "dif_contacto_efectivo_10meses": {
+        "ks": 0.045977244489386004,
+        "nivel_ks": "estable",
+        "psi": 0.009269547782607367,
+        "nivel_psi": "estable"
+      },
+      "ctd_app_productos_m1": {
+        "ks": 0.015413360555432853,
+        "nivel_ks": "estable",
+        "psi": 0.0018855289038486886,
+        "nivel_psi": "estable"
+      },
+      "monto_consumos_ecommerce_tc": {
+        "ks": 0.024345844870720224,
+        "nivel_ks": "estable",
+        "psi": 0.00256644382511235,
+        "nivel_psi": "estable"
+      },
+      "avg_sald_pas_3m": {
+        "ks": 0.006130436803995276,
+        "nivel_ks": "estable",
+        "psi": 0.00023310917279738524,
+        "nivel_psi": "estable"
+      },
+      "act_avg6m_max12m": {
+        "ks": 0.008010834424343805,
+        "nivel_ks": "estable",
+        "psi": 0.00045480245371807535,
+        "nivel_psi": "estable"
+      },
+      "act_1m_avg3m": {
+        "ks": 0.03579267780608164,
+        "nivel_ks": "estable",
+        "psi": 0.004639428008471656,
+        "nivel_psi": "estable"
+      },
+      "pas_avg6m_max12m": {
+        "ks": 0.012291411047815726,
+        "nivel_ks": "estable",
+        "psi": 0.0020898819375043394,
+        "nivel_psi": "estable"
+      },
+      "pas_1m_avg6m": {
+        "ks": 0.03905934556289392,
+        "nivel_ks": "estable",
+        "psi": 0.004381013067471951,
+        "nivel_psi": "estable"
+      },
+      "pas_1m_avg3m": {
+        "ks": 0.0705580306508552,
+        "nivel_ks": "moderado",
+        "psi": 0.016766433223805652,
+        "nivel_psi": "estable"
+      },
+      "prop_atm_4m": {
+        "ks": 0.01178294593790058,
+        "nivel_ks": "estable",
+        "psi": 0.0006253966973207249,
+        "nivel_psi": "estable"
+      },
+      "cnl_atm_p4m_p12m": {
+        "ks": 0.006243732826203274,
+        "nivel_ks": "estable",
+        "psi": 0.0009264775946278173,
+        "nivel_psi": "estable"
+      },
+      "cnl_age_p4m_p12m": {
+        "ks": 0.007380568781262142,
+        "nivel_ks": "estable",
+        "psi": 0.00019133305131970534,
+        "nivel_psi": "estable"
+      },
+      "max_nact_12m": {
+        "ks": 0.005310647981565331,
+        "nivel_ks": "estable",
+        "psi": 1.2767748362532644e-05,
+        "nivel_psi": "estable"
+      },
+      "nprod_1m": {
+        "ks": 0.0025668996567492774,
+        "nivel_ks": "estable",
+        "psi": 7.334275634169293e-05,
+        "nivel_psi": "estable"
+      },
+      "senthtml_1m": {
+        "ks": 0.14907487588950874,
+        "nivel_ks": "alto",
+        "psi": 0.22744089945682622,
+        "nivel_psi": "moderado"
+      },
+      "openhtml_1m": {
+        "ks": 0.03035154010915575,
+        "nivel_ks": "estable",
+        "psi": 0.006637434579483199,
+        "nivel_psi": "estable"
+      },
+      "avg_openhtml_6m": {
+        "ks": 0.024191342016952944,
+        "nivel_ks": "estable",
+        "psi": 0.006029929736819722,
+        "nivel_psi": "estable"
+      },
+      "bpitrx_1m": {
+        "ks": 0.000673757032349287,
+        "nivel_ks": "estable",
+        "psi": 7.851373160675395e-05,
+        "nivel_psi": "estable"
+      },
+      "apppag_1m": {
+        "ks": 0.013851585229174623,
+        "nivel_ks": "estable",
+        "psi": 0.001180860728691379,
+        "nivel_psi": "estable"
+      },
+      "cre_lin_tc_rccibk_m07": {
+        "ks": 0.025572005913051976,
+        "nivel_ks": "estable",
+        "psi": 0.004059351983208743,
+        "nivel_psi": "estable"
+      },
+      "lin_tcrrstsf03m": {
+        "ks": 0.01812546991519587,
+        "nivel_ks": "estable",
+        "psi": 0.001533389594359463,
+        "nivel_psi": "estable"
+      },
+      "max_usotcribksf06m": {
+        "ks": 0.012037918353139943,
+        "nivel_ks": "estable",
+        "psi": 0.0008779759938630314,
+        "nivel_psi": "estable"
+      },
+      "max_usotcrrstsf03m": {
+        "ks": 0.007955765485317401,
+        "nivel_ks": "estable",
+        "psi": 0.0005800470849332546,
+        "nivel_psi": "estable"
+      },
+      "prom_pct_saldopprcc6m": {
+        "ks": 0.004872820885290952,
+        "nivel_ks": "estable",
+        "psi": 0.00010331369689350209,
+        "nivel_psi": "estable"
+      },
+      "prm_lintcribksf03m": {
+        "ks": 0.012475841421973222,
+        "nivel_ks": "estable",
+        "psi": 0.0008211574072943002,
+        "nivel_psi": "estable"
+      },
+      "prom_sow_lintcribksf3m": {
+        "ks": 0.01237967930972611,
+        "nivel_ks": "estable",
+        "psi": 0.0006769202803778213,
+        "nivel_psi": "estable"
+      },
+      "prom_uso_tc_rccsf3m": {
+        "ks": 0.013405448403207898,
+        "nivel_ks": "estable",
+        "psi": 0.001155597457881278,
+        "nivel_psi": "estable"
+      },
+      "dsv_svppallsf06m": {
+        "ks": 0.009948236309592406,
+        "nivel_ks": "estable",
+        "psi": 0.0010819197721713822,
+        "nivel_psi": "estable"
+      },
+      "prm_svprmlibdis06m": {
+        "ks": 0.0071403254124253746,
+        "nivel_ks": "estable",
+        "psi": 0.0,
+        "nivel_psi": "estable"
+      },
+      "prm_svprmecs06m": {
+        "ks": 0.017923414693505557,
+        "nivel_ks": "estable",
+        "psi": 0.0015209156714661408,
+        "nivel_psi": "estable"
+      },
+      "flg_saltotppe12m": {
+        "ks": 0.0029011487299880345,
+        "nivel_ks": "estable",
+        "psi": 0.009361141540938261,
+        "nivel_psi": "estable"
+      },
+      "num_incrsaldispefe06m": {
+        "ks": 0.00699792552825762,
+        "nivel_ks": "estable",
+        "psi": 0.009664446565598953,
+        "nivel_psi": "estable"
+      },
+      "seg_un": {
+        "ks": 0.011643042734968412,
+        "nivel_ks": "estable",
+        "psi": 0.010195050107884358,
+        "nivel_psi": "estable"
+      },
+      "beta_pctusotcr12m": {
+        "ks": 0.02069849157322784,
+        "nivel_ks": "estable",
+        "psi": 0.016858458868240396,
+        "nivel_psi": "estable"
+      },
+      "rat_disefepnm01": {
+        "ks": 0.008456884765410955,
+        "nivel_ks": "estable",
+        "psi": 0.0004902135644937478,
+        "nivel_psi": "estable"
+      },
+      "pct_usotcrm01": {
+        "ks": 0.019250579650235577,
+        "nivel_ks": "estable",
+        "psi": 0.009338322562678365,
+        "nivel_psi": "estable"
+      },
+      "beta_saltotppe12m": {
+        "ks": 0.012023926083981618,
+        "nivel_ks": "estable",
+        "psi": 0.00037154567885792054,
+        "nivel_psi": "estable"
+      },
+      "ctd_entrdm01": {
+        "ks": 0.004875532236753799,
+        "nivel_ks": "estable",
+        "psi": 0.007747438973087813,
+        "nivel_psi": "estable"
+      },
+      "prm_saltotrdpj03m": {
+        "ks": 0.013960418865649027,
+        "nivel_ks": "estable",
+        "psi": 0.0010860267599507615,
+        "nivel_psi": "estable"
+      }
+    },
+    "score": {
+      "ks": 0.03354209376427908,
+      "nivel_ks": "estable"
+    },
+    "comparacion": {
+      "ambas": [
+        "ctd_camptototrcnl06m",
+        "ctd_sms_received",
+        "senthtml_1m"
+      ],
+      "solo_psi": [],
+      "solo_ks": [
+        "cre_sldtotfinprm03",
+        "ingreso_neto",
+        "pas_1m_avg3m"
+      ]
+    }
+  },
+  "datos_preprocesados": {
+    "disponible": true,
+    "variables": {
+      "monto": {
+        "psi_entrada": 0.014934262206908326,
+        "psi_preprocesada": 0.014934262206908326,
+        "nivel_preprocesada": "estable"
+      },
+      "tea": {
+        "psi_entrada": 0.003493467212658894,
+        "psi_preprocesada": 0.004252668602269264,
+        "nivel_preprocesada": "estable"
+      },
+      "ingreso_neto": {
+        "psi_entrada": 0.0359614513232372,
+        "psi_preprocesada": 0.0359614513232372,
+        "nivel_preprocesada": "estable"
+      },
+      "mnt_ptm": {
+        "psi_entrada": 0.00529104887749605,
+        "psi_preprocesada": 0.00529104887749605,
+        "nivel_preprocesada": "estable"
+      },
+      "sldvig_tcrsrcf": {
+        "psi_entrada": 0.0002658730106901256,
+        "psi_preprocesada": 8.283720637856378e-05,
+        "nivel_preprocesada": "estable"
+      },
+      "ant_ultprdallsf": {
+        "psi_entrada": 0.014927855661917174,
+        "psi_preprocesada": 0.014927005547463587,
+        "nivel_preprocesada": "estable"
+      },
+      "nro_configuracion_6m": {
+        "psi_entrada": 0.0015204924713493827,
+        "psi_preprocesada": 0.0014943335233385526,
+        "nivel_preprocesada": "estable"
+      },
+      "nro_transfer_6m": {
+        "psi_entrada": 0.0029658786507520477,
+        "psi_preprocesada": 0.0025775079567021126,
+        "nivel_preprocesada": "estable"
+      },
+      "nro_producto_6m": {
+        "psi_entrada": 0.0012023153379719378,
+        "psi_preprocesada": 0.0011711584670365124,
+        "nivel_preprocesada": "estable"
+      },
+      "cre_sldtotfinprm03": {
+        "psi_entrada": 0.028225419890091086,
+        "psi_preprocesada": 0.027883237080350162,
+        "nivel_preprocesada": "estable"
+      },
+      "ctd_campecsm01": {
+        "psi_entrada": 0.00037546468020891843,
+        "psi_preprocesada": 0.004958720411947416,
+        "nivel_preprocesada": "estable"
+      },
+      "max_campecs06m": {
+        "psi_entrada": 0.0,
+        "psi_preprocesada": 7.154319943410191e-05,
+        "nivel_preprocesada": "estable"
+      },
+      "ctd_camptotm01": {
+        "psi_entrada": 0.023051591277683463,
+        "psi_preprocesada": 0.029201847066189442,
+        "nivel_preprocesada": "estable"
+      },
+      "ctd_camptot06m": {
+        "psi_entrada": 0.006242941984522924,
+        "psi_preprocesada": 0.006242941984522924,
+        "nivel_preprocesada": "estable"
+      },
+      "ctd_camptototrcnl06m": {
+        "psi_entrada": 0.21219767089325595,
+        "psi_preprocesada": 0.21219767089325595,
+        "nivel_preprocesada": "moderado"
+      },
+      "ctd_sms_received": {
+        "psi_entrada": 0.2827366833105842,
+        "psi_preprocesada": 0.2827366833105842,
+        "nivel_preprocesada": "alto"
+      },
+      "prm_cnt_fee_amt_u7d": {
+        "psi_entrada": 0.018476819864036115,
+        "psi_preprocesada": 0.017920573713512706,
+        "nivel_preprocesada": "estable"
+      },
+      "telefonos_6meses": {
+        "psi_entrada": 0.005076368514971555,
+        "psi_preprocesada": 0.0024210645523085024,
+        "nivel_preprocesada": "estable"
+      },
+      "prom_score_acepta_12meses": {
+        "psi_entrada": 0.015012673980442743,
+        "psi_preprocesada": 0.01627353955418617,
+        "nivel_preprocesada": "estable"
+      },
+      "dif_no_gestionado_4meses": {
+        "psi_entrada": 0.007385341112073709,
+        "psi_preprocesada": 0.007385333726769516,
+        "nivel_preprocesada": "estable"
+      },
+      "dif_contacto_efectivo_10meses": {
+        "psi_entrada": 0.009269547782607367,
+        "psi_preprocesada": 0.009461116389474649,
+        "nivel_preprocesada": "estable"
+      },
+      "ctd_app_productos_m1": {
+        "psi_entrada": 0.0018855289038486886,
+        "psi_preprocesada": 0.0018855270183273283,
+        "nivel_preprocesada": "estable"
+      },
+      "monto_consumos_ecommerce_tc": {
+        "psi_entrada": 0.00256644382511235,
+        "psi_preprocesada": 0.0025662683570816082,
+        "nivel_preprocesada": "estable"
+      },
+      "avg_sald_pas_3m": {
+        "psi_entrada": 0.00023310917279738524,
+        "psi_preprocesada": 0.00025933454349823384,
+        "nivel_preprocesada": "estable"
+      },
+      "act_avg6m_max12m": {
+        "psi_entrada": 0.00045480245371807535,
+        "psi_preprocesada": 0.00043160419201004023,
+        "nivel_preprocesada": "estable"
+      },
+      "act_1m_avg3m": {
+        "psi_entrada": 0.004639428008471656,
+        "psi_preprocesada": 0.004286396698987874,
+        "nivel_preprocesada": "estable"
+      },
+      "pas_avg6m_max12m": {
+        "psi_entrada": 0.0020898819375043394,
+        "psi_preprocesada": 0.0004824232207406234,
+        "nivel_preprocesada": "estable"
+      },
+      "pas_1m_avg6m": {
+        "psi_entrada": 0.004381013067471951,
+        "psi_preprocesada": 0.004207253896598191,
+        "nivel_preprocesada": "estable"
+      },
+      "pas_1m_avg3m": {
+        "psi_entrada": 0.016766433223805652,
+        "psi_preprocesada": 0.01619821951989449,
+        "nivel_preprocesada": "estable"
+      },
+      "prop_atm_4m": {
+        "psi_entrada": 0.0006253966973207249,
+        "psi_preprocesada": 1.608617788799022e-06,
+        "nivel_preprocesada": "estable"
+      },
+      "cnl_atm_p4m_p12m": {
+        "psi_entrada": 0.0009264775946278173,
+        "psi_preprocesada": 0.0007773023448386568,
+        "nivel_preprocesada": "estable"
+      },
+      "cnl_age_p4m_p12m": {
+        "psi_entrada": 0.00019133305131970534,
+        "psi_preprocesada": 0.00012787660478120907,
+        "nivel_preprocesada": "estable"
+      },
+      "max_nact_12m": {
+        "psi_entrada": 1.2767748362532644e-05,
+        "psi_preprocesada": 0.0002995302884333611,
+        "nivel_preprocesada": "estable"
+      },
+      "nprod_1m": {
+        "psi_entrada": 7.334275634169293e-05,
+        "psi_preprocesada": 5.845817919373624e-05,
+        "nivel_preprocesada": "estable"
+      },
+      "senthtml_1m": {
+        "psi_entrada": 0.22744089945682622,
+        "psi_preprocesada": 0.17018982307822716,
+        "nivel_preprocesada": "moderado"
+      },
+      "openhtml_1m": {
+        "psi_entrada": 0.006637434579483199,
+        "psi_preprocesada": 0.005133710248675909,
+        "nivel_preprocesada": "estable"
+      },
+      "avg_openhtml_6m": {
+        "psi_entrada": 0.006029929736819722,
+        "psi_preprocesada": 0.004977672354417263,
+        "nivel_preprocesada": "estable"
+      },
+      "bpitrx_1m": {
+        "psi_entrada": 7.851373160675395e-05,
+        "psi_preprocesada": 7.851365309325776e-05,
+        "nivel_preprocesada": "estable"
+      },
+      "apppag_1m": {
+        "psi_entrada": 0.001180860728691379,
+        "psi_preprocesada": 0.0010835821860525532,
+        "nivel_preprocesada": "estable"
+      },
+      "cre_lin_tc_rccibk_m07": {
+        "psi_entrada": 0.004059351983208743,
+        "psi_preprocesada": 0.004059351983208743,
+        "nivel_preprocesada": "estable"
+      },
+      "lin_tcrrstsf03m": {
+        "psi_entrada": 0.001533389594359463,
+        "psi_preprocesada": 0.001533389594359463,
+        "nivel_preprocesada": "estable"
+      },
+      "max_usotcribksf06m": {
+        "psi_entrada": 0.0008779759938630314,
+        "psi_preprocesada": 0.0008779759938630314,
+        "nivel_preprocesada": "estable"
+      },
+      "max_usotcrrstsf03m": {
+        "psi_entrada": 0.0005800470849332546,
+        "psi_preprocesada": 0.0005800470849332546,
+        "nivel_preprocesada": "estable"
+      },
+      "prom_pct_saldopprcc6m": {
+        "psi_entrada": 0.00010331369689350209,
+        "psi_preprocesada": 0.00010331369689350209,
+        "nivel_preprocesada": "estable"
+      },
+      "prm_lintcribksf03m": {
+        "psi_entrada": 0.0008211574072943002,
+        "psi_preprocesada": 0.0008211574072943002,
+        "nivel_preprocesada": "estable"
+      },
+      "prom_sow_lintcribksf3m": {
+        "psi_entrada": 0.0006769202803778213,
+        "psi_preprocesada": 0.0006769202803778213,
+        "nivel_preprocesada": "estable"
+      },
+      "prom_uso_tc_rccsf3m": {
+        "psi_entrada": 0.001155597457881278,
+        "psi_preprocesada": 0.001155597457881278,
+        "nivel_preprocesada": "estable"
+      },
+      "dsv_svppallsf06m": {
+        "psi_entrada": 0.0010819197721713822,
+        "psi_preprocesada": 0.0010819197721713822,
+        "nivel_preprocesada": "estable"
+      },
+      "prm_svprmlibdis06m": {
+        "psi_entrada": 0.0,
+        "psi_preprocesada": 0.0,
+        "nivel_preprocesada": "estable"
+      },
+      "prm_svprmecs06m": {
+        "psi_entrada": 0.0015209156714661408,
+        "psi_preprocesada": 0.0015209156714661408,
+        "nivel_preprocesada": "estable"
+      },
+      "flg_saltotppe12m": {
+        "psi_entrada": 0.009361141540938261,
+        "psi_preprocesada": 0.009395593190514731,
+        "nivel_preprocesada": "estable"
+      },
+      "num_incrsaldispefe06m": {
+        "psi_entrada": 0.009664446565598953,
+        "psi_preprocesada": 0.0098309735096117,
+        "nivel_preprocesada": "estable"
+      },
+      "seg_un": {
+        "psi_entrada": 0.010195050107884358,
+        "psi_preprocesada": 0.01088606088470419,
+        "nivel_preprocesada": "estable"
+      },
+      "beta_pctusotcr12m": {
+        "psi_entrada": 0.016858458868240396,
+        "psi_preprocesada": 0.005719365710396201,
+        "nivel_preprocesada": "estable"
+      },
+      "rat_disefepnm01": {
+        "psi_entrada": 0.0004902135644937478,
+        "psi_preprocesada": 0.00022688825642909114,
+        "nivel_preprocesada": "estable"
+      },
+      "pct_usotcrm01": {
+        "psi_entrada": 0.009338322562678365,
+        "psi_preprocesada": 0.009281866150299923,
+        "nivel_preprocesada": "estable"
+      },
+      "beta_saltotppe12m": {
+        "psi_entrada": 0.00037154567885792054,
+        "psi_preprocesada": 8.921093366197507e-05,
+        "nivel_preprocesada": "estable"
+      },
+      "ctd_entrdm01": {
+        "psi_entrada": 0.007747438973087813,
+        "psi_preprocesada": 0.0077830787864525235,
+        "nivel_preprocesada": "estable"
+      },
+      "prm_saltotrdpj03m": {
+        "psi_entrada": 0.0010860267599507615,
+        "psi_preprocesada": 0.0,
+        "nivel_preprocesada": "estable"
+      },
+      "grp_campecs06m": {
+        "psi_entrada": 0.021604974252129372,
+        "psi_preprocesada": 0.012398232489807776,
+        "nivel_preprocesada": "estable"
+      },
+      "ent_1erlntcrallsfm01": {
+        "psi_entrada": 0.001924876702741323,
+        "psi_preprocesada": 0.0007977836046264661,
+        "nivel_preprocesada": "estable"
+      }
+    },
+    "etapa_del_drift": {
+      "ambas": [
+        "ctd_camptototrcnl06m",
+        "ctd_sms_received",
+        "senthtml_1m"
+      ],
+      "solo_entrada": [],
+      "solo_preprocesada": []
+    }
+  }
+}
