@@ -83,3 +83,110 @@ La Sección 5 de la guía indica que `monto`, `prob_value_contact` y `grp_campec
 ### Respuestas de la simulación p7–p10 (Sección 9)
 
 Ver README. En resumen: la población empieza a moverse en p7 (`senthtml_1m`, `ctd_camptototrcnl06m`, PSI moderado), supera el umbral alto en p8 (`ctd_sms_received`) y se agrava en p9–p10 (`ctd_camptototrcnl06m`, `senthtml_1m`, `grp_campecs06m`), mientras el PSI del score se mantiene estable (< 0.04) y la calidad predictiva no alerta. La dimensión tecnológica solo alerta (moderado) en p10, por volumen (+34 % frente a la referencia).
+
+
+# Práctica 4: cartera
+
+## D15. Limpieza de datos y variables descartadas (Integrante 1)
+
+_Pendiente._
+
+## D16. Ventana temporal y rezago de cada target (Integrante 1)
+
+_Pendiente._
+
+## D17. Combinación de modelos en ganancia esperada y grupos (Integrante 2)
+
+- **Ganancia esperada** (fórmula de la guía): P(toma) x monto estimado x (1 - P(cancela en 3 meses)). Limitación: no considera tasa (TEA) ni plazo, por lo que no mide los intereses.
+- **Tope del monto:** el monto estimado no supera el monto ofertado, como criterio conservador para no inflar la ganancia esperada. En p1-p6, 2,466 de 59,622 compradores (4.1 %) desembolsaron más que la oferta, como máximo 4.3 % más; se acepta subestimar esos casos. El MAE de backtesting del modelo de monto debe aplicar el mismo tope (por coordinar con el integrante 1). Alternativas descartadas: sin tope; oferta + 5 %.
+- **Grupos de ejecución:** percentiles mensuales de la ganancia esperada con las proporciones de la Práctica 3 (grupo 1 = 5 % superior, grupo 10 = 3.5 % inferior). No se optimizaron: no se cuenta con costos ni capacidad de campaña. La ganancia que concentra cada grupo es informativa y no define los cortes. Alternativa descartada: cortes por ganancia acumulada.
+- **Calibración de probabilidades:** por confirmar.
+
+- **Referencia del drift del score:** fija en p4-p6 (oficial: define semáforo, alertas y cortes de buckets). Como información adicional se reporta el PSI frente a los 3 meses anteriores (ventana móvil), que no genera alertas. La referencia fija solo se actualiza cuando se cambia el modelo. Alternativas descartadas: solo p6; solo ventana móvil (un cambio gradual podría pasar desapercibido y la guía pide la referencia de entrenamiento).
+
+- **Importancia para el PSI ponderado y las 5 variables principales:** SHAP por ahora (continuidad con la P3), disponible para modelos CatBoost; si un modelo no lo es, el código usa permutación como respaldo y el reporte indica el método de cada uno. Provisional: se reevalúa con los modelos de monto y fuga.
+
+- **Umbrales de PSI:** ámbar desde 0.10 y rojo desde 0.25. La guía de la práctica los propone como referencia para el drift del score; se extienden al PSI por variable y al PSI ponderado para mantener un criterio uniforme. Un rojo inicia una revisión y no dispara por sí solo un reentrenamiento. Se reevalúan si generan demasiadas o muy pocas alertas. Alternativa descartada: cortes más estrictos (0.05 / 0.15), sin evidencia que los respalde.
+
+- **Migración entre buckets:** matriz mes anterior vs mes actual (deciles con los mismos cortes de la referencia). El semáforo usa el mayor cambio, frente al mes anterior, en el tamaño de un bucket o en la diagonal: ámbar desde 3 puntos y rojo desde 6 (umbrales de la guía). En p7 no hay diagonal previa y solo se evalúa el cambio de tamaño frente a p6. La matriz incluye a los clientes presentes en ambos meses. Alternativa descartada: comparar contra la referencia, que ya cubre el PSI del score.
+
+- **Tasa de venta por grupo:** la guía la define como ventas sobre leads gestionados. No identificamos en los datos una columna que registre la gestión, por lo que asumimos que todos los clientes puntuados fueron gestionados y se divide entre todos los del grupo. Limitación: si no se contactó a todos, la tasa real sería distinta y podría cambiar el orden entre grupos; con el registro de gestión se corregiría el denominador. Como los grupos se ordenan por ganancia esperada, la alerta de orden se lee junto con la ganancia real por grupo. Umbrales de la guía: ámbar bajo 93 % y rojo bajo 80 %. Alternativa descartada: estimar quién fue contactado con otras columnas, porque no se puede comprobar.
+
+- **Alerta de negocio:** se compara la relación real/esperado del 20 % superior con la de la referencia fija p4-p6. La guía pide alertar una caída sostenida dos meses sin fijar su tamaño; se usa de forma provisional una caída relativa mayor al 10 % (analogía con la tolerancia `max_decay_percent` del proyecto): un mes es ámbar, dos seguidos rojo. La alerta preventiva avisa si la caída crece mes a mes. Limitaciones: la referencia son meses de entrenamiento (puede ser optimista) y el valor real solo existe hasta p9. Alternativas descartadas: caída del 20 %, solo p6 y ventana móvil (se acostumbra a una caída lenta).
+
+- **Alerta preventiva por tendencia (extra):** la guía pide avisar antes de que un indicador cruce el rojo, sin fijar la regla. Se activa si el indicador aún no está en rojo, sus últimos 3 valores empeoran seguidos y, al ritmo promedio, alcanzaría el límite en 2 meses o menos. Tres valores evitan reaccionar a una sola variación; el horizonte de 2 meses deja tiempo para investigar. No dispara reentrenamiento. Limitaciones: proyección lineal, como pronto avisa en p9 y los valores 3 y 2 son criterio de diseño aún no validado. Alternativas descartadas: 2 valores (más falsas alarmas) y 4 valores (avisa tarde).
+
+### Gatillo del challenger (Integrante 2)
+
+- **Regla:** se activa si el indicador principal del modelo está en rojo (caída de AUC en propensión y fuga; MAE en monto) o si hay dos tipos de indicador directo distintos en rojo (varias variables en rojo en variable-target cuentan como uno).
+- Un drift de datos o del score sin caída de desempeño no lo activa. Sin target maduro no se activa.
+- Activarlo significa entrenar y comparar un candidato; el reemplazo del champion requiere comparación y aprobación.
+- **Justificación:** `cancela_3m` llega con tres meses de rezago, y exigir un segundo mes retrasaría más la respuesta. Riesgo: un mes atípico puede activarlo.
+- Alternativa descartada: exigir el indicador principal en rojo dos meses seguidos.
+
+### Runbook de monitoreo (Integrante 2; coordinar con D18)
+
+La guía exige un umbral y una acción por indicador. Los umbrales marcados como "Guía" son de referencia; las acciones, responsables y plazos son propuestas del equipo, aún no validadas.
+
+| Indicador | Umbral ámbar / rojo | Origen del umbral | Acción en ámbar | Acción en rojo | Justificación |
+|---|---|---|---|---|---|
+| `psi_score` | 0.10 / 0.25 | Guía | Revisar qué variables cambiaron. | Revisar también desempeño y calibración si ya hay resultado; no reentrenar solo por esto. | El cambio de score no prueba que el modelo falle |
+| `psi_ponderado` | 0.10 / 0.25 | Propio (extiende el del score) | Revisar las variables que más aportan. | Revisar fuente, nulos y definiciones; si es error de datos, corregir y repetir el mes. | Primero se descarta un problema de datos |
+| `psi_variable` | 0.10 / 0.25 | Propio (extiende el del score) | Revisar la variable y vigilarla. | Revisar fuente, nulos y definición; si es error de datos, corregir y repetir el mes. | Primero se descarta un problema de datos |
+| `migracion` | 3 / 6 puntos | Guía | Identificar qué buckets cambiaron. | Validar la campaña antes de ejecutarla. | Los cambios afectan a quién se prioriza |
+| `caida_auc` | caída de 2 / 5 puntos | Guía | Revisar calibración y variable-target. | Preparar challenger. | El modelo ordena peor |
+| `error_mae` | sube 10 % / 25 % | Guía | Revisar el error por tramo de monto. | Preparar challenger de monto. | Estima peor los soles |
+| `sesgo_monto` | 5 % / 10 % del monto medio | Propio | Vigilar la dirección del sesgo. | Revisar antes de usar la ganancia. | Un sesgo infla o reduce la ganancia |
+| `calibracion` | O/E fuera de 0.9-1.1 / 0.8-1.2 | Guía | Revisar el observado/esperado por decil. | Advertir que la ganancia puede estar sesgada y evaluar corrección. | La ganancia usa las probabilidades |
+| `relacion_target` | solo rojo: cambia el orden o difiere más de 30 % | Guía (tramo relevante de 5 % es propio) | - | Analizar el tramo que cambió y confirmar que tenga suficientes casos. | Puede indicar concept drift |
+| `orden_grupos` | bajo 93 % / 80 % | Guía | Contrastar con la ganancia real por grupo. | Revisar la priorización antes de la siguiente campaña. | Vender menos no siempre significa valer menos |
+| `ganancia_top20` | caída de 10 %: un mes / dos seguidos | Propio (los dos meses son de la guía) | Revisar la selección del 20 % superior. | Escalar al área comercial y revisar la selección. | Una caída sostenida afecta el valor |
+| `llegada_datos` | solo rojo: falta un archivo | Propio | - | Escalar al área de datos y no dar el mes por completo. | El análisis quedaría incompleto |
+| `duracion` | 1.5x / 2x (provisional) | Propio (factores preliminares de la P3) | Vigilar la siguiente corrida. | Revisar logs y recursos, corregir la causa y volver a medir. | Detecta retrasos; no invalida los resultados |
+
+- **Responsable y plazo:** en ámbar, el responsable del monitoreo antes de la siguiente corrida; en rojo, el responsable de datos o del modelo según la causa, en 2 días hábiles y antes de ejecutar una campaña afectada.
+- Las alertas preventivas usan la acción de ámbar.
+- **Duración (provisional):** los factores 1.5 y 2 se heredan de la P3 y no están calibrados para la cartera. Hoy se mide la función de monitoreo, no el DAG completo.
+- Un cambio de umbral se anota con valor anterior, nuevo, motivo y evidencia. Los meses usados para ajustarlo no cuentan como comprobación independiente.
+
+### Pendientes (Integrante 2)
+
+Revisar cuando el integrante 1 entregue modelos y métricas de backtesting. Los valores en config.yaml o en el código son provisionales.
+
+- [ ] Importancia de variables: reevaluar SHAP para monto y fuga según el algoritmo ganador.
+- [ ] Calibración de probabilidades: falta confirmar (propuesta: no ajustar, solo vigilar); revisar con el observado/esperado real y si hubo balanceo de clases.
+- [ ] Tope del monto: confirmar que el integrante 1 lo aplica en el MAE de backtesting.
+- [ ] Sesgo sistemático del monto: revisar el umbral con resultados reales.
+- [ ] Relación variable-target: revisar si genera falsas alertas con resultados reales.
+- [ ] Gatillo del challenger (regla ya decidida): probarla con las métricas de backtesting y la corrida real.
+- [ ] Alerta de negocio: validar el umbral de caída del 10 % con los modelos reales. Si la relación real/esperado sube y baja más de 10 % sin que haya un problema, dará falsas alarmas y habrá que ampliarlo.
+- [ ] Alerta preventiva: comprobar con los modelos reales cuántas veces avisó y en cuántas el indicador llegó realmente al límite.
+- [ ] CT del modelo de fuga: falta diseñarlo (datos y ventana, frecuencia, rezago, comparación con el champion y quién aprueba); coordinar métrica y validación.
+- [ ] Datos: confirmar si los modelos usan data_extra y cómo se comparten los tres modelos.
+
+Por medir o revisar (no dependen del integrante 1):
+
+- [ ] Referencia del drift de variables: falta decidir (valor actual en el código: p1-p6).
+- [ ] Mínimo de casos para medir desempeño: falta decidir (valor actual: 200 filas con resultado).
+- [ ] Duración: medir el DAG completo en Docker en varias corridas (la primera aparte) y recalibrar 1.5 / 2; repetir con los modelos reales.
+- [ ] Runbook: comparar con el tablero y los materiales de la S13.
+
+## D18. Umbrales y acciones del tablero (Integrante 3)
+
+_Pendiente._
+
+## D19. Problema potencial que anticipa el tablero (Integrante 3)
+
+_Pendiente._
+
+## CT del modelo de monto (Integrante 1)
+
+_Pendiente._
+
+## CT del modelo de fuga (Integrante 2)
+
+_Pendiente._
+
+## CT del modelo de propensión (Integrante 3)
+
+_Pendiente._

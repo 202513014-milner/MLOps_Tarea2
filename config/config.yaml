@@ -340,3 +340,93 @@ postprocessing:
   dist_ge: [0, 0.035, 0.087, 0.237, 0.393, 0.529, 0.664, 0.787, 0.862, 0.95, 1.0]
 
 #Se puede incluir PSI con deep learning
+
+# =================== Práctica 4: cartera de tres modelos ===================
+# Cada integrante edita SOLO su bloque (evita conflictos al hacer merge).
+
+# ---- Común (se cambia solo con acuerdo de los tres) ----
+cartera:
+  llaves: [key_value, partition]
+  modelos:
+    propension: {registry_name: automl-venta-financiera, alias: champion, target: target, filas: todos, tipo: clasificacion}
+    monto: {registry_name: cartera-monto, alias: champion, target: monto_aceptado, filas: compradores, tipo: regresion}
+    fuga: {registry_name: cartera-fuga, alias: champion, target: cancela_3m, filas: compradores_con_target, tipo: clasificacion}
+  salida_subdir: cartera          # <output_dir>/cartera/<mes>/scores_cartera.csv (nunca a Git)
+  reportes_dir: reports/data      # JSON agregados del monitoreo (sí a Git)
+  col_ganancia: ganancia_esperada
+  no_features:                    # identificadores, fechas técnicas y targets
+    [key_value, codunicocli, tip_doc, partition, p_fecinformacion, fch_creacion, target, target_venta_1]
+
+# ---- Integrante 1: datos y entrenamiento (D15, D16) ----
+cartera_entrenamiento:
+  train_meses: [p1, p2, p3, p4, p5, p6]
+  oot_meses:
+    monto: [p7, p8, p9, p10, p11, p12]
+    fuga: [p7, p8, p9]            # cancela_3m llega con 3 meses de rezago
+  sample_fraction: 1.0
+  duplicadas_descartar:           # una de cada par (diccionario de datos, sección 4)
+    - contactabilidad
+    - ssff_30d_mora_proxy
+    - ssff_60d_mora_proxy
+    - ssff_90d_mora_proxy
+    - ssff_mora_total_proxy
+    - tenencia_productos
+    - tenencia_configuraciones
+    - navegacion_app_web_total
+    - ssff_mora_30d_score_ultimos_6m
+    - ssff_mora_60d_score_ultimos_6m
+    - ssff_mora_90d_score_ultimos_6m
+    - ssff_mora_total_score_ultimos_6m
+    - ssff_mora_ratio_ultimos_6m
+    - ssff_pressure_index_ultimos_6m
+    - mora_reciente_flag_ultimos_30d
+    - mora_antigua_flag_ultimos_60d
+    - num_productos_tenencia_ultimos_6m
+    - num_configuraciones_tenencia_ultimos_6m
+    - ratio_productos_activos_tenencia_ultimos_6m
+    - deuda_por_producto_tenencia_ultimos_6m
+    - interacciones_app_web_ultimos_1m
+    - share_interacciones_app_ultimos_1m
+    - share_interacciones_web_ultimos_1m
+    - ratio_apertura_html_ultimos_1m
+    - ratio_engagement_app_ultimos_1m
+    - sms_touchpoints_ultimos_1m
+    - html_touchpoints_ultimos_1m
+    - balance_actividad_digital_ultimos_1m
+
+# ---- Integrante 2: inferencia y monitoreo (D17) ----
+cartera_inferencia:
+  usar_simulados: true            # false cuando monto y fuga estén registrados
+  dag_id: cartera_inference_pipeline
+  tope_monto_oferta: true       # conservador: el monto estimado no supera el monto ofertado
+  # cortes de la Práctica 3, de menor a mayor ganancia: grupo 1 = 5 % superior, grupo 10 = 3.5 % inferior
+  grupos_dist: [0, 0.035, 0.087, 0.237, 0.393, 0.529, 0.664, 0.787, 0.862, 0.95, 1.0]
+
+cartera_monitoreo:
+  dag_id: cartera_monitoring_pipeline
+  referencia_meses: [p1, p2, p3, p4, p5, p6]
+  meses_referencia_score: [p4, p5, p6]   # referencia fija (oficial) de score y buckets
+  ventana_movil_meses: 3                 # solo informativa: no genera alertas
+  muestra_por_mes: 20000          # filas por mes para construir la referencia
+  muestra_importancia: 3000
+  semilla: 42
+  metricas_backtest: reports/data/referencia_modelos.json   # lo entrega el integrante 1
+  top_variables: 5
+  min_filas_desempeno: 200
+  psi: {ambar: 0.10, rojo: 0.25}
+  caida_auc_puntos: {ambar: 2, rojo: 5}
+  ratio_oe: {ambar: 0.1, rojo: 0.2}            # |O/E - 1|
+  relacion_dif_relativa: 0.30
+  tramo_relevante_pct: 0.05
+  orden_grupos_pct: {ambar: 93, rojo: 80}
+  mae_aumento_pct: {ambar: 10, rojo: 25}
+  sesgo_relativo: 0.10                         # |sesgo| / monto medio real que se considera sistemático
+  migracion_puntos: {ambar: 3, rojo: 6}
+  negocio_caida_relativa: 0.10                 # un mes: ámbar; dos seguidos: rojo
+  tiempo_ratio: {ambar: 1.5, rojo: 2.0}
+  tendencia_meses: 3                           # extra: valores seguidos empeorando
+  tendencia_horizonte: 2                       # extra: avisa si cruzaría el rojo en estos meses
+
+# ---- Integrante 3: tablero (D18, D19) ----
+cartera_tablero:
+  salida: reports/tablero_cartera.html
