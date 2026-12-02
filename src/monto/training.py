@@ -55,7 +55,7 @@ def entrenar(config):
         "prediction_limit":"clip(pred, 0, monto ofertado), aplicado en HPO, backtesting e inferencia",
         "p1_p6_buyers_above_offer":buyers_over_offer,
         "p1_p6_pct_buyers_above_offer":float(buyers_over_offer/max(len(train_all),1)*100),
-        "p1_p6_max_observed_over_offer_pct":max_over_offer_pct, 
+        "p1_p6_max_observed_over_offer_pct":max_over_offer_pct,
         "oot_results":bt.to_dict(orient="records")}
     from src.monto.registry import guardar_modelo
     persisted=guardar_modelo(model,metadata,output_dir)
