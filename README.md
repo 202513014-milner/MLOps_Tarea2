@@ -338,3 +338,10 @@ La entrega es la URL del mismo repo P2, no este ZIP. Este paquete no incluye ni 
 Los notebooks heredados son material de P2; el reporte de P3 se consulta en data/output/runs/<clave>/report.md.
 
 La entrega de la P3 es por push a `main` (último commit antes del sábado 14/11 9:00 a.m.); la URL y el hash se registran en el aula virtual.
+
+## Tarea 4 — Modelo 2: monto de adquisición
+
+Se incorporó un pipeline de regresión para estimar el monto de adquisición de los clientes compradores. XGBoost fue seleccionado como campeón por su MAE promedio de **S/ 1,447.95** en la validación temporal p4–p6. El RMSE fue **S/ 2,865.00** y el error absoluto agregado medio, **S/ 269,282**. En el backtesting p7–p12, el MAE mensual estuvo entre **S/ 1,436.93** y **S/ 1,650.60**. Las predicciones se limitan al intervalo de cero a `monto`, el monto ofertado.
+
+- [Documentación y resultados](docs/monto_adquisicion_README.md)
+- [Reportes y evidencias de MLflow](docs/evidencias/monto_adquisicion/)

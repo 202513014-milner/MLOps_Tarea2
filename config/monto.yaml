@@ -1,0 +1,57 @@
+# Configuración aislada del modelo 2. No modifica config.yaml de propensión.
+input_dir: data/input
+output_dir: data/output/model2_monto_adquisicion
+train_months: [1, 2, 3, 4, 5, 6]
+oot_months: [7, 8, 9, 10, 11, 12]
+target_buy: target
+target_amount: monto_aceptado
+offer_column: monto
+random_seed: 42
+estimator_threads: 1
+min_train_months: 3
+include_external_boosters: true
+numeric_fill: -9999999
+scale_numeric: true
+categorical_features: []
+# Pares redundantes señalados en diccionario_datos.md: conservar la versión original
+# y excluir la derivada extra. Documentar si se cambia esta decisión.
+drop_features:
+  - deuda_ssff_score
+  - navegacion_app_web
+  - ssff_30d_mora_proxy
+  - ssff_60d_mora_proxy
+  - ssff_90d_mora_proxy
+  - ssff_mora_total_proxy
+  - ssff_mora_ratio
+  - ssff_pressure_index
+  - mora_reciente_flag
+  - mora_antigua_flag
+  - tenencia_productos
+  - tenencia_configuraciones
+  - tenencia_activa_ratio
+  - deuda_por_tenencia
+  - navegacion_app_web_total
+  - navegacion_app_share
+  - navegacion_web_share
+  - engagement_web_ratio
+  - engagement_app_ratio
+  - touchpoint_sms_ratio
+  - html_touchpoint_score
+  - digital_activity_balance
+ridge_alpha: [1.0, 10.0]
+tree_leaf: [5, 20]
+max_features: [0.6, 1.0]
+boost_estimators: [100, 200]
+boost_depth: [2, 3]
+xgb_depth: [4, 6]
+lgb_leaves: [15, 31]
+cat_iterations: [250, 500]
+cat_depth: [5, 7]
+learning_rate: [0.05]
+mlflow:
+  enabled: false
+  tracking_uri: null # completar tras verificar que es el servidor compartido correcto
+  experiment: automl-venta-financiera-monto-adquisicion
+  registered_model_name: automl-venta-financiera-monto-adquisicion
+  alias: champion
+  promote_champion: false
