@@ -345,3 +345,33 @@ Se incorporó un pipeline de regresión para estimar el monto de adquisición de
 
 - [Documentación y resultados](docs/monto_adquisicion_README.md)
 - [Reportes y evidencias de MLflow](docs/evidencias/monto_adquisicion/)
+
+## Práctica 4 — Modelo 3: fuga (`cancela_3m`)
+
+CatBoost calibrado con 10 variables, registrado en MLflow como `cartera-fuga` (alias `champion`). En p9: AUC 0.762 y 66.3 % del interés en riesgo capturado en el 20 % superior.
+
+### Cómo ejecutarlo
+
+1. Colocar en `data/input` los archivos `pN_extrac.csv`, `pN_data_extra.csv` y `pN_targets_extra.csv` de p1 a p9.
+2. Levantar los servicios: `docker compose up -d`.
+3. En Airflow (http://localhost:8080) lanzar `fuga_training_pipeline`.
+   - Sin parámetros: corrida real (15 trials, 100 % de compradores).
+   - Prueba rápida: `{"n_trials": 1, "sample_fraction": 0.1}`; registra en `cartera-fuga-prueba` y no toca el campeón.
+4. Revisar `reports/data/fuga_reporte.md` y el modelo en MLflow (http://localhost:5000).
+
+Pruebas: `python -m pytest tests/test_fuga.py`.
+
+### Archivos
+
+| Archivo | Contenido |
+|---|---|
+| `config/fuga.yaml` | Meses, rezago, HPO, métrica de negocio y las 10 variables |
+| `src/fuga/pipeline.py` | Etapas del entrenamiento |
+| `src/fuga/modelo.py` | Campeón calibrado (`feature_names_in_`, `predict_proba`) |
+| `dags/fuga_training_dag.py` | DAG de Airflow |
+| `scripts/fuga_shap.py`, `scripts/fuga_seleccion.py` | Evidencia de la selección de variables |
+
+Para repetir la selección: quitar `variables` de `config/fuga.yaml`, correr el DAG y luego, con `docker compose exec airflow-scheduler`, ejecutar `python scripts/fuga_shap.py` y `python scripts/fuga_seleccion.py`.
+
+Decisiones: `docs/fuga_decisiones.md` y `docs/decisiones_diseno.md`. La inferencia de la cartera completa requiere además los modelos de propensión y monto.
+

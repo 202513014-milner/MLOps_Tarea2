@@ -87,6 +87,50 @@ Ver README. En resumen: la población empieza a moverse en p7 (`senthtml_1m`, `c
 
 # Práctica 4: cartera
 
+## Modelo de fuga: funcionamiento, limpieza y ventanas (Integrante 2; aporta a D15 y D16)
+
+Predice `cancela_3m` (cancelar todo el préstamo en los primeros 3 meses). Su probabilidad entra en la ganancia esperada como `(1 - P(cancela))`. Detalle y evidencia: `docs/fuga_decisiones.md`.
+
+### Datos y limpieza (D15)
+
+- **Unión:** `pN_extrac` + `pN_data_extra` + `pN_targets_extra` por `key_value` y `partition`, con el código común (`src/cartera/comun/datos.py`).
+- **Filas:** solo compradores (`target = 1`) con `cancela_3m` conocido.
+- **Fuera por regla:** identificadores, fechas técnicas, targets, información futura (`monto_aceptado`, `copamiento` y demás de `targets_extra`) y las duplicadas de `cartera_entrenamiento.duplicadas_descartar`. Quedan 84 variables.
+- **Selección con SHAP:** SHAP en p4-p6 con los cortes con rezago. Regla fijada antes de comparar: el grupo más pequeño cuyo AUC no baje más de 0.005. Con 10 variables el AUC fue 0.7749 frente a 0.7724 con 84 (XGBoost).
+- **Variables finales:** `urgencia_financiera`, `ssff_mora_ratio`, `tea`, `cre_sldtotfinprm03`, `prm_svprmecs06m`, `mora_reciente_flag`, `fraccion_deuda_ingreso`, `ssff_pressure_index`, `cem_cuota_max`, `monto`.
+- **Preprocesamiento (el del parcial):** numéricas con nulos en -9999999 y escalado; categóricas con `SV` y One-Hot, ajustado dentro de cada corte.
+
+### Ventana y rezago (D16)
+
+| Uso | Entrena | Evalúa |
+|---|---|---|
+| Validación (HPO y elección) | p1; p1-p2; p1-p3 | p4; p5; p6 |
+| Modelo final | p1-p6 | - |
+| Backtesting | - | p7, p8, p9 |
+
+`cancela_3m` se conoce 3 meses después, por eso para evaluar el mes M se entrena solo hasta M-3. El modelo final usa p1-p6, conocido completo recién en p9: **p9 es la única prueba limpia**; p7 y p8 son de referencia. De p10 en adelante no hay respuesta: se puntúa, pero no se evalúa.
+
+### Cómo funciona el pipeline (DAG `fuga_training_pipeline`)
+
+1. `validate_data`: comprueba MLflow, archivos, columnas y clases.
+2. `prepare_data`: guarda los compradores por mes.
+3. `hpo` (9 tareas): los 9 algoritmos del parcial con Optuna (hasta 15 trials o 600 s), maximizando el AUC medio de validación. Balanceo con pesos en 7; AdaBoost y Gradient Boosting sin ellos.
+4. `select_hpo`: reúne los mejores parámetros.
+5. `train`: reentrena los 9 con p1-p6 y mide el tiempo (reemplaza al benchmark del parcial).
+6. `get_best_model`: regla del parcial: AUC >= 0.55, decay <= 10 %, mayor métrica de negocio; empate de 0.005 se decide por AUC y luego tiempo.
+7. `calibrate`: calibración sigmoide del campeón con sus predicciones de p4-p6.
+8. `backtesting`: AUC, probabilidad media frente a tasa real y captura de interés en p7-p9.
+9. `register_champion`: registra `cartera-fuga` con alias `champion` y etiquetas de datos y código.
+10. `generate_report`: escribe `reports/data/fuga_reporte.md` y el AUC de referencia en `referencia_modelos.json`.
+
+**Métrica de negocio:** interés en riesgo (`monto_aceptado x TEA x plazo / 12`) de quienes cancelan que queda en el 20 % superior, ordenando por probabilidad calibrada x interés. `monto_aceptado` y el plazo se usan solo para evaluar, nunca como variables. El 20 % es un supuesto. La métrica se cambió después de ver la primera corrida (ordenar solo por probabilidad capturaba menos que el azar).
+
+### Resultado (v4)
+
+CatBoost. Validación: AUC 0.7741 y 60.7 % del interés en riesgo. En p9: AUC 0.762, 66.3 % capturado (solo por interés, sin modelo: 51.6 %) y observado/esperado 0.89.
+
+**Limitaciones:** la selección de variables usó los mismos meses de validación y XGBoost; la validación entrena con 1 a 3 meses; el modelo sobrestima levemente; el diccionario no documenta la fórmula de `urgencia_financiera` (28 % del peso SHAP), que se asume disponible al ofertar.
+
 ## D15. Limpieza de datos y variables descartadas (Integrante 1)
 
 _Pendiente._
