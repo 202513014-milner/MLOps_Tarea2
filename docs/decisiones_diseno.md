@@ -148,7 +148,7 @@ _Pendiente._
 
 - **Referencia del drift del score:** fija en p4-p6 (oficial: define semáforo, alertas y cortes de buckets). Como información adicional se reporta el PSI frente a los 3 meses anteriores (ventana móvil), que no genera alertas. La referencia fija solo se actualiza cuando se cambia el modelo. Alternativas descartadas: solo p6; solo ventana móvil (un cambio gradual podría pasar desapercibido y la guía pide la referencia de entrenamiento).
 
-- **Importancia para el PSI ponderado y las 5 variables principales:** SHAP por ahora (continuidad con la P3), disponible para modelos CatBoost; si un modelo no lo es, el código usa permutación como respaldo y el reporte indica el método de cada uno. Provisional: se reevalúa con los modelos de monto y fuga.
+- **Importancia para el PSI ponderado y las 5 variables principales:** SHAP por ahora (continuidad con la P3), disponible para modelos CatBoost; si un modelo no lo es, el código usa permutación como respaldo y el reporte indica el método de cada uno. El campeón de fuga es CatBoost, así que SHAP aplica. Provisional para monto: se reevalúa según su algoritmo ganador.
 
 - **Umbrales de PSI:** ámbar desde 0.10 y rojo desde 0.25. La guía de la práctica los propone como referencia para el drift del score; se extienden al PSI por variable y al PSI ponderado para mantener un criterio uniforme. Un rojo inicia una revisión y no dispara por sí solo un reentrenamiento. Se reevalúan si generan demasiadas o muy pocas alertas. Alternativa descartada: cortes más estrictos (0.05 / 0.15), sin evidencia que los respalde.
 
@@ -197,16 +197,16 @@ La guía exige un umbral y una acción por indicador. Los umbrales marcados como
 
 Revisar cuando el integrante 1 entregue modelos y métricas de backtesting. Los valores en config.yaml o en el código son provisionales.
 
-- [ ] Importancia de variables: reevaluar SHAP para monto y fuga según el algoritmo ganador.
-- [ ] Calibración de probabilidades: falta confirmar (propuesta: no ajustar, solo vigilar); revisar con el observado/esperado real y si hubo balanceo de clases.
+- [ ] Importancia de variables: fuga resuelto (campeón CatBoost, usa SHAP); falta reevaluar monto según el algoritmo ganador.
+- [ ] Calibración de probabilidades: fuga resuelto (calibración sigmoide, ver D17); falta medir propensión con el observado/esperado real y revisar si hubo balanceo de clases.
 - [ ] Tope del monto: confirmar que el integrante 1 lo aplica en el MAE de backtesting.
 - [ ] Sesgo sistemático del monto: revisar el umbral con resultados reales.
 - [ ] Relación variable-target: revisar si genera falsas alertas con resultados reales.
 - [ ] Gatillo del challenger (regla ya decidida): probarla con las métricas de backtesting y la corrida real.
 - [ ] Alerta de negocio: validar el umbral de caída del 10 % con los modelos reales. Si la relación real/esperado sube y baja más de 10 % sin que haya un problema, dará falsas alarmas y habrá que ampliarlo.
 - [ ] Alerta preventiva: comprobar con los modelos reales cuántas veces avisó y en cuántas el indicador llegó realmente al límite.
-- [ ] CT del modelo de fuga: falta diseñarlo (datos y ventana, frecuencia, rezago, comparación con el champion y quién aprueba); coordinar métrica y validación.
-- [ ] Datos: confirmar si los modelos usan data_extra y cómo se comparten los tres modelos.
+- [x] CT del modelo de fuga: diseñado, sin implementar (ver "CT del modelo de fuga").
+- [ ] Datos: fuga usa data_extra; falta confirmar propensión y monto, y cómo se comparten los tres modelos.
 
 Por medir o revisar (no dependen del integrante 1):
 
