@@ -346,7 +346,7 @@ Se incorporó un pipeline de regresión para estimar el monto de adquisición de
 - [Documentación y resultados](docs/monto_adquisicion_README.md)
 - [Reportes y evidencias de MLflow](docs/evidencias/monto_adquisicion/)
 
-## Práctica 4 — Modelo 3: fuga (`cancela_3m`)
+## Modelo fuga
 
 CatBoost calibrado con 10 variables, registrado en MLflow como `cartera-fuga` (alias `champion`). En p9: AUC 0.762 y 66.3 % del interés en riesgo capturado en el 20 % superior.
 

@@ -87,7 +87,7 @@ Ver README. En resumen: la población empieza a moverse en p7 (`senthtml_1m`, `c
 
 # Práctica 4: cartera
 
-## Modelo de fuga: funcionamiento, limpieza y ventanas (Integrante 2; aporta a D15 y D16)
+## Modelo fuga
 
 Predice `cancela_3m` (cancelar todo el préstamo en los primeros 3 meses). Su probabilidad entra en la ganancia esperada como `(1 - P(cancela))`. Detalle y evidencia: `docs/fuga_decisiones.md`.
 
