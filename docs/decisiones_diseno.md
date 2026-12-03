@@ -100,7 +100,7 @@ _Pendiente._
 - **Ganancia esperada** (fórmula de la guía): P(toma) x monto estimado x (1 - P(cancela en 3 meses)). Limitación: no considera tasa (TEA) ni plazo, por lo que no mide los intereses.
 - **Tope del monto:** el monto estimado no supera el monto ofertado, como criterio conservador para no inflar la ganancia esperada. En p1-p6, 2,466 de 59,622 compradores (4.1 %) desembolsaron más que la oferta, como máximo 4.3 % más; se acepta subestimar esos casos. El MAE de backtesting del modelo de monto debe aplicar el mismo tope (por coordinar con el integrante 1). Alternativas descartadas: sin tope; oferta + 5 %.
 - **Grupos de ejecución:** percentiles mensuales de la ganancia esperada con las proporciones de la Práctica 3 (grupo 1 = 5 % superior, grupo 10 = 3.5 % inferior). No se optimizaron: no se cuenta con costos ni capacidad de campaña. La ganancia que concentra cada grupo es informativa y no define los cortes. Alternativa descartada: cortes por ganancia acumulada.
-- **Calibración de probabilidades:** por confirmar.
+- **Calibración de probabilidades (fuga):** se calibra (sigmoide con las predicciones de p4-p6) porque el balanceo inflaba la probabilidad media de alrededor de 12 % real a 39-44 %. Calibrado, aún sobrestima levemente (observado/esperado 0.84 en p7, 0.93 en p8 y 0.89 en p9). No se recalibra con esos meses para no usar la prueba; se vigila con el umbral del runbook. Propensión: por revisar, no se ha medido.
 
 - **Referencia del drift del score:** fija en p4-p6 (oficial: define semáforo, alertas y cortes de buckets). Como información adicional se reporta el PSI frente a los 3 meses anteriores (ventana móvil), que no genera alertas. La referencia fija solo se actualiza cuando se cambia el modelo. Alternativas descartadas: solo p6; solo ventana móvil (un cambio gradual podría pasar desapercibido y la guía pide la referencia de entrenamiento).
 
@@ -185,7 +185,24 @@ _Pendiente._
 
 ## CT del modelo de fuga (Integrante 2)
 
-_Pendiente._
+Diseño explicado, **sin implementar**.
+
+| Aspecto | Decisión | Justificación | Alternativa descartada |
+|---|---|---|---|
+| Ventana de datos | Móvil: últimos 6 meses con `cancela_3m` conocido (con datos hasta p12: p4-p9) | Mismo tamaño que el entrenamiento actual y prevención ante cambios de comportamiento. En p7-p9 no se observó degradación: en cada reentrenamiento se compara con una ventana creciente en la validación con rezago y se conserva la mejor | Ventana creciente como opción fija |
+| Frecuencia | Monitoreo mensual; reentrenamiento cada 3 meses, o antes si se activa el gatillo del challenger (D17) | Supuesto de diseño: el desempeño se mantuvo estable y el gatillo cubre los cambios entre reentrenamientos | Mensual (cambia poco cada vez); semestral (corrige tarde un deterioro lento) |
+| Variables | Se mantiene la lista fija del champion (hoy 10). SHAP se repite desde todas las variables válidas, con la regla de 0.005 de AUC, solo si el reentrenamiento es por gatillo y, como respaldo, una vez al año; se hace antes de comparar el candidato | Las entradas cambian por una señal de deterioro y no por ruido. La revisión anual cubre cambios lentos (supuesto no probado) | Repetir SHAP en cada reentrenamiento; nunca repetirlo |
+| Rezago | Solo entran meses con respuesta conocida. Para validar el mes M se entrena hasta M-3 (con p4-p9: p4→p7, p4-p5→p8, p4-p6→p9) | La guía exige respetar el rezago | Validar sin hueco (fuga temporal) |
+| Comparación con el champion | El candidato se entrena en el mes t y puntúa en paralelo, sin usarse. Se comparan en t+3, cuando madura el mes t | Ninguno vio esa respuesta | Apartar el último mes maduro (no respeta el hueco) |
+| Aprobación | El responsable del modelo propone y un responsable comercial o de riesgos (rol propuesto) aprueba; el alias `champion` se cambia a mano | Separa quién entrena de quién decide | Una sola persona; cambio automático |
+
+**Criterio de reemplazo:** el candidato reemplaza al champion solo si (1) su AUC es al menos 0.55, (2) captura más de 0.005 adicional de interés en riesgo en el top 20 % y (3) su observado/esperado no está en rojo (fuera de 0.8-1.2). En empate se queda el champion.
+
+**Registro y marcha atrás:** se anota versión anterior y nueva, métricas, quién aprobó y cuándo. Para revertir, se devuelve el alias a la versión anterior.
+
+**Para implementarlo (Proyecto Final):** el candidato debe registrarse como `challenger`; hoy el pipeline asigna `champion` automáticamente al terminar.
+
+**Limitaciones:** la comparación usa un solo mes y la decisión tarda 3 meses; mientras tanto, un champion deteriorado sigue en uso y el reporte debe advertirlo. La frecuencia y el criterio no se han probado.
 
 ## CT del modelo de propensión (Integrante 3)
 
