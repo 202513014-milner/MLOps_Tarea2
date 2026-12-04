@@ -50,6 +50,14 @@ def _mlflow(cfg):
     return mlflow
 
 
+def completar_columnas(modelo):
+    """El envoltorio de monto se crea ya entrenado y no copia feature_names_in_ de su pipeline."""
+    interno = getattr(modelo, "estimator", None)
+    if not hasattr(modelo, "feature_names_in_") and hasattr(interno, "feature_names_in_"):
+        modelo.feature_names_in_ = interno.feature_names_in_
+    return modelo
+
+
 def cargar_modelos(cfg):
     """{nombre: (modelo, info)} para los tres modelos de la cartera (contrato C1)."""
     out = {}
@@ -63,6 +71,7 @@ def cargar_modelos(cfg):
             v = mlflow.MlflowClient().get_model_version_by_alias(m["registry_name"], m["alias"])
             modelo = mlflow.sklearn.load_model(f"models:/{m['registry_name']}/{v.version}")
             info = {"version": str(v.version), "run_id": v.run_id}
+        completar_columnas(modelo)
         contratos.validar_modelo(modelo)
         out[nombre] = (modelo, info)
     return out

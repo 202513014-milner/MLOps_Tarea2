@@ -66,3 +66,14 @@ def test_flujo_completo_con_mes_nuevo(tmp_path):
     from src.cartera import tablero
 
     assert tablero.generar(cfg).is_file()  # el tablero encuentra los JSON del monitoreo
+
+
+def test_envoltorio_de_monto_sin_columnas():
+    class Interno:
+        feature_names_in_ = np.array(["monto", "ingreso_neto"])
+
+    class Envoltorio:
+        estimator = Interno()
+
+    assert list(io.completar_columnas(Envoltorio()).feature_names_in_) == ["monto", "ingreso_neto"]
+
