@@ -191,9 +191,10 @@ _Pendiente._
 ## CT del modelo de monto (Integrante 1)
 
 - **Selección técnica:** `GetBestModel()` elige el menor MAE promedio de validación temporal p4–p6; en empate, el menor error absoluto agregado. RMSE se informa como métrica complementaria.
-- **Corrida inicial:** XGBoost obtuvo MAE temporal S/ 1,447.95, RMSE S/ 2,865.00 y error absoluto agregado medio S/ 269,282 con la lista previa de variables. Como D15 alineó `drop_features` con la política común P4, esos valores son históricos y deben recalcularse antes de presentarlos como definitivos.
-- **Registro:** el DAG `monto_training_pipeline` registra el modelo en MLflow como `cartera-monto` y puede promover el alias `champion`. Ese registry es independiente del de propensión.
-- **Referencia de monitoreo:** se actualizará `reports/data/referencia_modelos.json` con el MAE de backtesting OOT p7–p12, ponderado por `n_buyers`, junto con las métricas que entreguen los responsables de propensión y fuga.
+- **Campeón vigente:** Random Forest, con 84 variables predictoras. En validación p4–p6 obtuvo MAE de S/ 1,448.87, RMSE de S/ 2,905.14 y error absoluto agregado medio de S/ 343,581.11.
+- **Backtesting OOT:** en p7–p12 obtuvo un MAE ponderado de S/ 1,565.34 sobre 48,544 compradores. Las predicciones se limitan a `[0, monto ofertado]`.
+- **Registro y trazabilidad:** `cartera-monto`, versión 1, alias `champion`. La corrida Airflow terminó en `success` con Run ID `manual__2026-12-03T12:23:09+00:00` e imagen Docker `automl-mlops:ff3153e629a6`.
+- **Referencia para monitoreo:** `reports/data/referencia_modelos.json` conserva `fuga.auc` y registra `monto.mae` con el MAE de validación p4–p6: `1448.8704778640897`. El MAE OOT se reporta por separado.
 
 ## CT del modelo de fuga (Integrante 2)
 

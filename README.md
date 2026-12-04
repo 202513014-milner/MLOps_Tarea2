@@ -341,7 +341,7 @@ La entrega de la P3 es por push a `main` (último commit antes del sábado 14/11
 
 ## Tarea 4 — Modelo 2: monto de adquisición
 
-Se incorporó un pipeline de regresión para estimar el monto de adquisición de los clientes compradores. XGBoost fue seleccionado como campeón por su MAE promedio de **S/ 1,447.95** en la validación temporal p4–p6. El RMSE fue **S/ 2,865.00** y el error absoluto agregado medio, **S/ 269,282**. En el backtesting p7–p12, el MAE mensual estuvo entre **S/ 1,436.93** y **S/ 1,650.60**. Las predicciones se limitan al intervalo de cero a `monto`, el monto ofertado.
+El campeón vigente es Random Forest, seleccionado por el menor MAE promedio de validación temporal p4–p6, con 84 variables predictoras. Obtuvo MAE de S/ 1,448.87, RMSE de S/ 2,905.14 y error absoluto agregado medio de S/ 343,581.11. En el backtesting OOT p7–p12 obtuvo un MAE ponderado de S/ 1,565.34 sobre 48,544 compradores. Las predicciones se limitan al intervalo [0, monto ofertado].
 
 - [Documentación y resultados](docs/monto_adquisicion_README.md)
 - [Reportes y evidencias de MLflow](docs/evidencias/monto_adquisicion/)
