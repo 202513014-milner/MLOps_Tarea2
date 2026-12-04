@@ -153,11 +153,11 @@ Alternativa descartada: seleccionar el campeón con p7–p12; esos meses se rese
 - **Ganancia esperada** (fórmula de la guía): P(toma) x monto estimado x (1 - P(cancela en 3 meses)). Limitación: no considera tasa (TEA) ni plazo, por lo que no mide los intereses.
 - **Tope del monto:** el monto estimado no supera el monto ofertado, como criterio conservador para no inflar la ganancia esperada. En p1-p6, 2,466 de 59,622 compradores (4.1 %) desembolsaron más que la oferta, como máximo 4.3 % más; se acepta subestimar esos casos. El MAE de backtesting del modelo de monto debe aplicar el mismo tope (por coordinar con el integrante 1). Alternativas descartadas: sin tope; oferta + 5 %.
 - **Grupos de ejecución:** percentiles mensuales de la ganancia esperada con las proporciones de la Práctica 3 (grupo 1 = 5 % superior, grupo 10 = 3.5 % inferior). No se optimizaron: no se cuenta con costos ni capacidad de campaña. La ganancia que concentra cada grupo es informativa y no define los cortes. Alternativa descartada: cortes por ganancia acumulada.
-- **Calibración de probabilidades (fuga):** se calibra (sigmoide con las predicciones de p4-p6) porque el balanceo inflaba la probabilidad media de alrededor de 12 % real a 39-44 %. Calibrado, aún sobrestima levemente (observado/esperado 0.84 en p7, 0.93 en p8 y 0.89 en p9). No se recalibra con esos meses para no usar la prueba; se vigila con el umbral del runbook. Propensión: por revisar, no se ha medido.
+- **Calibración de probabilidades (fuga):** se calibra (sigmoide con las predicciones de p4-p6) porque el balanceo inflaba la probabilidad media de alrededor de 12 % real a 39-44 %. Calibrado, aún sobrestima levemente (observado/esperado 0.84 en p7, 0.93 en p8 y 0.89 en p9). No se recalibra con esos meses para no usar la prueba; se vigila con el umbral del runbook. Propensión: se entrenó con clases balanceadas y, sin corregir, predecía unas 10 veces las ventas observadas (observado/esperado 0.08 a 0.15 en p7-p12). **Decisión: corregir en inferencia, sin reentrenar**, deshaciendo el balanceo con la tasa de compra de p1-p6 (3.28 %): p_real = p·π / (p·π + (1−p)·(1−π)). Observado/esperado corregido: 0.98 (p7), 1.51 (p8), 1.09 (p9), 0.88 (p10), 0.86 (p11) y 1.09 (p12); p8 queda en rojo porque la tasa real subió a 4.8 %. El orden por propensión no cambia (mismo AUC), pero sí el orden por ganancia: alrededor de 80 % del top 20 % se mantiene. La idea de corregir surgió al ver p7-p12, aunque el factor usa solo p1-p6. Alternativa descartada: calibración sigmoide (requiere predicciones fuera de muestra) y excluir la calibración del gatillo.
 
 - **Referencia del drift del score:** fija en p4-p6 (oficial: define semáforo, alertas y cortes de buckets). Como información adicional se reporta el PSI frente a los 3 meses anteriores (ventana móvil), que no genera alertas. La referencia fija solo se actualiza cuando se cambia el modelo. Alternativas descartadas: solo p6; solo ventana móvil (un cambio gradual podría pasar desapercibido y la guía pide la referencia de entrenamiento).
 
-- **Importancia para el PSI ponderado y las 5 variables principales:** SHAP por ahora (continuidad con la P3), disponible para modelos CatBoost; si un modelo no lo es, el código usa permutación como respaldo y el reporte indica el método de cada uno. El campeón de fuga es CatBoost, así que SHAP aplica. Provisional para monto: se reevalúa según su algoritmo ganador.
+- **Importancia para el PSI ponderado y las 5 variables principales:** SHAP en propensión y fuga (campeones CatBoost, continuidad con la P3); permutación en monto, cuyo campeón es Random Forest. El reporte indica el método de cada modelo. Limitación: al usar métodos distintos, las importancias no son comparables entre modelos; solo se usan dentro de cada uno.
 
 - **Umbrales de PSI:** ámbar desde 0.10 y rojo desde 0.25. La guía de la práctica los propone como referencia para el drift del score; se extienden al PSI por variable y al PSI ponderado para mantener un criterio uniforme. Un rojo inicia una revisión y no dispara por sí solo un reentrenamiento. Se reevalúan si generan demasiadas o muy pocas alertas. Alternativa descartada: cortes más estrictos (0.05 / 0.15), sin evidencia que los respalde.
 
@@ -167,7 +167,13 @@ Alternativa descartada: seleccionar el campeón con p7–p12; esos meses se rese
 
 - **Alerta de negocio:** se compara la relación real/esperado del 20 % superior con la de la referencia fija p4-p6. La guía pide alertar una caída sostenida dos meses sin fijar su tamaño; se usa de forma provisional una caída relativa mayor al 10 % (analogía con la tolerancia `max_decay_percent` del proyecto): un mes es ámbar, dos seguidos rojo. La alerta preventiva avisa si la caída crece mes a mes. Limitaciones: la referencia son meses de entrenamiento (puede ser optimista) y el valor real solo existe hasta p9. Alternativas descartadas: caída del 20 %, solo p6 y ventana móvil (se acostumbra a una caída lenta).
 
-- **Alerta preventiva por tendencia (extra):** la guía pide avisar antes de que un indicador cruce el rojo, sin fijar la regla. Se activa si el indicador aún no está en rojo, sus últimos 3 valores empeoran seguidos y, al ritmo promedio, alcanzaría el límite en 2 meses o menos. Tres valores evitan reaccionar a una sola variación; el horizonte de 2 meses deja tiempo para investigar. No dispara reentrenamiento. Limitaciones: proyección lineal, como pronto avisa en p9 y los valores 3 y 2 son criterio de diseño aún no validado. Alternativas descartadas: 2 valores (más falsas alarmas) y 4 valores (avisa tarde).
+- **Alerta preventiva por tendencia (extra):** la guía pide avisar antes de que un indicador cruce el rojo, sin fijar la regla. Se activa si el indicador aún no está en rojo, sus últimos 3 valores empeoran seguidos y, al ritmo promedio, alcanzaría el límite en 2 meses o menos. Tres valores evitan reaccionar a una sola variación; el horizonte de 2 meses deja tiempo para investigar. No dispara reentrenamiento. Limitaciones: proyección lineal, como pronto avisa en p9 y los valores 3 y 2 son criterio de diseño aún no validado. Resultado en p7-p12: de los 2 avisos de p9, uno llegó a rojo (`ctd_sms_received`, en p11) y el otro bajó a verde (`ctd_camptot06m`); los 4 avisos de p11 seguían sin llegar a rojo en p12 y falta p13 para cerrar su horizonte; los 2 de p12 aún no se pueden comprobar. La muestra es muy chica para estimar su acierto. Alternativas descartadas: 2 valores (más falsas alarmas) y 4 valores (avisa tarde).
+
+- **Referencia del drift de variables:** p1-p6, los meses de desarrollo de los modelos, para medir cuánto se aleja la población de la que aprendieron. Es distinta de la referencia del score (p4-p6). Alternativas descartadas: solo p6 (un mes puede ser atípico) y ventana móvil (se acostumbra a un cambio lento).
+
+- **Mínimo de casos para medir desempeño:** 200 filas con resultado; con menos, el indicador queda `sin_dato`. Es un criterio práctico, no validado. En p7-p12 el mes más chico (p11) tiene 76,044 clientes.
+
+- **Relación variable-target:** límite de 30 % (guía). Es una señal sensible: salió en rojo en 12 de 30 evaluaciones de propensión, 19 de 30 de monto y 5 de 15 de fuga. En propensión y monto la mayoría fue por la diferencia y no por cambio de orden (10 de 12 y 16 de 19), sin caída roja de AUC ni de MAE. Por eso sola no activa el gatillo; se mantiene el umbral para no ajustarlo con los meses de prueba.
 
 ### Gatillo del challenger (Integrante 2)
 
@@ -176,6 +182,7 @@ Alternativa descartada: seleccionar el campeón con p7–p12; esos meses se rese
 - Activarlo significa entrenar y comparar un candidato; el reemplazo del champion requiere comparación y aprobación.
 - **Justificación:** `cancela_3m` llega con tres meses de rezago, y exigir un segundo mes retrasaría más la respuesta. Riesgo: un mes atípico puede activarlo.
 - Alternativa descartada: exigir el indicador principal en rojo dos meses seguidos.
+- **Resultado en p7-p12:** se activó una sola vez, en propensión en p8 (calibración y variable-target en rojo; la tasa de compra real subió a 4.8 % frente a 3.2 % esperado, y el AUC se mantuvo en 0.845). En p9 volvió a no activarse. Lectura: preparar el candidato y observar, sin reemplazar el champion.
 
 ### Runbook de monitoreo (Integrante 2; coordinar con D18)
 
@@ -199,30 +206,55 @@ La guía exige un umbral y una acción por indicador. Los umbrales marcados como
 
 - **Responsable y plazo:** en ámbar, el responsable del monitoreo antes de la siguiente corrida; en rojo, el responsable de datos o del modelo según la causa, en 2 días hábiles y antes de ejecutar una campaña afectada.
 - Las alertas preventivas usan la acción de ámbar.
-- **Duración (provisional):** los factores 1.5 y 2 se heredan de la P3 y no están calibrados para la cartera. Hoy se mide la función de monitoreo, no el DAG completo.
+- **Duración (provisional):** los factores 1.5 y 2 se heredan de la P3 y no están calibrados para la cartera. El reporte mide la función de monitoreo, no el DAG completo (ver la revisión de umbrales).
 - Un cambio de umbral se anota con valor anterior, nuevo, motivo y evidencia. Los meses usados para ajustarlo no cuentan como comprobación independiente.
 
-### Pendientes (Integrante 2)
+### Revisión de umbrales con p7-p12 (Integrante 2)
 
-Revisar cuando el integrante 1 entregue modelos y métricas de backtesting. Los valores en config.yaml o en el código son provisionales.
+Análisis de sensibilidad sobre los mismos meses monitoreados; no es una validación independiente. Ningún valor se cambió. Son criterios iniciales, a recalibrar con más meses.
 
-- [ ] Importancia de variables: fuga resuelto (campeón CatBoost, usa SHAP); falta reevaluar monto según el algoritmo ganador.
-- [ ] Calibración de probabilidades: fuga resuelto (calibración sigmoide, ver D17); falta medir propensión con el observado/esperado real y revisar si hubo balanceo de clases.
-- [ ] Tope del monto: confirmar que el integrante 1 lo aplica en el MAE de backtesting.
-- [ ] Sesgo sistemático del monto: revisar el umbral con resultados reales.
-- [ ] Relación variable-target: revisar si genera falsas alertas con resultados reales.
-- [ ] Gatillo del challenger (regla ya decidida): probarla con las métricas de backtesting y la corrida real.
-- [ ] Alerta de negocio: validar el umbral de caída del 10 % con los modelos reales. Si la relación real/esperado sube y baja más de 10 % sin que haya un problema, dará falsas alarmas y habrá que ampliarlo.
-- [ ] Alerta preventiva: comprobar con los modelos reales cuántas veces avisó y en cuántas el indicador llegó realmente al límite.
-- [x] CT del modelo de fuga: diseñado, sin implementar (ver "CT del modelo de fuga").
-- [ ] Datos: fuga usa data_extra; falta confirmar propensión y monto, y cómo se comparten los tres modelos.
+| Criterio | Justificación del valor | Evidencia p7-p12 | Decisión |
+|---|---|---|---|
+| Sesgo de monto (5 % / 10 % del monto medio) | Analogía con el 10 % que la guía usa para el MAE | Máximo observado 0.75 % | Mantener |
+| Alerta de negocio (caída de 10 %) | Misma tolerancia de deterioro del proyecto (`max_decay_percent`) | Peor caída 8.1 % (p7); p8 y p9 subieron. Con 5 % habría alertado por un solo mes | Mantener |
+| Mínimo de 200 casos | Protección frente a métricas con muy pocos datos | El mes más chico tiene 76,044 clientes; no influyó | Mantener |
+| Tramo relevante (5 %) | Evita alertar por tramos con pocos casos | No se compararon alternativas | Mantener, provisional |
+| Duración (1.5x / 2x) | Heredado de la P3; no invalida resultados | DAG completo (Airflow, 4-dic, p7-p12): inferencia 18-44 s; monitoreo 126 s en p7 (construye la referencia) y 16-32 s en p8-p12 | Mantener, provisional |
+| Plazos y responsables del runbook | Propuesta del equipo | Sin validación de negocio | Mantener, provisional |
 
-Por medir o revisar (no dependen del integrante 1):
+Alerta por tendencia, alternativas (valores seguidos / horizonte en meses):
 
-- [ ] Referencia del drift de variables: falta decidir (valor actual en el código: p1-p6).
-- [ ] Mínimo de casos para medir desempeño: falta decidir (valor actual: 200 filas con resultado).
-- [ ] Duración: medir el DAG completo en Docker en varias corridas (la primera aparte) y recalibrar 1.5 / 2; repetir con los modelos reales.
-- [ ] Runbook: comparar con el tablero y los materiales de la S13.
+| Regla | Avisos | Comprobables | Aciertos |
+|---|---:|---:|---:|
+| 2 / 2 | 18 | 8 | 1 |
+| 2 / 3 | 27 | 7 | 2 |
+| **3 / 2 (actual)** | 8 | 2 | 1 |
+| 4 / 2 | 3 | 0 | 0 |
+
+Se mantiene 3 / 2: con 2 valores hay muchos más avisos y casi todos fallan; con 4 no se puede comprobar ninguno. La muestra no demuestra que sea la mejor. **Limitación:** hubo 23 pasos a rojo entre meses consecutivos y la regla actual no anticipó ninguno (fueron saltos bruscos). Sirve para deterioros graduales, no para cambios repentinos.
+
+**Limitación del gatillo:** variable-target salió en rojo en propensión en p8-p12, así que en esos meses bastaba que la calibración se pusiera en rojo para activarlo. La acción es preparar un candidato, no reemplazar el champion. No se cambia la regla con los meses de prueba; la sensibilidad de variable-target se revisará en el Proyecto Final.
+
+### Estado de los pendientes (Integrante 2)
+
+Cerrados con la corrida real de p7-p12:
+
+- [x] Importancia de variables: SHAP en propensión y fuga, permutación en monto.
+- [x] Calibración: fuga con sigmoide y propensión con corrección del balanceo.
+- [x] Tope del monto: el modelo de monto aplica 0 <= estimado <= ofertado en su MAE (`src/monto/evaluation.py`).
+- [x] Sesgo del monto: en p7-p12 estuvo entre -27 y +142 soles y nunca activó el umbral. Se mantiene.
+- [x] Relación variable-target: revisada; es sensible (ver arriba).
+- [x] Gatillo del challenger: probado; se activó en p8.
+- [x] Referencia del drift de variables (p1-p6) y mínimo de casos (200).
+- [x] Datos: propensión usa `pN_extrac`; monto y fuga usan además `data_extra` y targets extra.
+- [x] CT del modelo de fuga: diseñado, sin implementar.
+
+Limitaciones que quedan abiertas:
+
+- Alerta de negocio: el umbral de caída de 10 % no se activó en p7-p9 (relación real/esperado 0.94, 1.53 y 1.08 frente a 1.03 de referencia). Tres meses no bastan para validarlo, y la alerta solo mira caídas, no subidas.
+- Alerta preventiva: pocos casos comprobables.
+- Duración: la alerta y el reporte miden solo la función de monitoreo; la duración del DAG completo se consultó aparte en Airflow. Los factores 1.5 y 2 vienen de la P3 sin calibrar, y la primera corrida (que construye la referencia) tarda varias veces más.
+- Runbook: las acciones, responsables y plazos son propuestas no validadas por un área de negocio.
 
 ## D18. Umbrales y acciones del tablero (Integrante 3)
 
@@ -300,13 +332,13 @@ Diseño explicado, **sin implementar**.
 | Aspecto | Decisión | Justificación | Alternativa descartada |
 |---|---|---|---|
 | Ventana de datos | Móvil: últimos 6 meses con `cancela_3m` conocido (con datos hasta p12: p4-p9) | Mismo tamaño que el entrenamiento actual y prevención ante cambios de comportamiento. En p7-p9 no se observó degradación: en cada reentrenamiento se compara con una ventana creciente en la validación con rezago y se conserva la mejor | Ventana creciente como opción fija |
-| Frecuencia | Monitoreo mensual; reentrenamiento cada 3 meses, o antes si se activa el gatillo del challenger (D17) | Supuesto de diseño: el desempeño se mantuvo estable y el gatillo cubre los cambios entre reentrenamientos | Mensual (cambia poco cada vez); semestral (corrige tarde un deterioro lento) |
+| Frecuencia | Monitoreo mensual; reentrenamiento cada 3 meses, o antes si se activa el gatillo del challenger (D17) | Supuesto de diseño, coherente con los 3 meses de rezago de `cancela_3m` (no se compararon otras frecuencias); el desempeño se mantuvo sin caídas en rojo y el gatillo cubre los cambios entre reentrenamientos | Mensual (cambia poco cada vez); semestral (corrige tarde un deterioro lento) |
 | Variables | Se mantiene la lista fija del champion (hoy 10). SHAP se repite desde todas las variables válidas, con la regla de 0.005 de AUC, solo si el reentrenamiento es por gatillo y, como respaldo, una vez al año; se hace antes de comparar el candidato | Las entradas cambian por una señal de deterioro y no por ruido. La revisión anual cubre cambios lentos (supuesto no probado) | Repetir SHAP en cada reentrenamiento; nunca repetirlo |
 | Rezago | Solo entran meses con respuesta conocida. Para validar el mes M se entrena hasta M-3 (con p4-p9: p4→p7, p4-p5→p8, p4-p6→p9) | La guía exige respetar el rezago | Validar sin hueco (fuga temporal) |
 | Comparación con el champion | El candidato se entrena en el mes t y puntúa en paralelo, sin usarse. Se comparan en t+3, cuando madura el mes t | Ninguno vio esa respuesta | Apartar el último mes maduro (no respeta el hueco) |
 | Aprobación | El responsable del modelo propone y un responsable comercial o de riesgos (rol propuesto) aprueba; el alias `champion` se cambia a mano | Separa quién entrena de quién decide | Una sola persona; cambio automático |
 
-**Criterio de reemplazo:** el candidato reemplaza al champion solo si (1) su AUC es al menos 0.55, (2) captura más de 0.005 adicional de interés en riesgo en el top 20 % y (3) su observado/esperado no está en rojo (fuera de 0.8-1.2). En empate se queda el champion.
+**Criterio de reemplazo:** el candidato reemplaza al champion solo si (1) su AUC es al menos 0.55, (2) captura más de 0.005 adicional de interés en riesgo en el top 20 % y (3) su observado/esperado no está en rojo (fuera de 0.8-1.2). En empate se queda el champion. Los valores reutilizan criterios existentes: 0.55 y 0.005 son el AUC mínimo y la tolerancia de empate del proyecto (`min_auc_test`, `tie_tolerance`), y 0.8-1.2 es el rojo de calibración de la guía.
 
 **Registro y marcha atrás:** se anota versión anterior y nueva, métricas, quién aprobó y cuándo. Para revertir, se devuelve el alias a la versión anterior.
 

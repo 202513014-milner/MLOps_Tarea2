@@ -396,7 +396,9 @@ cartera_entrenamiento:
 
 # ---- Integrante 2: inferencia y monitoreo (D17) ----
 cartera_inferencia:
-  usar_simulados: false           # true solo para probar sin modelos registrados
+  usar_simulados: false
+  # Propensión se entrenó con clases balanceadas: se corrige a la tasa de compra de p1-p6 (D17)
+  prevalencia_real: {propension: 0.032802}           # true solo para probar sin modelos registrados
   dag_id: cartera_inference_pipeline
   tope_monto_oferta: true       # conservador: el monto estimado no supera el monto ofertado
   # cortes de la Práctica 3, de menor a mayor ganancia: grupo 1 = 5 % superior, grupo 10 = 3.5 % inferior

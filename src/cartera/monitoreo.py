@@ -110,7 +110,7 @@ def construir_referencia(cfg, modelos):
     fija = ref[ref.partition.isin(cm["meses_referencia_score"])].reset_index(drop=True)
     score_ref = fija[fija.partition == cm["meses_referencia_score"][-1]].reset_index(drop=True)
     fuera = set(cfg["cartera"]["no_features"])
-    out = {"formato": 3, "modelos": {}, "meses_score": cm["meses_referencia_score"], "versiones": {n: i["version"] for n, (_, i) in modelos.items()}}
+    out = {"formato": 4, "modelos": {}, "meses_score": cm["meses_referencia_score"], "versiones": {n: i["version"] for n, (_, i) in modelos.items()}}
     scores, scores_fijos = {}, {}
     for nombre, (modelo, _) in modelos.items():
         cols = [c for c in modelo.feature_names_in_ if c not in fuera]
@@ -150,7 +150,7 @@ def obtener_referencia(cfg, modelos):
     versiones = {n: i["version"] for n, (_, i) in modelos.items()}
     if ruta.is_file():
         ref = json.loads(ruta.read_text(encoding="utf-8"))
-        if ref["versiones"] == versiones and ref.get("meses_score") == cfg["cartera_monitoreo"]["meses_referencia_score"] and ref.get("formato") == 3:
+        if ref["versiones"] == versiones and ref.get("meses_score") == cfg["cartera_monitoreo"]["meses_referencia_score"] and ref.get("formato") == 4:
             return ref
     io.guardar_json(ruta, construir_referencia(cfg, modelos))
     return json.loads(ruta.read_text(encoding="utf-8"))
@@ -170,8 +170,9 @@ def _scores(cfg, mes, modelos):
     ruta = io.dir_salida(cfg) / mes / "scores_cartera.csv"
     ctx = ruta.parent / "contexto.json"
     versiones = {n: i["version"] for n, (_, i) in modelos.items()}
-    vigente = ruta.is_file() and ctx.is_file() and \
-        {n: i["version"] for n, i in json.loads(ctx.read_text(encoding="utf-8"))["modelos"].items()} == versiones
+    previo = json.loads(ctx.read_text(encoding="utf-8")) if ruta.is_file() and ctx.is_file() else None
+    vigente = previo is not None and {n: i["version"] for n, i in previo["modelos"].items()} == versiones \
+        and previo.get("correccion") == inferencia.correcciones(modelos)
     if not vigente:
         inferencia.puntuar_mes(cfg, mes, modelos)
     return pd.read_csv(ruta)

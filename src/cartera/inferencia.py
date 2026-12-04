@@ -33,6 +33,11 @@ def puntuar(df, modelos, cfg):
     return out
 
 
+def correcciones(modelos):
+    """Corrección de balanceo aplicada a cada modelo; si cambia, los scores guardados ya no sirven."""
+    return {n: getattr(m, "prevalencia_real_", None) for n, (m, _) in modelos.items()}
+
+
 def puntuar_mes(cfg, mes, modelos=None):
     """Puntúa un mes y guarda scores, resumen por grupo y contexto. Devuelve la ruta de los scores."""
     inicio = time.time()
@@ -46,7 +51,7 @@ def puntuar_mes(cfg, mes, modelos=None):
     resumen = out.groupby("grupo_ejec").agg(clientes=("key_value", "size"), ganancia_esperada=(col, "sum"))
     resumen.to_csv(d / "resumen_grupos.csv")
     ctx = {"mes": mes, "n_clientes": len(out), "simulado": io.es_simulado(cfg),
-           "modelos": {n: i for n, (_, i) in modelos.items()}, "segundos": round(time.time() - inicio, 2)}
+           "modelos": {n: i for n, (_, i) in modelos.items()}, "correccion": correcciones(modelos), "segundos": round(time.time() - inicio, 2)}
     io.guardar_json(d / "contexto.json", ctx)
     tags = {"mes": mes, **{f"{n}_version": i["version"] for n, i in ctx["modelos"].items()},
             **{f"{n}_train_run_id": i["run_id"] for n, i in ctx["modelos"].items()}}

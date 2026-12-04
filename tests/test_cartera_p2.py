@@ -77,3 +77,19 @@ def test_envoltorio_de_monto_sin_columnas():
 
     assert list(io.completar_columnas(Envoltorio()).feature_names_in_) == ["monto", "ingreso_neto"]
 
+
+
+def test_correccion_de_balanceo():
+    from src.cartera import comun_io as io
+    p = [0.1, 0.5, 0.9]
+    q = io.corregir_balanceo(p, 0.0328)
+    assert abs(q[1] - 0.0328) < 1e-12
+    assert list(q) == sorted(q) and all(q < p)
+
+
+def test_correcciones_identifican_scores_viejos():
+    from types import SimpleNamespace
+
+    from src.cartera import inferencia
+    modelos = {"propension": (SimpleNamespace(prevalencia_real_=0.03), {}), "monto": (SimpleNamespace(), {})}
+    assert inferencia.correcciones(modelos) == {"propension": 0.03, "monto": None}

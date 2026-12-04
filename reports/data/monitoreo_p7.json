@@ -1,0 +1,4022 @@
+{
+ "mes": "p7",
+ "simulado": false,
+ "indicadores": [
+  {
+   "modelo": "propension",
+   "nivel": "data_drift",
+   "indicador": "psi_ponderado",
+   "segmento": "total",
+   "valor": 0.01082853806991502,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.01082853806991502,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "propension",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "grp_campecs06m",
+   "valor": 0.028734252095912974,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.028734252095912974,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "propension",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "ctd_camptototrcnl06m",
+   "valor": 0.15523737642863283,
+   "referencia": 0.0,
+   "estado": "ambar",
+   "tipo": "temprana",
+   "accion": "Revisar la variable y vigilarla. Responsable: monitoreo; antes de la siguiente corrida.",
+   "gravedad": 0.15523737642863283,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "propension",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "senthtml_1m",
+   "valor": 0.09903297330972943,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.09903297330972943,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "propension",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "mnt_ptm",
+   "valor": 0.02123847242117834,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.02123847242117834,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "propension",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "ctd_camptot06m",
+   "valor": 0.0216989966296601,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.0216989966296601,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "propension",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "monto",
+   "valor": 0.01501348399618207,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.01501348399618207,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "propension",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "prm_svprmecs06m",
+   "valor": 0.00886141580763593,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.00886141580763593,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "propension",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "cre_sldtotfinprm03",
+   "valor": 0.026346969425778133,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.026346969425778133,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "propension",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "ctd_sms_received",
+   "valor": 0.008470992780800695,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.008470992780800695,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "propension",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "prom_uso_tc_rccsf3m",
+   "valor": 0.006308941409102037,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.006308941409102037,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "propension",
+   "nivel": "score_drift",
+   "indicador": "psi_score",
+   "segmento": "total",
+   "valor": 0.006705412384576614,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.006705412384576614,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "propension",
+   "nivel": "score_drift",
+   "indicador": "migracion",
+   "segmento": "total",
+   "valor": 56.28663335032993,
+   "referencia": null,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 1.4806390210613571,
+   "limite_rojo": 6
+  },
+  {
+   "modelo": "monto",
+   "nivel": "data_drift",
+   "indicador": "psi_ponderado",
+   "segmento": "total",
+   "valor": 0.017476459749267283,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.017476459749267283,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "monto",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "monto",
+   "valor": 0.01501348399618207,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.01501348399618207,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "monto",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "cre_sldtotfinprm03",
+   "valor": 0.026346969425778133,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.026346969425778133,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "monto",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "urgencia_financiera",
+   "valor": 0.45836830759302954,
+   "referencia": 0.0,
+   "estado": "rojo",
+   "tipo": "temprana",
+   "accion": "Revisar fuente, nulos y definición; si es error de datos, corregir y repetir el mes. Responsable: datos o modelo según la causa; en 2 días hábiles y antes de ejecutar una campaña afectada.",
+   "gravedad": 0.45836830759302954,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "monto",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "cem_cuota_max",
+   "valor": 0.1432636849867106,
+   "referencia": 0.0,
+   "estado": "ambar",
+   "tipo": "temprana",
+   "accion": "Revisar la variable y vigilarla. Responsable: monitoreo; antes de la siguiente corrida.",
+   "gravedad": 0.1432636849867106,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "monto",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "ctd_camptototrcnl06m",
+   "valor": 0.15523737642863283,
+   "referencia": 0.0,
+   "estado": "ambar",
+   "tipo": "temprana",
+   "accion": "Revisar la variable y vigilarla. Responsable: monitoreo; antes de la siguiente corrida.",
+   "gravedad": 0.15523737642863283,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "monto",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "deuda_ssff_score",
+   "valor": 0.013710871529379982,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.013710871529379982,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "monto",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "ingreso_neto",
+   "valor": 0.17615667812175204,
+   "referencia": 0.0,
+   "estado": "ambar",
+   "tipo": "temprana",
+   "accion": "Revisar la variable y vigilarla. Responsable: monitoreo; antes de la siguiente corrida.",
+   "gravedad": 0.17615667812175204,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "monto",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "senthtml_1m",
+   "valor": 0.09903297330972943,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.09903297330972943,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "monto",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "html_touchpoint_score",
+   "valor": 0.1307083269288336,
+   "referencia": 0.0,
+   "estado": "ambar",
+   "tipo": "temprana",
+   "accion": "Revisar la variable y vigilarla. Responsable: monitoreo; antes de la siguiente corrida.",
+   "gravedad": 0.1307083269288336,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "monto",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "prm_lintcribksf03m",
+   "valor": 0.008453988215643388,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.008453988215643388,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "monto",
+   "nivel": "score_drift",
+   "indicador": "psi_score",
+   "segmento": "total",
+   "valor": 0.0030672637562875887,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.0030672637562875887,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "monto",
+   "nivel": "score_drift",
+   "indicador": "migracion",
+   "segmento": "total",
+   "valor": 55.31751073130653,
+   "referencia": null,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.41405543882190443,
+   "limite_rojo": 6
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "data_drift",
+   "indicador": "psi_ponderado",
+   "segmento": "total",
+   "valor": 0.12217468479951707,
+   "referencia": 0.0,
+   "estado": "ambar",
+   "tipo": "temprana",
+   "accion": "Revisar las variables que más aportan. Responsable: monitoreo; antes de la siguiente corrida.",
+   "gravedad": 0.12217468479951707,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "urgencia_financiera",
+   "valor": 0.45836830759302954,
+   "referencia": 0.0,
+   "estado": "rojo",
+   "tipo": "temprana",
+   "accion": "Revisar fuente, nulos y definición; si es error de datos, corregir y repetir el mes. Responsable: datos o modelo según la causa; en 2 días hábiles y antes de ejecutar una campaña afectada.",
+   "gravedad": 0.45836830759302954,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "cem_cuota_max",
+   "valor": 0.1432636849867106,
+   "referencia": 0.0,
+   "estado": "ambar",
+   "tipo": "temprana",
+   "accion": "Revisar la variable y vigilarla. Responsable: monitoreo; antes de la siguiente corrida.",
+   "gravedad": 0.1432636849867106,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "cre_sldtotfinprm03",
+   "valor": 0.026346969425778133,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.026346969425778133,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "ssff_mora_ratio",
+   "valor": 0.00967914361304905,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.00967914361304905,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "monto",
+   "valor": 0.01501348399618207,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.01501348399618207,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "mora_reciente_flag",
+   "valor": 0.006495151087902499,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.006495151087902499,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "tea",
+   "valor": 0.0035255008540493113,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.0035255008540493113,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "prm_svprmecs06m",
+   "valor": 0.00886141580763593,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.00886141580763593,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "fraccion_deuda_ingreso",
+   "valor": 0.005029282744323385,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.005029282744323385,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "data_drift",
+   "indicador": "psi_variable",
+   "segmento": "ssff_pressure_index",
+   "valor": 0.0037407514784819017,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.0037407514784819017,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "score_drift",
+   "indicador": "psi_score",
+   "segmento": "total",
+   "valor": 0.09283711334393377,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 0.09283711334393377,
+   "limite_rojo": 0.25
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "score_drift",
+   "indicador": "migracion",
+   "segmento": "total",
+   "valor": 50.80338284024307,
+   "referencia": null,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 1.1033909372782276,
+   "limite_rojo": 6
+  },
+  {
+   "modelo": "propension",
+   "nivel": "performance",
+   "indicador": "caida_auc",
+   "segmento": "total",
+   "valor": 0.8332307428210227,
+   "referencia": 0.8554,
+   "estado": "ambar",
+   "tipo": "directo",
+   "accion": "Revisar calibración y variable-target. Responsable: monitoreo; antes de la siguiente corrida.",
+   "gravedad": 2.216925717897733,
+   "limite_rojo": 5,
+   "gini": 0.6664614856420454,
+   "nivel_gini": "satisfactorio"
+  },
+  {
+   "modelo": "propension",
+   "nivel": "performance",
+   "indicador": "calibracion",
+   "segmento": "total",
+   "valor": 0.9803764756456825,
+   "referencia": 1.0,
+   "estado": "verde",
+   "tipo": "directo",
+   "accion": "",
+   "gravedad": 0.019623524354317468,
+   "limite_rojo": 0.2
+  },
+  {
+   "modelo": "propension",
+   "nivel": "performance",
+   "indicador": "relacion_target",
+   "segmento": "nro_producto_6m",
+   "valor": 0.04917447278599558,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "directo",
+   "accion": "",
+   "gravedad": 0.04917447278599558,
+   "limite_rojo": 0.3,
+   "cambia_orden": false
+  },
+  {
+   "modelo": "propension",
+   "nivel": "performance",
+   "indicador": "relacion_target",
+   "segmento": "grp_campecs06m",
+   "valor": 0.2059650572377004,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "directo",
+   "accion": "",
+   "gravedad": 0.2059650572377004,
+   "limite_rojo": 0.3,
+   "cambia_orden": false
+  },
+  {
+   "modelo": "propension",
+   "nivel": "performance",
+   "indicador": "relacion_target",
+   "segmento": "prm_svprmecs06m",
+   "valor": 0.09163719240155245,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "directo",
+   "accion": "",
+   "gravedad": 0.09163719240155245,
+   "limite_rojo": 0.3,
+   "cambia_orden": false
+  },
+  {
+   "modelo": "propension",
+   "nivel": "performance",
+   "indicador": "relacion_target",
+   "segmento": "prom_uso_tc_rccsf3m",
+   "valor": 0.18668100433676688,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "directo",
+   "accion": "",
+   "gravedad": 0.18668100433676688,
+   "limite_rojo": 0.3,
+   "cambia_orden": false
+  },
+  {
+   "modelo": "propension",
+   "nivel": "performance",
+   "indicador": "relacion_target",
+   "segmento": "max_usotcribksf06m",
+   "valor": 0.10424393358034793,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "directo",
+   "accion": "",
+   "gravedad": 0.10424393358034793,
+   "limite_rojo": 0.3,
+   "cambia_orden": false
+  },
+  {
+   "modelo": "monto",
+   "nivel": "performance",
+   "indicador": "error_mae",
+   "segmento": "total",
+   "valor": 1527.0913481584018,
+   "referencia": 1448.8704778640897,
+   "estado": "verde",
+   "tipo": "directo",
+   "accion": "",
+   "gravedad": 5.398748300098188,
+   "limite_rojo": 25
+  },
+  {
+   "modelo": "monto",
+   "nivel": "performance",
+   "indicador": "sesgo_monto",
+   "segmento": "total",
+   "valor": 27.08258449657006,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "directo",
+   "accion": "",
+   "gravedad": 0.001536025478662333,
+   "limite_rojo": 0.1
+  },
+  {
+   "modelo": "monto",
+   "nivel": "performance",
+   "indicador": "relacion_target",
+   "segmento": "monto",
+   "valor": 0.04771031979487107,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "directo",
+   "accion": "",
+   "gravedad": 0.04771031979487107,
+   "limite_rojo": 0.3,
+   "cambia_orden": false
+  },
+  {
+   "modelo": "monto",
+   "nivel": "performance",
+   "indicador": "relacion_target",
+   "segmento": "cre_sldtotfinprm03",
+   "valor": 0.19765752969117253,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "directo",
+   "accion": "",
+   "gravedad": 0.19765752969117253,
+   "limite_rojo": 0.3,
+   "cambia_orden": false
+  },
+  {
+   "modelo": "monto",
+   "nivel": "performance",
+   "indicador": "relacion_target",
+   "segmento": "deuda_ssff_score",
+   "valor": 0.2631663010480558,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "directo",
+   "accion": "",
+   "gravedad": 0.2631663010480558,
+   "limite_rojo": 0.3,
+   "cambia_orden": false
+  },
+  {
+   "modelo": "monto",
+   "nivel": "performance",
+   "indicador": "relacion_target",
+   "segmento": "prm_lintcribksf03m",
+   "valor": 0.2414310761585704,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "directo",
+   "accion": "",
+   "gravedad": 0.2414310761585704,
+   "limite_rojo": 0.3,
+   "cambia_orden": false
+  },
+  {
+   "modelo": "monto",
+   "nivel": "performance",
+   "indicador": "relacion_target",
+   "segmento": "ssff_pressure_index",
+   "valor": 0.3147929841786249,
+   "referencia": 0.0,
+   "estado": "rojo",
+   "tipo": "directo",
+   "accion": "Analizar el tramo que cambió y confirmar que tenga suficientes casos. Responsable: datos o modelo según la causa; en 2 días hábiles y antes de ejecutar una campaña afectada.",
+   "gravedad": 0.3147929841786249,
+   "limite_rojo": 0.3,
+   "cambia_orden": false
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "performance",
+   "indicador": "caida_auc",
+   "segmento": "total",
+   "valor": 0.7554522136911284,
+   "referencia": 0.774060529469779,
+   "estado": "verde",
+   "tipo": "directo",
+   "accion": "",
+   "gravedad": 1.860831577865063,
+   "limite_rojo": 5,
+   "gini": 0.5109044273822567,
+   "nivel_gini": "satisfactorio"
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "performance",
+   "indicador": "calibracion",
+   "segmento": "total",
+   "valor": 0.8360930577239977,
+   "referencia": 1.0,
+   "estado": "ambar",
+   "tipo": "directo",
+   "accion": "Revisar el observado/esperado por decil. Responsable: monitoreo; antes de la siguiente corrida.",
+   "gravedad": 0.16390694227600233,
+   "limite_rojo": 0.2
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "performance",
+   "indicador": "relacion_target",
+   "segmento": "urgencia_financiera",
+   "valor": 0.21442041042706597,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "directo",
+   "accion": "",
+   "gravedad": 0.21442041042706597,
+   "limite_rojo": 0.3,
+   "cambia_orden": false
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "performance",
+   "indicador": "relacion_target",
+   "segmento": "ssff_mora_ratio",
+   "valor": 0.09907960199004967,
+   "referencia": 0.0,
+   "estado": "rojo",
+   "tipo": "directo",
+   "accion": "Analizar el tramo que cambió y confirmar que tenga suficientes casos. Responsable: datos o modelo según la causa; en 2 días hábiles y antes de ejecutar una campaña afectada.",
+   "gravedad": 0.09907960199004967,
+   "limite_rojo": 0.3,
+   "cambia_orden": true
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "performance",
+   "indicador": "relacion_target",
+   "segmento": "tea",
+   "valor": 0.1067187245810965,
+   "referencia": 0.0,
+   "estado": "rojo",
+   "tipo": "directo",
+   "accion": "Analizar el tramo que cambió y confirmar que tenga suficientes casos. Responsable: datos o modelo según la causa; en 2 días hábiles y antes de ejecutar una campaña afectada.",
+   "gravedad": 0.1067187245810965,
+   "limite_rojo": 0.3,
+   "cambia_orden": true
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "performance",
+   "indicador": "relacion_target",
+   "segmento": "cre_sldtotfinprm03",
+   "valor": 0.10813550730759484,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "directo",
+   "accion": "",
+   "gravedad": 0.10813550730759484,
+   "limite_rojo": 0.3,
+   "cambia_orden": false
+  },
+  {
+   "modelo": "fuga",
+   "nivel": "performance",
+   "indicador": "relacion_target",
+   "segmento": "mora_reciente_flag",
+   "valor": 0.07615821278154175,
+   "referencia": 0.0,
+   "estado": "verde",
+   "tipo": "directo",
+   "accion": "",
+   "gravedad": 0.07615821278154175,
+   "limite_rojo": 0.3,
+   "cambia_orden": false
+  },
+  {
+   "modelo": "cartera",
+   "nivel": "negocio",
+   "indicador": "orden_grupos",
+   "segmento": "total",
+   "valor": 95.55555555555556,
+   "referencia": 100.0,
+   "estado": "verde",
+   "tipo": "directo",
+   "accion": "",
+   "gravedad": 4.444444444444443,
+   "limite_rojo": 20.000000001
+  },
+  {
+   "modelo": "cartera",
+   "nivel": "negocio",
+   "indicador": "ganancia_top20",
+   "segmento": "total",
+   "valor": 0.9441997448220913,
+   "referencia": 1.0272341543554684,
+   "estado": "verde",
+   "tipo": "directo",
+   "accion": "",
+   "gravedad": 0.08083299136940836,
+   "limite_rojo": 0.1
+  },
+  {
+   "modelo": "cartera",
+   "nivel": "operativo",
+   "indicador": "llegada_datos",
+   "segmento": "total",
+   "valor": 3,
+   "referencia": 3,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": null,
+   "limite_rojo": null
+  },
+  {
+   "modelo": "cartera",
+   "nivel": "operativo",
+   "indicador": "duracion",
+   "segmento": "total",
+   "valor": 49.86043882369995,
+   "referencia": 49.86043882369995,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": 1.0,
+   "limite_rojo": 2.0
+  }
+ ],
+ "migracion": [
+  {
+   "modelo": "propension",
+   "de": 1,
+   "a": 1,
+   "pct": 88.08057350565429
+  },
+  {
+   "modelo": "propension",
+   "de": 1,
+   "a": 2,
+   "pct": 10.727988691437803
+  },
+  {
+   "modelo": "propension",
+   "de": 1,
+   "a": 3,
+   "pct": 1.0753231017770597
+  },
+  {
+   "modelo": "propension",
+   "de": 1,
+   "a": 4,
+   "pct": 0.10096930533117932
+  },
+  {
+   "modelo": "propension",
+   "de": 1,
+   "a": 5,
+   "pct": 0.010096930533117932
+  },
+  {
+   "modelo": "propension",
+   "de": 1,
+   "a": 6,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 1,
+   "a": 7,
+   "pct": 0.005048465266558966
+  },
+  {
+   "modelo": "propension",
+   "de": 1,
+   "a": 8,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 1,
+   "a": 9,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 1,
+   "a": 10,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 2,
+   "a": 1,
+   "pct": 23.197846567967698
+  },
+  {
+   "modelo": "propension",
+   "de": 2,
+   "a": 2,
+   "pct": 59.084791386271874
+  },
+  {
+   "modelo": "propension",
+   "de": 2,
+   "a": 3,
+   "pct": 15.014804845222073
+  },
+  {
+   "modelo": "propension",
+   "de": 2,
+   "a": 4,
+   "pct": 2.2826379542395694
+  },
+  {
+   "modelo": "propension",
+   "de": 2,
+   "a": 5,
+   "pct": 0.3930013458950202
+  },
+  {
+   "modelo": "propension",
+   "de": 2,
+   "a": 6,
+   "pct": 0.016150740242261104
+  },
+  {
+   "modelo": "propension",
+   "de": 2,
+   "a": 7,
+   "pct": 0.010767160161507403
+  },
+  {
+   "modelo": "propension",
+   "de": 2,
+   "a": 8,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 2,
+   "a": 9,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 2,
+   "a": 10,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 3,
+   "a": 1,
+   "pct": 2.874559588389911
+  },
+  {
+   "modelo": "propension",
+   "de": 3,
+   "a": 2,
+   "pct": 26.883283932665957
+  },
+  {
+   "modelo": "propension",
+   "de": 3,
+   "a": 3,
+   "pct": 49.90772328169565
+  },
+  {
+   "modelo": "propension",
+   "de": 3,
+   "a": 4,
+   "pct": 16.53710642581511
+  },
+  {
+   "modelo": "propension",
+   "de": 3,
+   "a": 5,
+   "pct": 3.3331469157205973
+  },
+  {
+   "modelo": "propension",
+   "de": 3,
+   "a": 6,
+   "pct": 0.43621721380236006
+  },
+  {
+   "modelo": "propension",
+   "de": 3,
+   "a": 7,
+   "pct": 0.027962641910407697
+  },
+  {
+   "modelo": "propension",
+   "de": 3,
+   "a": 8,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 3,
+   "a": 9,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 3,
+   "a": 10,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 4,
+   "a": 1,
+   "pct": 0.35213204951856947
+  },
+  {
+   "modelo": "propension",
+   "de": 4,
+   "a": 2,
+   "pct": 5.777166437414031
+  },
+  {
+   "modelo": "propension",
+   "de": 4,
+   "a": 3,
+   "pct": 27.466299862448416
+  },
+  {
+   "modelo": "propension",
+   "de": 4,
+   "a": 4,
+   "pct": 46.07427785419532
+  },
+  {
+   "modelo": "propension",
+   "de": 4,
+   "a": 5,
+   "pct": 16.913342503438788
+  },
+  {
+   "modelo": "propension",
+   "de": 4,
+   "a": 6,
+   "pct": 2.9766162310866573
+  },
+  {
+   "modelo": "propension",
+   "de": 4,
+   "a": 7,
+   "pct": 0.39614855570839064
+  },
+  {
+   "modelo": "propension",
+   "de": 4,
+   "a": 8,
+   "pct": 0.04401650618982118
+  },
+  {
+   "modelo": "propension",
+   "de": 4,
+   "a": 9,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 4,
+   "a": 10,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 5,
+   "a": 1,
+   "pct": 0.06375179301917866
+  },
+  {
+   "modelo": "propension",
+   "de": 5,
+   "a": 2,
+   "pct": 0.7862721139032035
+  },
+  {
+   "modelo": "propension",
+   "de": 5,
+   "a": 3,
+   "pct": 6.662062370504171
+  },
+  {
+   "modelo": "propension",
+   "de": 5,
+   "a": 4,
+   "pct": 28.162354566222174
+  },
+  {
+   "modelo": "propension",
+   "de": 5,
+   "a": 5,
+   "pct": 44.56781596982415
+  },
+  {
+   "modelo": "propension",
+   "de": 5,
+   "a": 6,
+   "pct": 16.872974552409286
+  },
+  {
+   "modelo": "propension",
+   "de": 5,
+   "a": 7,
+   "pct": 2.6563247091324445
+  },
+  {
+   "modelo": "propension",
+   "de": 5,
+   "a": 8,
+   "pct": 0.2284439249853902
+  },
+  {
+   "modelo": "propension",
+   "de": 5,
+   "a": 9,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 5,
+   "a": 10,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 6,
+   "a": 1,
+   "pct": 0.005281504172388297
+  },
+  {
+   "modelo": "propension",
+   "de": 6,
+   "a": 2,
+   "pct": 0.1214745959649308
+  },
+  {
+   "modelo": "propension",
+   "de": 6,
+   "a": 3,
+   "pct": 1.1249603887187072
+  },
+  {
+   "modelo": "propension",
+   "de": 6,
+   "a": 4,
+   "pct": 6.549065173761487
+  },
+  {
+   "modelo": "propension",
+   "de": 6,
+   "a": 5,
+   "pct": 29.069398964825183
+  },
+  {
+   "modelo": "propension",
+   "de": 6,
+   "a": 6,
+   "pct": 45.30474279074681
+  },
+  {
+   "modelo": "propension",
+   "de": 6,
+   "a": 7,
+   "pct": 15.9290165839231
+  },
+  {
+   "modelo": "propension",
+   "de": 6,
+   "a": 8,
+   "pct": 1.8274004436463505
+  },
+  {
+   "modelo": "propension",
+   "de": 6,
+   "a": 9,
+   "pct": 0.06865955424104786
+  },
+  {
+   "modelo": "propension",
+   "de": 6,
+   "a": 10,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 7,
+   "a": 1,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 7,
+   "a": 2,
+   "pct": 0.03012653143201446
+  },
+  {
+   "modelo": "propension",
+   "de": 7,
+   "a": 3,
+   "pct": 0.10544286001205061
+  },
+  {
+   "modelo": "propension",
+   "de": 7,
+   "a": 4,
+   "pct": 0.9188592086764411
+  },
+  {
+   "modelo": "propension",
+   "de": 7,
+   "a": 5,
+   "pct": 6.703153243623218
+  },
+  {
+   "modelo": "propension",
+   "de": 7,
+   "a": 6,
+   "pct": 29.087166097609963
+  },
+  {
+   "modelo": "propension",
+   "de": 7,
+   "a": 7,
+   "pct": 48.262703354087165
+  },
+  {
+   "modelo": "propension",
+   "de": 7,
+   "a": 8,
+   "pct": 14.003816027314722
+  },
+  {
+   "modelo": "propension",
+   "de": 7,
+   "a": 9,
+   "pct": 0.8837115886724243
+  },
+  {
+   "modelo": "propension",
+   "de": 7,
+   "a": 10,
+   "pct": 0.00502108857200241
+  },
+  {
+   "modelo": "propension",
+   "de": 8,
+   "a": 1,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 8,
+   "a": 2,
+   "pct": 0.005064060363599534
+  },
+  {
+   "modelo": "propension",
+   "de": 8,
+   "a": 3,
+   "pct": 0.030384362181597208
+  },
+  {
+   "modelo": "propension",
+   "de": 8,
+   "a": 4,
+   "pct": 0.07089684509039348
+  },
+  {
+   "modelo": "propension",
+   "de": 8,
+   "a": 5,
+   "pct": 0.6279434850863422
+  },
+  {
+   "modelo": "propension",
+   "de": 8,
+   "a": 6,
+   "pct": 4.962779156327544
+  },
+  {
+   "modelo": "propension",
+   "de": 8,
+   "a": 7,
+   "pct": 30.50589963032359
+  },
+  {
+   "modelo": "propension",
+   "de": 8,
+   "a": 8,
+   "pct": 52.06866865853041
+  },
+  {
+   "modelo": "propension",
+   "de": 8,
+   "a": 9,
+   "pct": 11.535929508279738
+  },
+  {
+   "modelo": "propension",
+   "de": 8,
+   "a": 10,
+   "pct": 0.19243429381678231
+  },
+  {
+   "modelo": "propension",
+   "de": 9,
+   "a": 1,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 9,
+   "a": 2,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 9,
+   "a": 3,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 9,
+   "a": 4,
+   "pct": 0.005349596105494035
+  },
+  {
+   "modelo": "propension",
+   "de": 9,
+   "a": 5,
+   "pct": 0.04814636494944632
+  },
+  {
+   "modelo": "propension",
+   "de": 9,
+   "a": 6,
+   "pct": 0.3958701118065586
+  },
+  {
+   "modelo": "propension",
+   "de": 9,
+   "a": 7,
+   "pct": 3.7768148504787886
+  },
+  {
+   "modelo": "propension",
+   "de": 9,
+   "a": 8,
+   "pct": 30.048681324559993
+  },
+  {
+   "modelo": "propension",
+   "de": 9,
+   "a": 9,
+   "pct": 58.0270689562938
+  },
+  {
+   "modelo": "propension",
+   "de": 9,
+   "a": 10,
+   "pct": 7.698068795805916
+  },
+  {
+   "modelo": "propension",
+   "de": 10,
+   "a": 1,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 10,
+   "a": 2,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 10,
+   "a": 3,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 10,
+   "a": 4,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 10,
+   "a": 5,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 10,
+   "a": 6,
+   "pct": 0.0
+  },
+  {
+   "modelo": "propension",
+   "de": 10,
+   "a": 7,
+   "pct": 0.10709336021166689
+  },
+  {
+   "modelo": "propension",
+   "de": 10,
+   "a": 8,
+   "pct": 1.7890890764772585
+  },
+  {
+   "modelo": "propension",
+   "de": 10,
+   "a": 9,
+   "pct": 26.615849817311325
+  },
+  {
+   "modelo": "propension",
+   "de": 10,
+   "a": 10,
+   "pct": 71.48796774599975
+  },
+  {
+   "modelo": "monto",
+   "de": 1,
+   "a": 1,
+   "pct": 49.82146213117835
+  },
+  {
+   "modelo": "monto",
+   "de": 1,
+   "a": 2,
+   "pct": 20.321994612541502
+  },
+  {
+   "modelo": "monto",
+   "de": 1,
+   "a": 3,
+   "pct": 9.459374804234793
+  },
+  {
+   "modelo": "monto",
+   "de": 1,
+   "a": 4,
+   "pct": 7.6113512497650815
+  },
+  {
+   "modelo": "monto",
+   "de": 1,
+   "a": 5,
+   "pct": 5.036647246758128
+  },
+  {
+   "modelo": "monto",
+   "de": 1,
+   "a": 6,
+   "pct": 3.6960471089394225
+  },
+  {
+   "modelo": "monto",
+   "de": 1,
+   "a": 7,
+   "pct": 1.8668170143456744
+  },
+  {
+   "modelo": "monto",
+   "de": 1,
+   "a": 8,
+   "pct": 0.9334085071728372
+  },
+  {
+   "modelo": "monto",
+   "de": 1,
+   "a": 9,
+   "pct": 0.689093528785316
+  },
+  {
+   "modelo": "monto",
+   "de": 1,
+   "a": 10,
+   "pct": 0.563803796278895
+  },
+  {
+   "modelo": "monto",
+   "de": 2,
+   "a": 1,
+   "pct": 16.720327421555254
+  },
+  {
+   "modelo": "monto",
+   "de": 2,
+   "a": 2,
+   "pct": 46.684856753069575
+  },
+  {
+   "modelo": "monto",
+   "de": 2,
+   "a": 3,
+   "pct": 15.11050477489768
+  },
+  {
+   "modelo": "monto",
+   "de": 2,
+   "a": 4,
+   "pct": 7.530695770804911
+  },
+  {
+   "modelo": "monto",
+   "de": 2,
+   "a": 5,
+   "pct": 3.776261937244202
+  },
+  {
+   "modelo": "monto",
+   "de": 2,
+   "a": 6,
+   "pct": 3.0504774897680766
+  },
+  {
+   "modelo": "monto",
+   "de": 2,
+   "a": 7,
+   "pct": 3.4652114597544337
+  },
+  {
+   "modelo": "monto",
+   "de": 2,
+   "a": 8,
+   "pct": 2.4938608458390177
+  },
+  {
+   "modelo": "monto",
+   "de": 2,
+   "a": 9,
+   "pct": 0.8567530695770804
+  },
+  {
+   "modelo": "monto",
+   "de": 2,
+   "a": 10,
+   "pct": 0.3110504774897681
+  },
+  {
+   "modelo": "monto",
+   "de": 3,
+   "a": 1,
+   "pct": 9.76345204055108
+  },
+  {
+   "modelo": "monto",
+   "de": 3,
+   "a": 2,
+   "pct": 12.960748635300234
+  },
+  {
+   "modelo": "monto",
+   "de": 3,
+   "a": 3,
+   "pct": 49.8518325968287
+  },
+  {
+   "modelo": "monto",
+   "de": 3,
+   "a": 4,
+   "pct": 13.553418247985444
+  },
+  {
+   "modelo": "monto",
+   "de": 3,
+   "a": 5,
+   "pct": 5.339225370418508
+  },
+  {
+   "modelo": "monto",
+   "de": 3,
+   "a": 6,
+   "pct": 2.8021835196256824
+  },
+  {
+   "modelo": "monto",
+   "de": 3,
+   "a": 7,
+   "pct": 2.0587470756433586
+  },
+  {
+   "modelo": "monto",
+   "de": 3,
+   "a": 8,
+   "pct": 1.5180660254743956
+  },
+  {
+   "modelo": "monto",
+   "de": 3,
+   "a": 9,
+   "pct": 1.7260202755393812
+  },
+  {
+   "modelo": "monto",
+   "de": 3,
+   "a": 10,
+   "pct": 0.42630621263322066
+  },
+  {
+   "modelo": "monto",
+   "de": 4,
+   "a": 1,
+   "pct": 6.900528592023066
+  },
+  {
+   "modelo": "monto",
+   "de": 4,
+   "a": 2,
+   "pct": 6.468044209514656
+  },
+  {
+   "modelo": "monto",
+   "de": 4,
+   "a": 3,
+   "pct": 11.566554541086017
+  },
+  {
+   "modelo": "monto",
+   "de": 4,
+   "a": 4,
+   "pct": 50.148966842864006
+  },
+  {
+   "modelo": "monto",
+   "de": 4,
+   "a": 5,
+   "pct": 12.109562710235464
+  },
+  {
+   "modelo": "monto",
+   "de": 4,
+   "a": 6,
+   "pct": 6.540124939932725
+  },
+  {
+   "modelo": "monto",
+   "de": 4,
+   "a": 7,
+   "pct": 2.7054300816914947
+  },
+  {
+   "modelo": "monto",
+   "de": 4,
+   "a": 8,
+   "pct": 1.4368092263334935
+  },
+  {
+   "modelo": "monto",
+   "de": 4,
+   "a": 9,
+   "pct": 1.0139356078808266
+  },
+  {
+   "modelo": "monto",
+   "de": 4,
+   "a": 10,
+   "pct": 1.1100432484382508
+  },
+  {
+   "modelo": "monto",
+   "de": 5,
+   "a": 1,
+   "pct": 5.202250200910796
+  },
+  {
+   "modelo": "monto",
+   "de": 5,
+   "a": 2,
+   "pct": 3.7771229574069114
+  },
+  {
+   "modelo": "monto",
+   "de": 5,
+   "a": 3,
+   "pct": 5.437985534422716
+  },
+  {
+   "modelo": "monto",
+   "de": 5,
+   "a": 4,
+   "pct": 11.481382266273775
+  },
+  {
+   "modelo": "monto",
+   "de": 5,
+   "a": 5,
+   "pct": 49.88481114385213
+  },
+  {
+   "modelo": "monto",
+   "de": 5,
+   "a": 6,
+   "pct": 10.667023841414412
+  },
+  {
+   "modelo": "monto",
+   "de": 5,
+   "a": 7,
+   "pct": 7.163139566032682
+  },
+  {
+   "modelo": "monto",
+   "de": 5,
+   "a": 8,
+   "pct": 3.21993035092419
+  },
+  {
+   "modelo": "monto",
+   "de": 5,
+   "a": 9,
+   "pct": 1.7787302437717651
+  },
+  {
+   "modelo": "monto",
+   "de": 5,
+   "a": 10,
+   "pct": 1.387623894990624
+  },
+  {
+   "modelo": "monto",
+   "de": 6,
+   "a": 1,
+   "pct": 4.330442909808401
+  },
+  {
+   "modelo": "monto",
+   "de": 6,
+   "a": 2,
+   "pct": 3.4685082299184793
+  },
+  {
+   "modelo": "monto",
+   "de": 6,
+   "a": 3,
+   "pct": 2.9544628485383457
+  },
+  {
+   "modelo": "monto",
+   "de": 6,
+   "a": 4,
+   "pct": 7.845682538034166
+  },
+  {
+   "modelo": "monto",
+   "de": 6,
+   "a": 5,
+   "pct": 9.855132665247417
+  },
+  {
+   "modelo": "monto",
+   "de": 6,
+   "a": 6,
+   "pct": 50.20509891479309
+  },
+  {
+   "modelo": "monto",
+   "de": 6,
+   "a": 7,
+   "pct": 12.622669920556623
+  },
+  {
+   "modelo": "monto",
+   "de": 6,
+   "a": 8,
+   "pct": 5.711615348668155
+  },
+  {
+   "modelo": "monto",
+   "de": 6,
+   "a": 9,
+   "pct": 2.0925281686484243
+  },
+  {
+   "modelo": "monto",
+   "de": 6,
+   "a": 10,
+   "pct": 0.9138584557869047
+  },
+  {
+   "modelo": "monto",
+   "de": 7,
+   "a": 1,
+   "pct": 1.9691403379867745
+  },
+  {
+   "modelo": "monto",
+   "de": 7,
+   "a": 2,
+   "pct": 4.359539554249327
+  },
+  {
+   "modelo": "monto",
+   "de": 7,
+   "a": 3,
+   "pct": 1.763409257898604
+  },
+  {
+   "modelo": "monto",
+   "de": 7,
+   "a": 4,
+   "pct": 3.0026940974773453
+  },
+  {
+   "modelo": "monto",
+   "de": 7,
+   "a": 5,
+   "pct": 7.582659808963997
+  },
+  {
+   "modelo": "monto",
+   "de": 7,
+   "a": 6,
+   "pct": 10.364927749204018
+  },
+  {
+   "modelo": "monto",
+   "de": 7,
+   "a": 7,
+   "pct": 56.60053881949547
+  },
+  {
+   "modelo": "monto",
+   "de": 7,
+   "a": 8,
+   "pct": 9.73793779084007
+  },
+  {
+   "modelo": "monto",
+   "de": 7,
+   "a": 9,
+   "pct": 3.6590742101396034
+  },
+  {
+   "modelo": "monto",
+   "de": 7,
+   "a": 10,
+   "pct": 0.9600783737447955
+  },
+  {
+   "modelo": "monto",
+   "de": 8,
+   "a": 1,
+   "pct": 1.2485749959285597
+  },
+  {
+   "modelo": "monto",
+   "de": 8,
+   "a": 2,
+   "pct": 3.756582161663319
+  },
+  {
+   "modelo": "monto",
+   "de": 8,
+   "a": 3,
+   "pct": 2.052005862873894
+  },
+  {
+   "modelo": "monto",
+   "de": 8,
+   "a": 4,
+   "pct": 1.7534335812388038
+  },
+  {
+   "modelo": "monto",
+   "de": 8,
+   "a": 5,
+   "pct": 3.691439118397481
+  },
+  {
+   "modelo": "monto",
+   "de": 8,
+   "a": 6,
+   "pct": 7.388306823733783
+  },
+  {
+   "modelo": "monto",
+   "de": 8,
+   "a": 7,
+   "pct": 9.364312469464199
+  },
+  {
+   "modelo": "monto",
+   "de": 8,
+   "a": 8,
+   "pct": 59.11188317680908
+  },
+  {
+   "modelo": "monto",
+   "de": 8,
+   "a": 9,
+   "pct": 8.881168231909234
+  },
+  {
+   "modelo": "monto",
+   "de": 8,
+   "a": 10,
+   "pct": 2.7522935779816518
+  },
+  {
+   "modelo": "monto",
+   "de": 9,
+   "a": 1,
+   "pct": 1.1133791055854518
+  },
+  {
+   "modelo": "monto",
+   "de": 9,
+   "a": 2,
+   "pct": 1.249458774045896
+  },
+  {
+   "modelo": "monto",
+   "de": 9,
+   "a": 3,
+   "pct": 2.721593369208882
+  },
+  {
+   "modelo": "monto",
+   "de": 9,
+   "a": 4,
+   "pct": 1.8989299189707427
+  },
+  {
+   "modelo": "monto",
+   "de": 9,
+   "a": 5,
+   "pct": 2.2576854085482774
+  },
+  {
+   "modelo": "monto",
+   "de": 9,
+   "a": 6,
+   "pct": 2.962825508752397
+  },
+  {
+   "modelo": "monto",
+   "de": 9,
+   "a": 7,
+   "pct": 5.826683985897198
+  },
+  {
+   "modelo": "monto",
+   "de": 9,
+   "a": 8,
+   "pct": 9.234861136883774
+  },
+  {
+   "modelo": "monto",
+   "de": 9,
+   "a": 9,
+   "pct": 61.897692831075645
+  },
+  {
+   "modelo": "monto",
+   "de": 9,
+   "a": 10,
+   "pct": 10.836889961031732
+  },
+  {
+   "modelo": "monto",
+   "de": 10,
+   "a": 1,
+   "pct": 0.7461129082750704
+  },
+  {
+   "modelo": "monto",
+   "de": 10,
+   "a": 2,
+   "pct": 0.44349368673693
+  },
+  {
+   "modelo": "monto",
+   "de": 10,
+   "a": 3,
+   "pct": 0.7565480538453512
+  },
+  {
+   "modelo": "monto",
+   "de": 10,
+   "a": 4,
+   "pct": 1.758322028592299
+  },
+  {
+   "modelo": "monto",
+   "de": 10,
+   "a": 5,
+   "pct": 1.8157153292288428
+  },
+  {
+   "modelo": "monto",
+   "de": 10,
+   "a": 6,
+   "pct": 1.1635187310862987
+  },
+  {
+   "modelo": "monto",
+   "de": 10,
+   "a": 7,
+   "pct": 1.095690284879474
+  },
+  {
+   "modelo": "monto",
+   "de": 10,
+   "a": 8,
+   "pct": 2.8070541584055095
+  },
+  {
+   "modelo": "monto",
+   "de": 10,
+   "a": 9,
+   "pct": 10.445580715850985
+  },
+  {
+   "modelo": "monto",
+   "de": 10,
+   "a": 10,
+   "pct": 78.96796410309925
+  },
+  {
+   "modelo": "fuga",
+   "de": 1,
+   "a": 1,
+   "pct": 64.23860051620304
+  },
+  {
+   "modelo": "fuga",
+   "de": 1,
+   "a": 2,
+   "pct": 14.826498422712934
+  },
+  {
+   "modelo": "fuga",
+   "de": 1,
+   "a": 3,
+   "pct": 8.431316317751648
+  },
+  {
+   "modelo": "fuga",
+   "de": 1,
+   "a": 4,
+   "pct": 7.370232291367938
+  },
+  {
+   "modelo": "fuga",
+   "de": 1,
+   "a": 5,
+   "pct": 1.4912532262689993
+  },
+  {
+   "modelo": "fuga",
+   "de": 1,
+   "a": 6,
+   "pct": 1.2331517063378263
+  },
+  {
+   "modelo": "fuga",
+   "de": 1,
+   "a": 7,
+   "pct": 0.6595927731574419
+  },
+  {
+   "modelo": "fuga",
+   "de": 1,
+   "a": 8,
+   "pct": 0.6309148264984227
+  },
+  {
+   "modelo": "fuga",
+   "de": 1,
+   "a": 9,
+   "pct": 0.5162030398623458
+  },
+  {
+   "modelo": "fuga",
+   "de": 1,
+   "a": 10,
+   "pct": 0.6022368798394035
+  },
+  {
+   "modelo": "fuga",
+   "de": 2,
+   "a": 1,
+   "pct": 4.144305307096005
+  },
+  {
+   "modelo": "fuga",
+   "de": 2,
+   "a": 2,
+   "pct": 60.629099582587955
+  },
+  {
+   "modelo": "fuga",
+   "de": 2,
+   "a": 3,
+   "pct": 11.829159212880143
+  },
+  {
+   "modelo": "fuga",
+   "de": 2,
+   "a": 4,
+   "pct": 5.918306499701848
+  },
+  {
+   "modelo": "fuga",
+   "de": 2,
+   "a": 5,
+   "pct": 5.418902802623733
+  },
+  {
+   "modelo": "fuga",
+   "de": 2,
+   "a": 6,
+   "pct": 6.976744186046512
+  },
+  {
+   "modelo": "fuga",
+   "de": 2,
+   "a": 7,
+   "pct": 1.8709004174120452
+  },
+  {
+   "modelo": "fuga",
+   "de": 2,
+   "a": 8,
+   "pct": 1.311866428145498
+  },
+  {
+   "modelo": "fuga",
+   "de": 2,
+   "a": 9,
+   "pct": 0.7379248658318426
+  },
+  {
+   "modelo": "fuga",
+   "de": 2,
+   "a": 10,
+   "pct": 1.1627906976744187
+  },
+  {
+   "modelo": "fuga",
+   "de": 3,
+   "a": 1,
+   "pct": 1.912798874824191
+  },
+  {
+   "modelo": "fuga",
+   "de": 3,
+   "a": 2,
+   "pct": 8.429442100328176
+  },
+  {
+   "modelo": "fuga",
+   "de": 3,
+   "a": 3,
+   "pct": 58.157524613220815
+  },
+  {
+   "modelo": "fuga",
+   "de": 3,
+   "a": 4,
+   "pct": 9.315518049695266
+  },
+  {
+   "modelo": "fuga",
+   "de": 3,
+   "a": 5,
+   "pct": 4.655414908579465
+  },
+  {
+   "modelo": "fuga",
+   "de": 3,
+   "a": 6,
+   "pct": 5.977496483825598
+  },
+  {
+   "modelo": "fuga",
+   "de": 3,
+   "a": 7,
+   "pct": 7.580872011251757
+  },
+  {
+   "modelo": "fuga",
+   "de": 3,
+   "a": 8,
+   "pct": 1.7909048288795124
+  },
+  {
+   "modelo": "fuga",
+   "de": 3,
+   "a": 9,
+   "pct": 1.087669948429442
+  },
+  {
+   "modelo": "fuga",
+   "de": 3,
+   "a": 10,
+   "pct": 1.0923581809657759
+  },
+  {
+   "modelo": "fuga",
+   "de": 4,
+   "a": 1,
+   "pct": 2.858233786068838
+  },
+  {
+   "modelo": "fuga",
+   "de": 4,
+   "a": 2,
+   "pct": 5.0182730595101726
+  },
+  {
+   "modelo": "fuga",
+   "de": 4,
+   "a": 3,
+   "pct": 10.849288168875798
+  },
+  {
+   "modelo": "fuga",
+   "de": 4,
+   "a": 4,
+   "pct": 49.09725631375116
+  },
+  {
+   "modelo": "fuga",
+   "de": 4,
+   "a": 5,
+   "pct": 10.074728631429663
+  },
+  {
+   "modelo": "fuga",
+   "de": 4,
+   "a": 6,
+   "pct": 4.843724431353298
+  },
+  {
+   "modelo": "fuga",
+   "de": 4,
+   "a": 7,
+   "pct": 5.825560464735722
+  },
+  {
+   "modelo": "fuga",
+   "de": 4,
+   "a": 8,
+   "pct": 7.260132002400043
+  },
+  {
+   "modelo": "fuga",
+   "de": 4,
+   "a": 9,
+   "pct": 2.203676430480554
+  },
+  {
+   "modelo": "fuga",
+   "de": 4,
+   "a": 10,
+   "pct": 1.9691267113947526
+  },
+  {
+   "modelo": "fuga",
+   "de": 5,
+   "a": 1,
+   "pct": 0.7887817703768624
+  },
+  {
+   "modelo": "fuga",
+   "de": 5,
+   "a": 2,
+   "pct": 4.912844483396631
+  },
+  {
+   "modelo": "fuga",
+   "de": 5,
+   "a": 3,
+   "pct": 4.961534716135943
+  },
+  {
+   "modelo": "fuga",
+   "de": 5,
+   "a": 4,
+   "pct": 10.658291946635504
+  },
+  {
+   "modelo": "fuga",
+   "de": 5,
+   "a": 5,
+   "pct": 46.52351738241309
+  },
+  {
+   "modelo": "fuga",
+   "de": 5,
+   "a": 6,
+   "pct": 11.101373064563248
+  },
+  {
+   "modelo": "fuga",
+   "de": 5,
+   "a": 7,
+   "pct": 5.545817509007693
+  },
+  {
+   "modelo": "fuga",
+   "de": 5,
+   "a": 8,
+   "pct": 6.4758009543285615
+  },
+  {
+   "modelo": "fuga",
+   "de": 5,
+   "a": 9,
+   "pct": 6.0570649527704745
+  },
+  {
+   "modelo": "fuga",
+   "de": 5,
+   "a": 10,
+   "pct": 2.9749732203719934
+  },
+  {
+   "modelo": "fuga",
+   "de": 6,
+   "a": 1,
+   "pct": 0.5264945652173914
+  },
+  {
+   "modelo": "fuga",
+   "de": 6,
+   "a": 2,
+   "pct": 7.260529891304348
+  },
+  {
+   "modelo": "fuga",
+   "de": 6,
+   "a": 3,
+   "pct": 6.5981657608695645
+  },
+  {
+   "modelo": "fuga",
+   "de": 6,
+   "a": 4,
+   "pct": 4.449728260869565
+  },
+  {
+   "modelo": "fuga",
+   "de": 6,
+   "a": 5,
+   "pct": 11.141304347826086
+  },
+  {
+   "modelo": "fuga",
+   "de": 6,
+   "a": 6,
+   "pct": 44.692595108695656
+  },
+  {
+   "modelo": "fuga",
+   "de": 6,
+   "a": 7,
+   "pct": 9.871773097826086
+  },
+  {
+   "modelo": "fuga",
+   "de": 6,
+   "a": 8,
+   "pct": 5.668308423913043
+  },
+  {
+   "modelo": "fuga",
+   "de": 6,
+   "a": 9,
+   "pct": 6.436820652173914
+  },
+  {
+   "modelo": "fuga",
+   "de": 6,
+   "a": 10,
+   "pct": 3.354279891304348
+  },
+  {
+   "modelo": "fuga",
+   "de": 7,
+   "a": 1,
+   "pct": 0.49511457739999126
+  },
+  {
+   "modelo": "fuga",
+   "de": 7,
+   "a": 2,
+   "pct": 1.7482364281645708
+  },
+  {
+   "modelo": "fuga",
+   "de": 7,
+   "a": 3,
+   "pct": 11.742540419752004
+  },
+  {
+   "modelo": "fuga",
+   "de": 7,
+   "a": 4,
+   "pct": 5.459404986198133
+  },
+  {
+   "modelo": "fuga",
+   "de": 7,
+   "a": 5,
+   "pct": 5.0387766726547785
+  },
+  {
+   "modelo": "fuga",
+   "de": 7,
+   "a": 6,
+   "pct": 11.24304429741927
+  },
+  {
+   "modelo": "fuga",
+   "de": 7,
+   "a": 7,
+   "pct": 42.417736493887745
+  },
+  {
+   "modelo": "fuga",
+   "de": 7,
+   "a": 8,
+   "pct": 10.099461069973273
+  },
+  {
+   "modelo": "fuga",
+   "de": 7,
+   "a": 9,
+   "pct": 6.74757919642466
+  },
+  {
+   "modelo": "fuga",
+   "de": 7,
+   "a": 10,
+   "pct": 5.008105858125575
+  },
+  {
+   "modelo": "fuga",
+   "de": 8,
+   "a": 1,
+   "pct": 0.32637675829732465
+  },
+  {
+   "modelo": "fuga",
+   "de": 8,
+   "a": 2,
+   "pct": 0.7952560448653121
+  },
+  {
+   "modelo": "fuga",
+   "de": 8,
+   "a": 3,
+   "pct": 2.1145536453066103
+  },
+  {
+   "modelo": "fuga",
+   "de": 8,
+   "a": 4,
+   "pct": 8.357083754711777
+  },
+  {
+   "modelo": "fuga",
+   "de": 8,
+   "a": 5,
+   "pct": 6.817137078238485
+  },
+  {
+   "modelo": "fuga",
+   "de": 8,
+   "a": 6,
+   "pct": 6.090833869633171
+  },
+  {
+   "modelo": "fuga",
+   "de": 8,
+   "a": 7,
+   "pct": 11.59786705893169
+  },
+  {
+   "modelo": "fuga",
+   "de": 8,
+   "a": 8,
+   "pct": 43.01277925898685
+  },
+  {
+   "modelo": "fuga",
+   "de": 8,
+   "a": 9,
+   "pct": 11.427783396157029
+  },
+  {
+   "modelo": "fuga",
+   "de": 8,
+   "a": 10,
+   "pct": 9.460329134871747
+  },
+  {
+   "modelo": "fuga",
+   "de": 9,
+   "a": 1,
+   "pct": 0.29771302268934097
+  },
+  {
+   "modelo": "fuga",
+   "de": 9,
+   "a": 2,
+   "pct": 0.4691235509044161
+  },
+  {
+   "modelo": "fuga",
+   "de": 9,
+   "a": 3,
+   "pct": 1.0329739726645315
+  },
+  {
+   "modelo": "fuga",
+   "de": 9,
+   "a": 4,
+   "pct": 2.174207226307005
+  },
+  {
+   "modelo": "fuga",
+   "de": 9,
+   "a": 5,
+   "pct": 7.884884297893454
+  },
+  {
+   "modelo": "fuga",
+   "de": 9,
+   "a": 6,
+   "pct": 8.196129730705039
+  },
+  {
+   "modelo": "fuga",
+   "de": 9,
+   "a": 7,
+   "pct": 7.190220578284992
+  },
+  {
+   "modelo": "fuga",
+   "de": 9,
+   "a": 8,
+   "pct": 12.35509044160765
+  },
+  {
+   "modelo": "fuga",
+   "de": 9,
+   "a": 9,
+   "pct": 44.70206143714196
+  },
+  {
+   "modelo": "fuga",
+   "de": 9,
+   "a": 10,
+   "pct": 15.697595741801615
+  },
+  {
+   "modelo": "fuga",
+   "de": 10,
+   "a": 1,
+   "pct": 0.4415475189234651
+  },
+  {
+   "modelo": "fuga",
+   "de": 10,
+   "a": 2,
+   "pct": 0.6307821698906644
+  },
+  {
+   "modelo": "fuga",
+   "de": 10,
+   "a": 3,
+   "pct": 1.0197645079899076
+  },
+  {
+   "modelo": "fuga",
+   "de": 10,
+   "a": 4,
+   "pct": 1.808242220353238
+  },
+  {
+   "modelo": "fuga",
+   "de": 10,
+   "a": 5,
+   "pct": 2.444280908326325
+  },
+  {
+   "modelo": "fuga",
+   "de": 10,
+   "a": 6,
+   "pct": 3.358915054667788
+  },
+  {
+   "modelo": "fuga",
+   "de": 10,
+   "a": 7,
+   "pct": 6.723086627417999
+  },
+  {
+   "modelo": "fuga",
+   "de": 10,
+   "a": 8,
+   "pct": 10.849453322119427
+  },
+  {
+   "modelo": "fuga",
+   "de": 10,
+   "a": 9,
+   "pct": 18.16126997476871
+  },
+  {
+   "modelo": "fuga",
+   "de": 10,
+   "a": 10,
+   "pct": 54.56265769554247
+  }
+ ],
+ "grupos": [
+  {
+   "grupo": 1,
+   "clientes": 12234,
+   "ganancia_esperada": 57933300.24494588,
+   "ganancia_real": 51279100.0,
+   "tasa_venta": 0.1459865947359817
+  },
+  {
+   "grupo": 2,
+   "clientes": 21530,
+   "ganancia_esperada": 34176401.42354973,
+   "ganancia_real": 33732700.0,
+   "tasa_venta": 0.08973525313516025
+  },
+  {
+   "grupo": 3,
+   "clientes": 18350,
+   "ganancia_esperada": 14738970.89324304,
+   "ganancia_real": 16397800.0,
+   "tasa_venta": 0.06038147138964578
+  },
+  {
+   "grupo": 4,
+   "clientes": 30094,
+   "ganancia_esperada": 13636435.56451983,
+   "ganancia_real": 14575810.0,
+   "tasa_venta": 0.040506413238519307
+  },
+  {
+   "grupo": 5,
+   "clientes": 33030,
+   "ganancia_esperada": 7947889.024658604,
+   "ganancia_real": 8744390.0,
+   "tasa_venta": 0.025582803511958824
+  },
+  {
+   "grupo": 6,
+   "clientes": 33274,
+   "ganancia_esperada": 4316642.975770749,
+   "ganancia_real": 4868120.0,
+   "tasa_venta": 0.01643926188615736
+  },
+  {
+   "grupo": 7,
+   "clientes": 38168,
+   "ganancia_esperada": 2474988.234420086,
+   "ganancia_real": 2570870.0,
+   "tasa_venta": 0.010217983651226158
+  },
+  {
+   "grupo": 8,
+   "clientes": 36700,
+   "ganancia_esperada": 967992.9729366191,
+   "ganancia_real": 771870.0,
+   "tasa_venta": 0.005885558583106267
+  },
+  {
+   "grupo": 9,
+   "clientes": 12722,
+   "ganancia_esperada": 129735.87677478517,
+   "ganancia_real": 68040.0,
+   "tasa_venta": 0.003851595661059582
+  },
+  {
+   "grupo": 10,
+   "clientes": 8564,
+   "ganancia_esperada": 30457.861024837515,
+   "ganancia_real": 31470.0,
+   "tasa_venta": 0.008407286314806165
+  }
+ ],
+ "negocio": {
+  "esperada_total": 136352815.07184416,
+  "real_total": 133040170.0,
+  "real_top20": 98939700.0,
+  "incremental_vs_azar": 72331666.0,
+  "esperada_top20": 104786831.9628094
+ },
+ "psi_score_movil": [
+  {
+   "modelo": "propension",
+   "meses": [
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "psi": 0.006935920048401931
+  },
+  {
+   "modelo": "monto",
+   "meses": [
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "psi": 0.0031835166124395365
+  },
+  {
+   "modelo": "fuga",
+   "meses": [
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "psi": 0.10870810736819239
+  }
+ ],
+ "psi_variables": [
+  {
+   "modelo": "propension",
+   "variable": "grp_campecs06m",
+   "psi": 0.028734252095912974,
+   "importancia": 0.06476326268648686
+  },
+  {
+   "modelo": "propension",
+   "variable": "ctd_camptototrcnl06m",
+   "psi": 0.15523737642863283,
+   "importancia": 0.008902421384677376
+  },
+  {
+   "modelo": "propension",
+   "variable": "senthtml_1m",
+   "psi": 0.09903297330972943,
+   "importancia": 0.009591968639206055
+  },
+  {
+   "modelo": "propension",
+   "variable": "mnt_ptm",
+   "psi": 0.02123847242117834,
+   "importancia": 0.03710072718136932
+  },
+  {
+   "modelo": "propension",
+   "variable": "ctd_camptot06m",
+   "psi": 0.0216989966296601,
+   "importancia": 0.03324772337535408
+  },
+  {
+   "modelo": "propension",
+   "variable": "monto",
+   "psi": 0.01501348399618207,
+   "importancia": 0.031601411550884584
+  },
+  {
+   "modelo": "propension",
+   "variable": "prm_svprmecs06m",
+   "psi": 0.00886141580763593,
+   "importancia": 0.053101010713309985
+  },
+  {
+   "modelo": "propension",
+   "variable": "cre_sldtotfinprm03",
+   "psi": 0.026346969425778133,
+   "importancia": 0.01113431421679027
+  },
+  {
+   "modelo": "propension",
+   "variable": "ctd_sms_received",
+   "psi": 0.008470992780800695,
+   "importancia": 0.03417808374106886
+  },
+  {
+   "modelo": "propension",
+   "variable": "prom_uso_tc_rccsf3m",
+   "psi": 0.006308941409102037,
+   "importancia": 0.042546109998401575
+  },
+  {
+   "modelo": "propension",
+   "variable": "ingreso_neto",
+   "psi": 0.17615667812175204,
+   "importancia": 0.0013204549094179114
+  },
+  {
+   "modelo": "propension",
+   "variable": "telefonos_6meses",
+   "psi": 0.012739427325869941,
+   "importancia": 0.015607939611782194
+  },
+  {
+   "modelo": "propension",
+   "variable": "prom_score_acepta_12meses",
+   "psi": 0.015905602347528015,
+   "importancia": 0.012257915537786827
+  },
+  {
+   "modelo": "propension",
+   "variable": "beta_saltotppe12m",
+   "psi": 0.006972105217203742,
+   "importancia": 0.027008674869334667
+  },
+  {
+   "modelo": "propension",
+   "variable": "dif_no_gestionado_4meses",
+   "psi": 0.009761926775125135,
+   "importancia": 0.018109274108901344
+  },
+  {
+   "modelo": "propension",
+   "variable": "ctd_campecsm01",
+   "psi": 0.009060910123065563,
+   "importancia": 0.01713844767019438
+  },
+  {
+   "modelo": "propension",
+   "variable": "pct_usotcrm01",
+   "psi": 0.005307510448448457,
+   "importancia": 0.028743291333201613
+  },
+  {
+   "modelo": "propension",
+   "variable": "flg_saltotppe12m",
+   "psi": 0.004720524634355964,
+   "importancia": 0.031114400245557686
+  },
+  {
+   "modelo": "propension",
+   "variable": "ctd_camptotm01",
+   "psi": 0.01981576981457995,
+   "importancia": 0.007266747624300289
+  },
+  {
+   "modelo": "propension",
+   "variable": "dsv_svppallsf06m",
+   "psi": 0.004989351614780199,
+   "importancia": 0.023409020859871107
+  },
+  {
+   "modelo": "propension",
+   "variable": "lin_tcrrstsf03m",
+   "psi": 0.0069120136572085305,
+   "importancia": 0.016878745383629115
+  },
+  {
+   "modelo": "propension",
+   "variable": "prm_cnt_fee_amt_u7d",
+   "psi": 0.0192347157290714,
+   "importancia": 0.005650675451279608
+  },
+  {
+   "modelo": "propension",
+   "variable": "openhtml_1m",
+   "psi": 0.00994090281134723,
+   "importancia": 0.010746856262353412
+  },
+  {
+   "modelo": "propension",
+   "variable": "pas_avg6m_max12m",
+   "psi": 0.003868555169757586,
+   "importancia": 0.02627961069500875
+  },
+  {
+   "modelo": "propension",
+   "variable": "beta_pctusotcr12m",
+   "psi": 0.006879776591784776,
+   "importancia": 0.012675891506599582
+  },
+  {
+   "modelo": "propension",
+   "variable": "nro_transfer_6m",
+   "psi": 0.007803124090553205,
+   "importancia": 0.010545853308752752
+  },
+  {
+   "modelo": "propension",
+   "variable": "nro_producto_6m",
+   "psi": 0.001111085436958623,
+   "importancia": 0.07159150707808919
+  },
+  {
+   "modelo": "propension",
+   "variable": "dif_contacto_efectivo_10meses",
+   "psi": 0.01455286148027625,
+   "importancia": 0.00481865770786547
+  },
+  {
+   "modelo": "propension",
+   "variable": "ctd_app_productos_m1",
+   "psi": 0.002600268261584768,
+   "importancia": 0.02560381163540368
+  },
+  {
+   "modelo": "propension",
+   "variable": "max_campecs06m",
+   "psi": 0.0062728755638095,
+   "importancia": 0.009089552088458045
+  },
+  {
+   "modelo": "propension",
+   "variable": "ant_ultprdallsf",
+   "psi": 0.00579025828925667,
+   "importancia": 0.009600496635571385
+  },
+  {
+   "modelo": "propension",
+   "variable": "max_usotcrrstsf03m",
+   "psi": 0.004227848935593784,
+   "importancia": 0.012891126693474295
+  },
+  {
+   "modelo": "propension",
+   "variable": "ctd_entrdm01",
+   "psi": 0.007235566789163163,
+   "importancia": 0.007205839890504927
+  },
+  {
+   "modelo": "propension",
+   "variable": "num_incrsaldispefe06m",
+   "psi": 0.0027997141524116736,
+   "importancia": 0.0184487137570597
+  },
+  {
+   "modelo": "propension",
+   "variable": "avg_sald_pas_3m",
+   "psi": 0.0032877394579236873,
+   "importancia": 0.015618546271679655
+  },
+  {
+   "modelo": "propension",
+   "variable": "max_usotcribksf06m",
+   "psi": 0.0012363915259906472,
+   "importancia": 0.040995270328362726
+  },
+  {
+   "modelo": "propension",
+   "variable": "cre_lin_tc_rccibk_m07",
+   "psi": 0.003701007729981698,
+   "importancia": 0.011615018469525095
+  },
+  {
+   "modelo": "propension",
+   "variable": "pas_1m_avg6m",
+   "psi": 0.006611353356277655,
+   "importancia": 0.006250799638788879
+  },
+  {
+   "modelo": "propension",
+   "variable": "pas_1m_avg3m",
+   "psi": 0.00773231786458544,
+   "importancia": 0.005197258012608789
+  },
+  {
+   "modelo": "propension",
+   "variable": "seg_un",
+   "psi": 0.0022793976598418655,
+   "importancia": 0.014500073218880548
+  },
+  {
+   "modelo": "propension",
+   "variable": "rat_disefepnm01",
+   "psi": 0.0033590056711749667,
+   "importancia": 0.009249598366751696
+  },
+  {
+   "modelo": "propension",
+   "variable": "prm_svprmlibdis06m",
+   "psi": 0.0024842117731678566,
+   "importancia": 0.011278618089829945
+  },
+  {
+   "modelo": "propension",
+   "variable": "monto_consumos_ecommerce_tc",
+   "psi": 0.0025034508979328088,
+   "importancia": 0.009451769090395497
+  },
+  {
+   "modelo": "propension",
+   "variable": "act_avg6m_max12m",
+   "psi": 0.004090611924382968,
+   "importancia": 0.0053537068185157575
+  },
+  {
+   "modelo": "propension",
+   "variable": "act_1m_avg3m",
+   "psi": 0.0035509555555857,
+   "importancia": 0.006112564826743147
+  },
+  {
+   "modelo": "propension",
+   "variable": "avg_openhtml_6m",
+   "psi": 0.011229240489639193,
+   "importancia": 0.0015430753600989043
+  },
+  {
+   "modelo": "propension",
+   "variable": "prm_lintcribksf03m",
+   "psi": 0.008453988215643388,
+   "importancia": 0.0019515382874665437
+  },
+  {
+   "modelo": "propension",
+   "variable": "ent_1erlntcrallsfm01",
+   "psi": 0.0017435793662424703,
+   "importancia": 0.009001170076314666
+  },
+  {
+   "modelo": "propension",
+   "variable": "nprod_1m",
+   "psi": 0.0009213738706045707,
+   "importancia": 0.014152277724587978
+  },
+  {
+   "modelo": "propension",
+   "variable": "prom_sow_lintcribksf3m",
+   "psi": 0.0012142542579362137,
+   "importancia": 0.00962327139142662
+  },
+  {
+   "modelo": "propension",
+   "variable": "nro_configuracion_6m",
+   "psi": 0.0018149583807643439,
+   "importancia": 0.005737999419697288
+  },
+  {
+   "modelo": "propension",
+   "variable": "max_nact_12m",
+   "psi": 0.002337496376143765,
+   "importancia": 0.0044203026852800325
+  },
+  {
+   "modelo": "propension",
+   "variable": "sldvig_tcrsrcf",
+   "psi": 0.0038581992569162783,
+   "importancia": 0.0026480320471646934
+  },
+  {
+   "modelo": "propension",
+   "variable": "cnl_age_p4m_p12m",
+   "psi": 0.00045332353607043625,
+   "importancia": 0.017539586372820087
+  },
+  {
+   "modelo": "propension",
+   "variable": "prom_pct_saldopprcc6m",
+   "psi": 0.0037966899870383475,
+   "importancia": 0.0020694867997314275
+  },
+  {
+   "modelo": "propension",
+   "variable": "bpitrx_1m",
+   "psi": 0.0009090961874608565,
+   "importancia": 0.008282876585500663
+  },
+  {
+   "modelo": "propension",
+   "variable": "cnl_atm_p4m_p12m",
+   "psi": 0.0006551947201661101,
+   "importancia": 0.01049391559684016
+  },
+  {
+   "modelo": "propension",
+   "variable": "prop_atm_4m",
+   "psi": 0.0003016483522108186,
+   "importancia": 0.00991261994804871
+  },
+  {
+   "modelo": "propension",
+   "variable": "tea",
+   "psi": 0.0035255008540493113,
+   "importancia": 0.0008129165379188079
+  },
+  {
+   "modelo": "propension",
+   "variable": "apppag_1m",
+   "psi": 0.00019613865426300716,
+   "importancia": 0.01380484009264909
+  },
+  {
+   "modelo": "propension",
+   "variable": "prm_saltotrdpj03m",
+   "psi": 0.0011591764110371124,
+   "importancia": 0.002212329590425714
+  },
+  {
+   "modelo": "monto",
+   "variable": "monto",
+   "psi": 0.01501348399618207,
+   "importancia": 0.7736535356076965
+  },
+  {
+   "modelo": "monto",
+   "variable": "cre_sldtotfinprm03",
+   "psi": 0.026346969425778133,
+   "importancia": 0.14274017401562292
+  },
+  {
+   "modelo": "monto",
+   "variable": "urgencia_financiera",
+   "psi": 0.45836830759302954,
+   "importancia": 0.001097588781702245
+  },
+  {
+   "modelo": "monto",
+   "variable": "cem_cuota_max",
+   "psi": 0.1432636849867106,
+   "importancia": 0.0015158196048125157
+  },
+  {
+   "modelo": "monto",
+   "variable": "ctd_camptototrcnl06m",
+   "psi": 0.15523737642863283,
+   "importancia": 0.0011737176998902394
+  },
+  {
+   "modelo": "monto",
+   "variable": "deuda_ssff_score",
+   "psi": 0.013710871529379982,
+   "importancia": 0.013102447409037408
+  },
+  {
+   "modelo": "monto",
+   "variable": "ingreso_neto",
+   "psi": 0.17615667812175204,
+   "importancia": 0.0010027673745010308
+  },
+  {
+   "modelo": "monto",
+   "variable": "senthtml_1m",
+   "psi": 0.09903297330972943,
+   "importancia": 0.0011845353588185127
+  },
+  {
+   "modelo": "monto",
+   "variable": "html_touchpoint_score",
+   "psi": 0.1307083269288336,
+   "importancia": 0.000816026863272656
+  },
+  {
+   "modelo": "monto",
+   "variable": "prm_lintcribksf03m",
+   "psi": 0.008453988215643388,
+   "importancia": 0.012433455802210768
+  },
+  {
+   "modelo": "monto",
+   "variable": "navegacion_app_web",
+   "psi": 0.10336460471669442,
+   "importancia": 0.00097757299127902
+  },
+  {
+   "modelo": "monto",
+   "variable": "navegacion_web_share",
+   "psi": 0.03862458521141738,
+   "importancia": 0.0017397143127845529
+  },
+  {
+   "modelo": "monto",
+   "variable": "ctd_camptot06m",
+   "psi": 0.0216989966296601,
+   "importancia": 0.0014065886232587676
+  },
+  {
+   "modelo": "monto",
+   "variable": "mnt_ptm",
+   "psi": 0.02123847242117834,
+   "importancia": 0.0013630969224326902
+  },
+  {
+   "modelo": "monto",
+   "variable": "deuda_financiera_total",
+   "psi": 0.019639472628764507,
+   "importancia": 0.0013235027515439608
+  },
+  {
+   "modelo": "monto",
+   "variable": "dif_contacto_efectivo_10meses",
+   "psi": 0.01455286148027625,
+   "importancia": 0.0012372276943083379
+  },
+  {
+   "modelo": "monto",
+   "variable": "grp_campecs06m",
+   "psi": 0.028734252095912974,
+   "importancia": 0.0006157358351531678
+  },
+  {
+   "modelo": "monto",
+   "variable": "ctd_camptotm01",
+   "psi": 0.01981576981457995,
+   "importancia": 0.0006298157409338606
+  },
+  {
+   "modelo": "monto",
+   "variable": "avg_openhtml_6m",
+   "psi": 0.011229240489639193,
+   "importancia": 0.0009979128974131142
+  },
+  {
+   "modelo": "monto",
+   "variable": "lin_tcrrstsf03m",
+   "psi": 0.0069120136572085305,
+   "importancia": 0.0016093936695369942
+  },
+  {
+   "modelo": "monto",
+   "variable": "nro_transfer_6m",
+   "psi": 0.007803124090553205,
+   "importancia": 0.00129082733244944
+  },
+  {
+   "modelo": "monto",
+   "variable": "ssff_mora_ratio",
+   "psi": 0.00967914361304905,
+   "importancia": 0.0010223816874735544
+  },
+  {
+   "modelo": "monto",
+   "variable": "ant_ultprdallsf",
+   "psi": 0.00579025828925667,
+   "importancia": 0.0016946126696619137
+  },
+  {
+   "modelo": "monto",
+   "variable": "engagement_web_ratio",
+   "psi": 0.008193025144568327,
+   "importancia": 0.001183723853133362
+  },
+  {
+   "modelo": "monto",
+   "variable": "navegacion_app_share",
+   "psi": 0.011163906616996743,
+   "importancia": 0.0008624196266296368
+  },
+  {
+   "modelo": "monto",
+   "variable": "dif_no_gestionado_4meses",
+   "psi": 0.009761926775125135,
+   "importancia": 0.0009138818486121947
+  },
+  {
+   "modelo": "monto",
+   "variable": "prom_uso_tc_rccsf3m",
+   "psi": 0.006308941409102037,
+   "importancia": 0.0013780799211291692
+  },
+  {
+   "modelo": "monto",
+   "variable": "telefonos_6meses",
+   "psi": 0.012739427325869941,
+   "importancia": 0.0006781099355408491
+  },
+  {
+   "modelo": "monto",
+   "variable": "beta_saltotppe12m",
+   "psi": 0.006972105217203742,
+   "importancia": 0.0011171949285440773
+  },
+  {
+   "modelo": "monto",
+   "variable": "ssff_pressure_index",
+   "psi": 0.0037407514784819017,
+   "importancia": 0.0020428032788756697
+  },
+  {
+   "modelo": "monto",
+   "variable": "avg_sald_pas_3m",
+   "psi": 0.0032877394579236873,
+   "importancia": 0.001845294224893792
+  },
+  {
+   "modelo": "monto",
+   "variable": "prom_score_acepta_12meses",
+   "psi": 0.015905602347528015,
+   "importancia": 0.0003639753041411484
+  },
+  {
+   "modelo": "monto",
+   "variable": "deuda_por_tenencia",
+   "psi": 0.019204556382097268,
+   "importancia": 0.00029999654566049483
+  },
+  {
+   "modelo": "monto",
+   "variable": "prm_svprmecs06m",
+   "psi": 0.00886141580763593,
+   "importancia": 0.0005971214985569784
+  },
+  {
+   "modelo": "monto",
+   "variable": "openhtml_1m",
+   "psi": 0.00994090281134723,
+   "importancia": 0.0005301109299610114
+  },
+  {
+   "modelo": "monto",
+   "variable": "prm_svprmlibdis06m",
+   "psi": 0.0024842117731678566,
+   "importancia": 0.0019663655817854777
+  },
+  {
+   "modelo": "monto",
+   "variable": "max_usotcrrstsf03m",
+   "psi": 0.004227848935593784,
+   "importancia": 0.0010803787568923937
+  },
+  {
+   "modelo": "monto",
+   "variable": "prob_value_contact",
+   "psi": 0.018216560229629006,
+   "importancia": 0.00024667503624561493
+  },
+  {
+   "modelo": "monto",
+   "variable": "prom_pct_saldopprcc6m",
+   "psi": 0.0037966899870383475,
+   "importancia": 0.0010914130374470885
+  },
+  {
+   "modelo": "monto",
+   "variable": "tea",
+   "psi": 0.0035255008540493113,
+   "importancia": 0.0011426543762566594
+  },
+  {
+   "modelo": "monto",
+   "variable": "dsv_svppallsf06m",
+   "psi": 0.004989351614780199,
+   "importancia": 0.0008002107190205452
+  },
+  {
+   "modelo": "monto",
+   "variable": "fraccion_deuda_ingreso",
+   "psi": 0.005029282744323385,
+   "importancia": 0.0007861820655144974
+  },
+  {
+   "modelo": "monto",
+   "variable": "ctd_sms_received",
+   "psi": 0.008470992780800695,
+   "importancia": 0.00045955223123442707
+  },
+  {
+   "modelo": "monto",
+   "variable": "cre_lin_tc_rccibk_m07",
+   "psi": 0.003701007729981698,
+   "importancia": 0.0009841081493050594
+  },
+  {
+   "modelo": "monto",
+   "variable": "ctd_entrdm01",
+   "psi": 0.007235566789163163,
+   "importancia": 0.0004999018552213051
+  },
+  {
+   "modelo": "monto",
+   "variable": "monto_consumos_ecommerce_tc",
+   "psi": 0.0025034508979328088,
+   "importancia": 0.001201788326070756
+  },
+  {
+   "modelo": "monto",
+   "variable": "prm_cnt_fee_amt_u7d",
+   "psi": 0.0192347157290714,
+   "importancia": 0.00013130218044058917
+  },
+  {
+   "modelo": "monto",
+   "variable": "pct_usotcrm01",
+   "psi": 0.005307510448448457,
+   "importancia": 0.00041248579624511745
+  },
+  {
+   "modelo": "monto",
+   "variable": "max_usotcribksf06m",
+   "psi": 0.0012363915259906472,
+   "importancia": 0.001690973727846775
+  },
+  {
+   "modelo": "monto",
+   "variable": "prom_sow_lintcribksf3m",
+   "psi": 0.0012142542579362137,
+   "importancia": 0.0015957482854989506
+  },
+  {
+   "modelo": "monto",
+   "variable": "nro_configuracion_6m",
+   "psi": 0.0018149583807643439,
+   "importancia": 0.0009191973095122852
+  },
+  {
+   "modelo": "monto",
+   "variable": "tenencia_activa_ratio",
+   "psi": 0.0009780727376008504,
+   "importancia": 0.0015657277559399357
+  },
+  {
+   "modelo": "monto",
+   "variable": "pas_1m_avg6m",
+   "psi": 0.006611353356277655,
+   "importancia": 0.00021959718668896537
+  },
+  {
+   "modelo": "monto",
+   "variable": "sldvig_tcrsrcf",
+   "psi": 0.0038581992569162783,
+   "importancia": 0.00033459253769804243
+  },
+  {
+   "modelo": "monto",
+   "variable": "flg_saltotppe12m",
+   "psi": 0.004720524634355964,
+   "importancia": 0.0002578662257936831
+  },
+  {
+   "modelo": "monto",
+   "variable": "ctd_campecsm01",
+   "psi": 0.009060910123065563,
+   "importancia": 0.0001240839881327302
+  },
+  {
+   "modelo": "monto",
+   "variable": "digital_activity_balance",
+   "psi": 0.002158985850839006,
+   "importancia": 0.0004293420378416763
+  },
+  {
+   "modelo": "monto",
+   "variable": "nro_producto_6m",
+   "psi": 0.001111085436958623,
+   "importancia": 0.0007902584973454459
+  },
+  {
+   "modelo": "monto",
+   "variable": "pas_1m_avg3m",
+   "psi": 0.00773231786458544,
+   "importancia": 0.00010928598155869566
+  },
+  {
+   "modelo": "monto",
+   "variable": "seg_un",
+   "psi": 0.0022793976598418655,
+   "importancia": 0.0002628295081179614
+  },
+  {
+   "modelo": "monto",
+   "variable": "num_incrsaldispefe06m",
+   "psi": 0.0027997141524116736,
+   "importancia": 0.00020571193112760912
+  },
+  {
+   "modelo": "monto",
+   "variable": "act_1m_avg3m",
+   "psi": 0.0035509555555857,
+   "importancia": 0.00014266295710809823
+  },
+  {
+   "modelo": "monto",
+   "variable": "ctd_app_productos_m1",
+   "psi": 0.002600268261584768,
+   "importancia": 0.0001611792364537349
+  },
+  {
+   "modelo": "monto",
+   "variable": "ent_1erlntcrallsfm01",
+   "psi": 0.0017435793662424703,
+   "importancia": 0.00023380890225834872
+  },
+  {
+   "modelo": "monto",
+   "variable": "nprod_1m",
+   "psi": 0.0009213738706045707,
+   "importancia": 0.00034751227840144156
+  },
+  {
+   "modelo": "monto",
+   "variable": "mora_reciente_flag",
+   "psi": 0.006495151087902499,
+   "importancia": 4.82546338625046e-05
+  },
+  {
+   "modelo": "monto",
+   "variable": "max_nact_12m",
+   "psi": 0.002337496376143765,
+   "importancia": 0.00012223206445833987
+  },
+  {
+   "modelo": "monto",
+   "variable": "act_avg6m_max12m",
+   "psi": 0.004090611924382968,
+   "importancia": 6.297624000956921e-05
+  },
+  {
+   "modelo": "monto",
+   "variable": "touchpoint_sms_ratio",
+   "psi": 0.0026538618808260297,
+   "importancia": 9.320332080757883e-05
+  },
+  {
+   "modelo": "monto",
+   "variable": "engagement_app_ratio",
+   "psi": 0.00035880645400531704,
+   "importancia": 0.0006028280978274762
+  },
+  {
+   "modelo": "monto",
+   "variable": "cnl_age_p4m_p12m",
+   "psi": 0.00045332353607043625,
+   "importancia": 0.0004049389760917204
+  },
+  {
+   "modelo": "monto",
+   "variable": "pas_avg6m_max12m",
+   "psi": 0.003868555169757586,
+   "importancia": 4.481039257666877e-05
+  },
+  {
+   "modelo": "monto",
+   "variable": "uso_tc_muy_alto",
+   "psi": 0.0021868175345952836,
+   "importancia": 6.0748534998952226e-05
+  },
+  {
+   "modelo": "monto",
+   "variable": "engagement_digital",
+   "psi": 0.00020962106601308633,
+   "importancia": 0.0006272317356425166
+  },
+  {
+   "modelo": "monto",
+   "variable": "rat_disefepnm01",
+   "psi": 0.0033590056711749667,
+   "importancia": 3.693855609039136e-05
+  },
+  {
+   "modelo": "monto",
+   "variable": "cnl_atm_p4m_p12m",
+   "psi": 0.0006551947201661101,
+   "importancia": 0.000180725864058826
+  },
+  {
+   "modelo": "monto",
+   "variable": "max_campecs06m",
+   "psi": 0.0062728755638095,
+   "importancia": 1.7956495253696603e-05
+  },
+  {
+   "modelo": "monto",
+   "variable": "prop_atm_4m",
+   "psi": 0.0003016483522108186,
+   "importancia": 0.0003582643397070784
+  },
+  {
+   "modelo": "monto",
+   "variable": "apppag_1m",
+   "psi": 0.00019613865426300716,
+   "importancia": 0.00053707916629138
+  },
+  {
+   "modelo": "monto",
+   "variable": "prm_saltotrdpj03m",
+   "psi": 0.0011591764110371124,
+   "importancia": 6.86427989916531e-05
+  },
+  {
+   "modelo": "monto",
+   "variable": "bpitrx_1m",
+   "psi": 0.0009090961874608565,
+   "importancia": 6.4119777159078e-05
+  },
+  {
+   "modelo": "monto",
+   "variable": "mora_antigua_flag",
+   "psi": 0.0019103575869278725,
+   "importancia": 1.4615368414801804e-05
+  },
+  {
+   "modelo": "monto",
+   "variable": "uso_tc_alto",
+   "psi": 0.0010693516381102479,
+   "importancia": 1.964011678707698e-05
+  },
+  {
+   "modelo": "monto",
+   "variable": "beta_pctusotcr12m",
+   "psi": 0.006879776591784776,
+   "importancia": 2.3352049420915073e-07
+  },
+  {
+   "modelo": "fuga",
+   "variable": "urgencia_financiera",
+   "psi": 0.45836830759302954,
+   "importancia": 0.23678563847923334
+  },
+  {
+   "modelo": "fuga",
+   "variable": "cem_cuota_max",
+   "psi": 0.1432636849867106,
+   "importancia": 0.04367212461928635
+  },
+  {
+   "modelo": "fuga",
+   "variable": "cre_sldtotfinprm03",
+   "psi": 0.026346969425778133,
+   "importancia": 0.10766528296661852
+  },
+  {
+   "modelo": "fuga",
+   "variable": "ssff_mora_ratio",
+   "psi": 0.00967914361304905,
+   "importancia": 0.2126063702544409
+  },
+  {
+   "modelo": "fuga",
+   "variable": "monto",
+   "psi": 0.01501348399618207,
+   "importancia": 0.04657831954286146
+  },
+  {
+   "modelo": "fuga",
+   "variable": "mora_reciente_flag",
+   "psi": 0.006495151087902499,
+   "importancia": 0.10389906816630794
+  },
+  {
+   "modelo": "fuga",
+   "variable": "tea",
+   "psi": 0.0035255008540493113,
+   "importancia": 0.1495671989893338
+  },
+  {
+   "modelo": "fuga",
+   "variable": "prm_svprmecs06m",
+   "psi": 0.00886141580763593,
+   "importancia": 0.03433898360919605
+  },
+  {
+   "modelo": "fuga",
+   "variable": "fraccion_deuda_ingreso",
+   "psi": 0.005029282744323385,
+   "importancia": 0.031090376512524123
+  },
+  {
+   "modelo": "fuga",
+   "variable": "ssff_pressure_index",
+   "psi": 0.0037407514784819017,
+   "importancia": 0.03379663686019745
+  }
+ ],
+ "distribucion_score": [
+  {
+   "modelo": "propension",
+   "bucket": 1,
+   "pct": 9.664603990746569
+  },
+  {
+   "modelo": "propension",
+   "bucket": 2,
+   "pct": 8.814874154970449
+  },
+  {
+   "modelo": "propension",
+   "bucket": 3,
+   "pct": 8.852067716805768
+  },
+  {
+   "modelo": "propension",
+   "bucket": 4,
+   "pct": 9.220733571481121
+  },
+  {
+   "modelo": "propension",
+   "bucket": 5,
+   "pct": 9.886130479919563
+  },
+  {
+   "modelo": "propension",
+   "bucket": 6,
+   "pct": 10.205341158967736
+  },
+  {
+   "modelo": "propension",
+   "bucket": 7,
+   "pct": 10.878503756141026
+  },
+  {
+   "modelo": "propension",
+   "bucket": 8,
+   "pct": 11.121692429679644
+  },
+  {
+   "modelo": "propension",
+   "bucket": 9,
+   "pct": 10.999485012220742
+  },
+  {
+   "modelo": "propension",
+   "bucket": 10,
+   "pct": 10.35656772906738
+  },
+  {
+   "modelo": "monto",
+   "bucket": 1,
+   "pct": 10.165695274374045
+  },
+  {
+   "modelo": "monto",
+   "bucket": 2,
+   "pct": 10.269918991604882
+  },
+  {
+   "modelo": "monto",
+   "bucket": 3,
+   "pct": 9.774958514873337
+  },
+  {
+   "modelo": "monto",
+   "bucket": 4,
+   "pct": 10.788993975460423
+  },
+  {
+   "modelo": "monto",
+   "bucket": 5,
+   "pct": 9.886947920839022
+  },
+  {
+   "modelo": "monto",
+   "bucket": 6,
+   "pct": 9.885721759459836
+  },
+  {
+   "modelo": "monto",
+   "bucket": 7,
+   "pct": 10.260109700571391
+  },
+  {
+   "modelo": "monto",
+   "bucket": 8,
+   "pct": 9.38790023951019
+  },
+  {
+   "modelo": "monto",
+   "bucket": 9,
+   "pct": 8.870868857953292
+  },
+  {
+   "modelo": "monto",
+   "bucket": 10,
+   "pct": 10.708884765353584
+  },
+  {
+   "modelo": "fuga",
+   "bucket": 1,
+   "pct": 3.1042318916400315
+  },
+  {
+   "modelo": "fuga",
+   "bucket": 2,
+   "pct": 8.422502513630828
+  },
+  {
+   "modelo": "fuga",
+   "bucket": 3,
+   "pct": 11.457660647576697
+  },
+  {
+   "modelo": "fuga",
+   "bucket": 4,
+   "pct": 10.37046422469816
+  },
+  {
+   "modelo": "fuga",
+   "bucket": 5,
+   "pct": 10.815560805342795
+  },
+  {
+   "modelo": "fuga",
+   "bucket": 6,
+   "pct": 11.647306940890848
+  },
+  {
+   "modelo": "fuga",
+   "bucket": 7,
+   "pct": 11.085725029223513
+  },
+  {
+   "modelo": "fuga",
+   "bucket": 8,
+   "pct": 11.109430815887782
+  },
+  {
+   "modelo": "fuga",
+   "bucket": 9,
+   "pct": 10.879321197060483
+  },
+  {
+   "modelo": "fuga",
+   "bucket": 10,
+   "pct": 11.107795934048866
+  }
+ ],
+ "calibracion": [
+  {
+   "modelo": "propension",
+   "decil": 1,
+   "observado": 0.0006130706666121715,
+   "esperado": 0.0013119704615952605
+  },
+  {
+   "modelo": "propension",
+   "decil": 2,
+   "observado": 0.0018392119998365145,
+   "esperado": 0.0025940426762828765
+  },
+  {
+   "modelo": "propension",
+   "decil": 3,
+   "observado": 0.0037194473963868225,
+   "esperado": 0.004242198818263891
+  },
+  {
+   "modelo": "propension",
+   "decil": 4,
+   "observado": 0.007275105243797768,
+   "esperado": 0.006522776206664096
+  },
+  {
+   "modelo": "propension",
+   "decil": 5,
+   "observado": 0.010953976947600752,
+   "esperado": 0.00986940345737547
+  },
+  {
+   "modelo": "propension",
+   "decil": 6,
+   "observado": 0.017206850042914945,
+   "esperado": 0.01502029401325201
+  },
+  {
+   "modelo": "propension",
+   "decil": 7,
+   "observado": 0.025382163001716668,
+   "esperado": 0.0235791129517668
+  },
+  {
+   "modelo": "propension",
+   "decil": 8,
+   "observado": 0.04152531981853108,
+   "esperado": 0.0389470688084325
+  },
+  {
+   "modelo": "propension",
+   "decil": 9,
+   "observado": 0.07279489904357067,
+   "esperado": 0.070203722499267
+  },
+  {
+   "modelo": "propension",
+   "decil": 10,
+   "observado": 0.1523684963420117,
+   "esperado": 0.16806667050237115
+  },
+  {
+   "modelo": "fuga",
+   "decil": 1,
+   "observado": 0.02447980416156671,
+   "esperado": 0.022803799702706965
+  },
+  {
+   "modelo": "fuga",
+   "decil": 2,
+   "observado": 0.028186274509803922,
+   "esperado": 0.0410285368480491
+  },
+  {
+   "modelo": "fuga",
+   "decil": 3,
+   "observado": 0.051470588235294115,
+   "esperado": 0.05579482331009283
+  },
+  {
+   "modelo": "fuga",
+   "decil": 4,
+   "observado": 0.056303549571603426,
+   "esperado": 0.07294293720731969
+  },
+  {
+   "modelo": "fuga",
+   "decil": 5,
+   "observado": 0.06985294117647059,
+   "esperado": 0.0899995554368368
+  },
+  {
+   "modelo": "fuga",
+   "decil": 6,
+   "observado": 0.0857843137254902,
+   "esperado": 0.10807510565256706
+  },
+  {
+   "modelo": "fuga",
+   "decil": 7,
+   "observado": 0.12239902080783353,
+   "esperado": 0.13739202364570915
+  },
+  {
+   "modelo": "fuga",
+   "decil": 8,
+   "observado": 0.12377450980392157,
+   "esperado": 0.17523103803840234
+  },
+  {
+   "modelo": "fuga",
+   "decil": 9,
+   "observado": 0.18627450980392157,
+   "esperado": 0.23369980116794822
+  },
+  {
+   "modelo": "fuga",
+   "decil": 10,
+   "observado": 0.3990208078335373,
+   "esperado": 0.43560579233050745
+  }
+ ],
+ "diagonales": {
+  "propension": 56.28663335032993,
+  "monto": 55.31751073130653,
+  "fuga": 50.80338284024307
+ },
+ "operativo": {
+  "segundos": 49.86043882369995,
+  "reintentos": 0,
+  "ram_max_mb": 2061.28125,
+  "filas": 244666,
+  "archivos_faltantes": []
+ },
+ "modelos": {
+  "propension": {
+   "version": "1",
+   "run_id": "9414496b32ce4621a1dbdbba19f982a7",
+   "metodo_importancia": "shap"
+  },
+  "monto": {
+   "version": "1",
+   "run_id": "2dca2658ed374997be31f3abfaf7ea90",
+   "metodo_importancia": "permutacion"
+  },
+  "fuga": {
+   "version": "4",
+   "run_id": "998ad53aa96144c1966c40205399f9f2",
+   "metodo_importancia": "shap"
+  }
+ },
+ "diagnostico": {
+  "propension": {
+   "drift": false,
+   "caso": "todo_en_orden",
+   "gatillo_challenger": false,
+   "accion": "Mantener el champion."
+  },
+  "monto": {
+   "drift": false,
+   "caso": "todo_en_orden",
+   "gatillo_challenger": false,
+   "accion": "Mantener el champion."
+  },
+  "fuga": {
+   "drift": true,
+   "caso": "data_drift_benigno",
+   "gatillo_challenger": false,
+   "accion": "Vigilar; no reentrenar solo por esto."
+  }
+ }
+}

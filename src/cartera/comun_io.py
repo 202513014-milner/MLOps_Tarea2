@@ -4,6 +4,7 @@ import math
 import os
 from pathlib import Path
 
+import numpy as np
 import yaml
 
 from src.cartera.comun import contratos, simulados
@@ -72,6 +73,9 @@ def cargar_modelos(cfg):
             modelo = mlflow.sklearn.load_model(f"models:/{m['registry_name']}/{v.version}")
             info = {"version": str(v.version), "run_id": v.run_id}
         completar_columnas(modelo)
+        pi = cfg["cartera_inferencia"].get("prevalencia_real", {}).get(nombre)
+        if pi and not es_simulado(cfg):
+            modelo.prevalencia_real_ = float(pi)
         contratos.validar_modelo(modelo)
         out[nombre] = (modelo, info)
     return out
@@ -85,7 +89,16 @@ def predecir(modelo, nombre, df):
         raise ValueError(f"Modelo {nombre}: faltan columnas {faltan[:10]} (¿falta pN_data_extra.csv?)")
     if TIPOS[nombre] == "regresion":
         return modelo.predict(df[cols])
-    return modelo.predict_proba(df[cols])[:, 1]
+    p = modelo.predict_proba(df[cols])[:, 1]
+    pi = getattr(modelo, "prevalencia_real_", None)
+    return p if pi is None else corregir_balanceo(p, pi)
+
+
+def corregir_balanceo(p, prevalencia):
+    """Deshace las clases balanceadas del entrenamiento (D17). No cambia el orden de p."""
+    p = np.asarray(p, float)
+    real = p * prevalencia
+    return real / (real + (1 - p) * (1 - prevalencia))
 
 
 def limpio(x):
