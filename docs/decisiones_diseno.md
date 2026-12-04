@@ -133,11 +133,20 @@ CatBoost. Validación: AUC 0.7741 y 60.7 % del interés en riesgo. En p9: AUC 0.
 
 ## D15. Limpieza de datos y variables descartadas (Integrante 1)
 
-_Pendiente._
+- **Cohorte y fuga:** el entrenamiento de monto usa filas con `target == 1` y `monto_aceptado > 0`. `target`, `monto_aceptado`, `copamiento` y las demás columnas de `targets_extra` se excluyen de los predictores por ser targets o información futura. También se excluyen identificadores, fechas técnicas, `partition` y `_periodo`.
+- **Variables redundantes:** `drop_features` en `config/monto.yaml` replica `cartera_entrenamiento.duplicadas_descartar` en `config/config.yaml`, según los pares con correlación mayor a 0.995 descritos en el diccionario. Se descarta una representación redundante y se conserva la otra. `monto` se mantiene porque está disponible al puntuar y limita la predicción.
+- **Imputación y preprocesamiento:** las variables numéricas imputan faltantes con `-9999999`; las categóricas usan `SV` y codificación One-Hot. La imputación y el escalado se ajustan dentro del pipeline de cada fold para evitar fuga entre entrenamiento y validación.
+- **Control:** la lista efectiva de predictores se guarda en `monto_adquisicion_metadata.json`. Si se cambia `drop_features`, hay que volver a entrenar y actualizar las métricas y evidencias.
+
+Alternativa descartada: eliminar variables solo con una correlación calculada sobre todo el dataset; la selección sigue los pares del diccionario y se ajusta dentro de la ventana de entrenamiento.
 
 ## D16. Ventana temporal y rezago de cada target (Integrante 1)
 
-_Pendiente._
+- **Ventana de monto:** el entrenamiento y HPO usan p1–p6. La validación temporal expansiva evalúa p4, p5 y p6; el modelo final se reajusta con p1–p6. El backtesting reservado usa p7–p12 y no participa en la selección.
+- **Rezago del target:** `monto_aceptado` se usa cuando está observado, es positivo y corresponde a una fila con `target == 1`; no tiene el rezago de tres meses de `cancela_3m`, que pertenece al modelo de fuga. Los targets faltantes o no positivos se excluyen, no se imputan.
+- **Límite de predicción:** las predicciones se limitan a `[0, monto]` en HPO, backtesting e inferencia, como criterio conservador para no estimar un desembolso superior a la oferta.
+
+Alternativa descartada: seleccionar el campeón con p7–p12; esos meses se reservan como evaluación fuera de tiempo.
 
 ## D17. Combinación de modelos en ganancia esperada y grupos (Integrante 2)
 
@@ -225,7 +234,11 @@ _Pendiente._
 
 ## CT del modelo de monto (Integrante 1)
 
-_Pendiente._
+- **Selección técnica:** `GetBestModel()` elige el menor MAE promedio de validación temporal p4–p6; en empate, el menor error absoluto agregado. RMSE se informa como métrica complementaria.
+- **Campeón vigente:** Random Forest, con 84 variables predictoras. En validación p4–p6 obtuvo MAE de S/ 1,448.87, RMSE de S/ 2,905.14 y error absoluto agregado medio de S/ 343,581.11.
+- **Backtesting OOT:** en p7–p12 obtuvo un MAE ponderado de S/ 1,565.34 sobre 48,544 compradores. Las predicciones se limitan a `[0, monto ofertado]`.
+- **Registro y trazabilidad:** `cartera-monto`, versión 1, alias `champion`. La corrida Airflow terminó en `success` con Run ID `manual__2026-12-03T12:23:09+00:00` e imagen Docker `automl-mlops:ff3153e629a6`.
+- **Referencia para monitoreo:** `reports/data/referencia_modelos.json` conserva `fuga.auc` y registra `monto.mae` con el MAE de validación p4–p6: `1448.8704778640897`. El MAE OOT se reporta por separado.
 
 ## CT del modelo de fuga (Integrante 2)
 
