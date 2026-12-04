@@ -93,3 +93,14 @@ def test_correcciones_identifican_scores_viejos():
     from src.cartera import inferencia
     modelos = {"propension": (SimpleNamespace(prevalencia_real_=0.03), {}), "monto": (SimpleNamespace(), {})}
     assert inferencia.correcciones(modelos) == {"propension": 0.03, "monto": None}
+
+
+def test_duracion_no_compara_contra_la_corrida_que_construye_la_referencia():
+    from src.cartera import monitoreo as mo
+    cm = {"tiempo_ratio": {"ambar": 1.5, "rojo": 2.0}}
+    primera = {"segundos_total": 200, "construyo_referencia": True}
+    normal = {"segundos_total": 50, "construyo_referencia": False}
+    lenta = {"segundos_total": 120, "construyo_referencia": False}
+    assert mo.duracion(cm, primera, [])["estado"] == "sin_dato"
+    assert mo.duracion(cm, normal, [{"operativo": primera}])["estado"] == "verde"
+    assert mo.duracion(cm, lenta, [{"operativo": primera}, {"operativo": normal}])["estado"] == "rojo"

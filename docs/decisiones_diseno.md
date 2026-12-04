@@ -206,7 +206,7 @@ La guía exige un umbral y una acción por indicador. Los umbrales marcados como
 
 - **Responsable y plazo:** en ámbar, el responsable del monitoreo antes de la siguiente corrida; en rojo, el responsable de datos o del modelo según la causa, en 2 días hábiles y antes de ejecutar una campaña afectada.
 - Las alertas preventivas usan la acción de ámbar.
-- **Duración (provisional):** los factores 1.5 y 2 se heredan de la P3 y no están calibrados para la cartera. El reporte mide la función de monitoreo, no el DAG completo (ver la revisión de umbrales).
+- **Operación:** el reporte guarda duración, CPU, memoria máxima y reintentos de la inferencia y del monitoreo, además de la duración y reintentos del tablero (se añaden al JSON al terminar). La alerta de duración usa inferencia + monitoreo frente al primer mes que no construyó la referencia; en la corrida que la construye queda `sin_dato`. No incluye la espera ni el arranque de tareas de Airflow. Los factores 1.5 y 2 (provisionales) vienen de la P3 y no están calibrados.
 - Un cambio de umbral se anota con valor anterior, nuevo, motivo y evidencia. Los meses usados para ajustarlo no cuentan como comprobación independiente.
 
 ### Revisión de umbrales con p7-p12 (Integrante 2)
@@ -219,7 +219,7 @@ Análisis de sensibilidad sobre los mismos meses monitoreados; no es una validac
 | Alerta de negocio (caída de 10 %) | Misma tolerancia de deterioro del proyecto (`max_decay_percent`) | Peor caída 8.1 % (p7); p8 y p9 subieron. Con 5 % habría alertado por un solo mes | Mantener |
 | Mínimo de 200 casos | Protección frente a métricas con muy pocos datos | El mes más chico tiene 76,044 clientes; no influyó | Mantener |
 | Tramo relevante (5 %) | Evita alertar por tramos con pocos casos | No se compararon alternativas | Mantener, provisional |
-| Duración (1.5x / 2x) | Heredado de la P3; no invalida resultados | DAG completo (Airflow, 4-dic, p7-p12): inferencia 18-44 s; monitoreo 126 s en p7 (construye la referencia) y 16-32 s en p8-p12 | Mantener, provisional |
+| Duración (1.5x / 2x) | Heredado de la P3; no invalida resultados | p7-p12, inferencia + monitoreo: 26-73 s (base p7: 61 s; máximo 1.2x); inferencia 13-42 s, monitoreo 14-30 s, memoria máxima 2.3 GB, 0 reintentos. La corrida que construye la referencia tarda más (126 s solo el monitoreo en p7) y no se compara | Mantener, provisional |
 | Plazos y responsables del runbook | Propuesta del equipo | Sin validación de negocio | Mantener, provisional |
 
 Alerta por tendencia, alternativas (valores seguidos / horizonte en meses):
@@ -253,7 +253,7 @@ Limitaciones que quedan abiertas:
 
 - Alerta de negocio: el umbral de caída de 10 % no se activó en p7-p9 (relación real/esperado 0.94, 1.53 y 1.08 frente a 1.03 de referencia). Tres meses no bastan para validarlo, y la alerta solo mira caídas, no subidas.
 - Alerta preventiva: pocos casos comprobables.
-- Duración: la alerta y el reporte miden solo la función de monitoreo; la duración del DAG completo se consultó aparte en Airflow. Los factores 1.5 y 2 vienen de la P3 sin calibrar, y la primera corrida (que construye la referencia) tarda varias veces más.
+- Duración: factores 1.5 y 2 sin calibrar; se mide el tiempo de ejecución del código, no la espera de Airflow.
 - Runbook: las acciones, responsables y plazos son propuestas no validadas por un área de negocio.
 
 ## D18. Umbrales y acciones del tablero (Integrante 3)

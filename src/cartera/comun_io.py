@@ -101,6 +101,15 @@ def corregir_balanceo(p, prevalencia):
     return real / (real + (1 - p) * (1 - prevalencia))
 
 
+def ram_max_mb():
+    """Memoria máxima del proceso; None donde no existe `resource` (Windows)."""
+    try:
+        import resource
+    except ImportError:
+        return None
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+
+
 def limpio(x):
     """Convierte NaN/inf y tipos de numpy a algo válido en JSON."""
     if isinstance(x, dict):

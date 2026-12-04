@@ -388,12 +388,36 @@ def psi_movil(cfg, mes, scores, modelos):
     return out
 
 
+def duracion(cm, operativo, anteriores):
+    """Inferencia + monitoreo frente al primer mes comparable (sin construir la referencia)."""
+    total = operativo["segundos_total"]
+    base = next((r["operativo"]["segundos_total"] for r in anteriores
+                 if r["operativo"].get("construyo_referencia") is False), None)
+    if base is None and not operativo["construyo_referencia"]:
+        base = total
+    if operativo["construyo_referencia"]:
+        return ind("cartera", "operativo", "duracion", total, base, "sin_dato")
+    ratio = total / max(base, 1e-9)
+    return por_umbral("cartera", "operativo", "duracion", total, base, ratio, cm["tiempo_ratio"])
+
+
+def anotar_tablero(cfg, mes, segundos, reintentos):
+    """El tablero corre después del reporte: su duración y reintentos se añaden al JSON del mes."""
+    ruta = io.dir_monitoreo(cfg) / f"monitoreo_{mes}.json"
+    rep = json.loads(ruta.read_text(encoding="utf-8"))
+    rep["operativo"]["tablero"] = {"segundos": round(segundos, 2), "reintentos": reintentos}
+    io.guardar_json(ruta, rep)
+
+
 def monitorear_mes(cfg, mes, modelos=None, reintentos=0):
     """Genera monitoreo_<mes>.json (solo agregados, nunca datos por cliente)."""
-    inicio = time.time()
+    inicio, cpu = time.time(), time.process_time()
     cm = cfg["cartera_monitoreo"]
     modelos = modelos or io.cargar_modelos(cfg)
+    ruta_ref = io.dir_salida(cfg) / "referencia.json"
+    antes = ruta_ref.stat().st_mtime_ns if ruta_ref.is_file() else None
     ref = obtener_referencia(cfg, modelos)
+    construyo_ref = ruta_ref.stat().st_mtime_ns != antes
     scores = _scores(cfg, mes, modelos)
     mes_prev = f"p{int(mes[1:]) - 1}"
     previo = _scores(cfg, mes_prev, modelos)
@@ -411,21 +435,21 @@ def monitorear_mes(cfg, mes, modelos=None, reintentos=0):
     faltan = [a for a in archivos if not (Path(cfg["input_dir"]) / a).is_file()]
     indicadores.append(ind("cartera", "operativo", "llegada_datos", 3 - len(faltan), 3,
                            "rojo" if faltan else "verde"))
-    segundos = time.time() - inicio
-    base_seg = anteriores[0]["operativo"]["segundos"] if anteriores else segundos
-    ratio = segundos / max(base_seg, 1e-9)
-    indicadores.append(por_umbral("cartera", "operativo", "duracion", segundos, base_seg, ratio, cm["tiempo_ratio"]))
-    try:
-        import resource
-        ram_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
-    except ImportError:
-        ram_mb = None
+    movil = psi_movil(cfg, mes, scores, modelos)
+    segundos, cpu_segundos = time.time() - inicio, time.process_time() - cpu
+    ctx = io.dir_salida(cfg) / mes / "contexto.json"
+    inferencia_op = json.loads(ctx.read_text(encoding="utf-8"))
+    inferencia_op = {k: inferencia_op.get(k) for k in ("segundos", "cpu_segundos", "ram_max_mb", "reintentos")}
+    operativo = {"segundos": segundos, "cpu_segundos": cpu_segundos, "ram_max_mb": io.ram_max_mb(),
+                 "reintentos": reintentos, "inferencia": inferencia_op,
+                 "segundos_total": (inferencia_op["segundos"] or 0) + segundos,
+                 "construyo_referencia": construyo_ref, "filas": len(df), "archivos_faltantes": faltan}
+    indicadores.append(duracion(cm, operativo, anteriores))
 
     rep = {"mes": mes, "simulado": io.es_simulado(cfg), "indicadores": indicadores, "migracion": migraciones,
-           "grupos": grupos, "negocio": resumen, "psi_score_movil": psi_movil(cfg, mes, scores, modelos), "psi_variables": psi_vars, "distribucion_score": distribucion,
+           "grupos": grupos, "negocio": resumen, "psi_score_movil": movil, "psi_variables": psi_vars, "distribucion_score": distribucion,
            "calibracion": calibracion, "diagonales": diagonales,
-           "operativo": {"segundos": segundos, "reintentos": reintentos, "ram_max_mb": ram_mb,
-                         "filas": len(df), "archivos_faltantes": faltan},
+           "operativo": operativo,
            "modelos": {n: {**i, "metodo_importancia": ref["modelos"][n]["metodo_importancia"]}
                        for n, (_, i) in modelos.items()}}
     rep["indicadores"] += alertas_preventivas(anteriores + [rep], cm["tendencia_meses"], cm["tendencia_horizonte"])
@@ -438,6 +462,9 @@ def monitorear_mes(cfg, mes, modelos=None, reintentos=0):
             **{f"{n}_diagnostico": d["caso"] for n, d in rep["diagnostico"].items()}}
     met = {f"{i['modelo']}_{i['indicador']}": i["valor"] for i in rep["indicadores"]
            if i["segmento"] == "total" and i["tipo"] != "preventiva"}
+    met.update(inferencia_segundos=inferencia_op["segundos"], monitoreo_segundos=segundos,
+               monitoreo_cpu_segundos=cpu_segundos, monitoreo_ram_max_mb=operativo["ram_max_mb"],
+               reintentos=reintentos + (inferencia_op["reintentos"] or 0))
     io.registrar(cfg, "monitoreo", f"monitoreo_{mes}", tags, met, [ruta])
     return ruta
 

@@ -786,12 +786,12 @@
    "nivel": "operativo",
    "indicador": "duracion",
    "segmento": "total",
-   "valor": 18.802186489105225,
-   "referencia": 49.86043882369995,
+   "valor": 62.27079879760742,
+   "referencia": 60.6943212223053,
    "estado": "verde",
    "tipo": "temprana",
    "accion": "",
-   "gravedad": 0.3770962898178116,
+   "gravedad": 1.025974053973319,
    "limite_rojo": 2.0
   },
   {
@@ -3892,11 +3892,24 @@
   "fuga": 47.20984679494482
  },
  "operativo": {
-  "segundos": 18.802186489105225,
+  "segundos": 25.900798797607422,
+  "cpu_segundos": 18.152756201,
+  "ram_max_mb": 1882.76171875,
   "reintentos": 0,
-  "ram_max_mb": 1882.5390625,
+  "inferencia": {
+   "segundos": 36.37,
+   "cpu_segundos": 24.85,
+   "ram_max_mb": 1753.99609375,
+   "reintentos": 0
+  },
+  "segundos_total": 62.27079879760742,
+  "construyo_referencia": false,
   "filas": 241600,
-  "archivos_faltantes": []
+  "archivos_faltantes": [],
+  "tablero": {
+   "segundos": 0.12,
+   "reintentos": 0
+  }
  },
  "modelos": {
   "propension": {

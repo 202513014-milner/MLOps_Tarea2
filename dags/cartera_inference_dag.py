@@ -10,12 +10,12 @@ from src.cartera.comun_io import cargar_config
 CFG = cargar_config()
 
 
-def _inferir(dag_run, **_):
+def _inferir(dag_run, ti, **_):
     from src.cartera.inferencia import puntuar_mes
     mes = (dag_run.conf or {}).get("mes")
     if not mes:
         raise ValueError('Indica el mes: --conf \'{"mes": "p7"}\'')
-    puntuar_mes(CFG, mes)
+    puntuar_mes(CFG, mes, reintentos=ti.try_number - 1)
     return mes
 
 
