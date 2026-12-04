@@ -59,6 +59,10 @@ def test_flujo_completo_con_mes_nuevo(tmp_path):
                   ).to_csv(tmp_path / f"p{m}_targets_extra.csv", index=False)
     cfg = io.cargar_config()
     cfg.update(input_dir=str(tmp_path), output_dir=str(tmp_path / "out"))
+    cfg["cartera_inferencia"]["usar_simulados"] = True
     for mes in ("p7", "p13"):  # p13: mes nuevo sin tocar código
         rep = json.loads(monitoreo.monitorear_mes(cfg, mes).read_text(encoding="utf-8"))
         assert rep["simulado"] and set(rep["diagnostico"]) == {"propension", "monto", "fuga"}
+    from src.cartera import tablero
+
+    assert tablero.generar(cfg).is_file()  # el tablero encuentra los JSON del monitoreo

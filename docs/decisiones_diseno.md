@@ -291,7 +291,7 @@ De esta manera, el monitoreo de MLOps se vincula directamente con los objetivos 
 - **Campeón vigente:** Random Forest, con 84 variables predictoras. En validación p4–p6 obtuvo MAE de S/ 1,448.87, RMSE de S/ 2,905.14 y error absoluto agregado medio de S/ 343,581.11.
 - **Backtesting OOT:** en p7–p12 obtuvo un MAE ponderado de S/ 1,565.34 sobre 48,544 compradores. Las predicciones se limitan a `[0, monto ofertado]`.
 - **Registro y trazabilidad:** `cartera-monto`, versión 1, alias `champion`. La corrida Airflow terminó en `success` con Run ID `manual__2026-12-03T12:23:09+00:00` e imagen Docker `automl-mlops:ff3153e629a6`.
-- **Referencia para monitoreo:** `reports/data/referencia_modelos.json` conserva `fuga.auc` y registra `monto.mae` con el MAE de validación p4–p6: `1448.8704778640897`. El MAE OOT se reporta por separado.
+- **Referencia para monitoreo:** `reports/referencia_modelos.json` conserva `fuga.auc` y registra `monto.mae` con el MAE de validación p4–p6: `1448.8704778640897`. El MAE OOT se reporta por separado.
 
 ## CT del modelo de fuga (Integrante 2)
 

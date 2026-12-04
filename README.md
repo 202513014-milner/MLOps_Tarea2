@@ -375,3 +375,16 @@ Para repetir la selección: quitar `variables` de `config/fuga.yaml`, correr el 
 
 Decisiones: `docs/fuga_decisiones.md` y `docs/decisiones_diseno.md`. La inferencia de la cartera completa requiere además los modelos de propensión y monto.
 
+## Práctica 4: inferencia y monitoreo de la cartera
+
+**Inferencia.** Cada mes se puntúa con los tres campeones del Model Registry (`automl-venta-financiera`, `cartera-monto` y `cartera-fuga`, alias `champion`), sin reentrenar. Ganancia esperada = P(toma) × monto estimado × (1 − P(cancela en 3 meses)); sobre ella se arman los 10 grupos de ejecución (D17). Los scores por cliente quedan en `data/output/cartera/<mes>/` y no se suben a Git.
+
+**Monitoreo.** Por mes: PSI por variable y ponderado, PSI del score, migración entre buckets, desempeño cuando madura el target, negocio, operación, diagnóstico de concept drift y alerta preventiva por tendencia. Genera `reports/data/monitoreo_<mes>.json` (solo agregados) y al final el tablero `reports/tablero_cartera.html`. Las métricas de backtesting de referencia están en `reports/referencia_modelos.json`.
+
+**Cómo ejecutarlo** (con `python scripts/up.py` y los CSV p1 a p12 en `data/input`):
+
+1. Tener registrados los tres campeones: `automl_training_pipeline` del parcial, `monto_training_pipeline` y `fuga_training_pipeline`.
+2. Lanzar `cartera_inference_pipeline` con `{"mes": "p7"}`; dispara el monitoreo y el tablero.
+3. Repetir para p8 a p12 **en orden**, esperando que termine el monitoreo anterior (la migración y la tendencia usan el historial).
+
+Un mes nuevo (p13) se procesa igual: copiar sus CSV y lanzar el DAG con `{"mes": "p13"}`.

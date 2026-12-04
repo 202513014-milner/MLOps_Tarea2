@@ -37,6 +37,11 @@ def dir_reportes(cfg):
     return ruta if ruta.is_absolute() else ROOT / ruta
 
 
+def dir_monitoreo(cfg):
+    """Donde van los monitoreo_pN.json; es la carpeta que lee el tablero."""
+    return dir_reportes(cfg) / "data"
+
+
 def _mlflow(cfg):
     import mlflow
 

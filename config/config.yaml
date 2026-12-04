@@ -352,7 +352,7 @@ cartera:
     monto: {registry_name: cartera-monto, alias: champion, target: monto_aceptado, filas: compradores, tipo: regresion}
     fuga: {registry_name: cartera-fuga, alias: champion, target: cancela_3m, filas: compradores_con_target, tipo: clasificacion}
   salida_subdir: cartera          # <output_dir>/cartera/<mes>/scores_cartera.csv (nunca a Git)
-  reportes_dir: reports/data      # JSON agregados del monitoreo (sí a Git)
+  reportes_dir: reports           # monitoreo en reports/data/ (sí a Git) y tablero en reports/
   col_ganancia: ganancia_esperada
   no_features:                    # identificadores, fechas técnicas y targets
     [key_value, codunicocli, tip_doc, partition, p_fecinformacion, fch_creacion, target, target_venta_1]
@@ -396,7 +396,7 @@ cartera_entrenamiento:
 
 # ---- Integrante 2: inferencia y monitoreo (D17) ----
 cartera_inferencia:
-  usar_simulados: true            # false cuando monto y fuga estén registrados
+  usar_simulados: false           # true solo para probar sin modelos registrados
   dag_id: cartera_inference_pipeline
   tope_monto_oferta: true       # conservador: el monto estimado no supera el monto ofertado
   # cortes de la Práctica 3, de menor a mayor ganancia: grupo 1 = 5 % superior, grupo 10 = 3.5 % inferior
@@ -410,7 +410,7 @@ cartera_monitoreo:
   muestra_por_mes: 20000          # filas por mes para construir la referencia
   muestra_importancia: 3000
   semilla: 42
-  metricas_backtest: reports/data/referencia_modelos.json   # lo entrega el integrante 1
+  metricas_backtest: reports/referencia_modelos.json   # lo entrega el integrante 1
   top_variables: 5
   min_filas_desempeno: 200
   psi: {ambar: 0.10, rojo: 0.25}

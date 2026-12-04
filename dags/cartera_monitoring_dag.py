@@ -1,4 +1,4 @@
-"""Monitoreo de la cartera para un mes. Ejecutar los meses en orden (usa el historial anterior)."""
+"""Monitoreo de la cartera para un mes y tablero. Ejecutar los meses en orden (usa el historial anterior)."""
 from datetime import datetime, timedelta
 
 from airflow import DAG
@@ -14,7 +14,14 @@ def _monitorear(dag_run, ti, **_):
     return str(monitorear_mes(CFG, dag_run.conf["mes"], reintentos=ti.try_number - 1))
 
 
+def _tablero():
+    from src.cartera.tablero import generar
+    return str(generar(CFG))  # recibe toda la config (acordado con el integrante 3)
+
+
 with DAG(dag_id=CFG["cartera_monitoreo"]["dag_id"], start_date=datetime(2026, 1, 1), schedule=None,
          catchup=False, max_active_runs=1, tags=["p4", "cartera"],
          default_args={"owner": "mlops", "retries": 1, "retry_delay": timedelta(seconds=30)}) as dag:
-    PythonOperator(task_id="monitorear_cartera", python_callable=_monitorear)
+    monitorear = PythonOperator(task_id="monitorear_cartera", python_callable=_monitorear)
+    tablero = PythonOperator(task_id="generar_tablero", python_callable=_tablero)
+    monitorear >> tablero

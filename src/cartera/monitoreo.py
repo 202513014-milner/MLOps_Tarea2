@@ -89,9 +89,10 @@ def importancia_variables(cfg, modelo, nombre, muestra):
     """SHAP si el modelo es CatBoost (como en la P3); si no, permutación. Devuelve (pesos que suman 1, método)."""
     cm = cfg["cartera_monitoreo"]
     X = muestra[list(modelo.feature_names_in_)].reset_index(drop=True)
-    if hasattr(modelo, "named_steps"):
+    base = getattr(modelo, "pipeline", modelo)  # fuga: SHAP del pipeline bajo el calibrador (no cambia el orden)
+    if hasattr(base, "named_steps"):
         from src.explicabilidad import importancia_shap
-        shap = importancia_shap(modelo, X, cm["muestra_importancia"], cm["semilla"])
+        shap = importancia_shap(base, X, cm["muestra_importancia"], cm["semilla"])
         if shap is not None:
             total = sum(shap.values()) or 1
             return {c: v / total for c, v in shap.items()}, "shap"
@@ -109,7 +110,7 @@ def construir_referencia(cfg, modelos):
     fija = ref[ref.partition.isin(cm["meses_referencia_score"])].reset_index(drop=True)
     score_ref = fija[fija.partition == cm["meses_referencia_score"][-1]].reset_index(drop=True)
     fuera = set(cfg["cartera"]["no_features"])
-    out = {"formato": 2, "modelos": {}, "meses_score": cm["meses_referencia_score"], "versiones": {n: i["version"] for n, (_, i) in modelos.items()}}
+    out = {"formato": 3, "modelos": {}, "meses_score": cm["meses_referencia_score"], "versiones": {n: i["version"] for n, (_, i) in modelos.items()}}
     scores, scores_fijos = {}, {}
     for nombre, (modelo, _) in modelos.items():
         cols = [c for c in modelo.feature_names_in_ if c not in fuera]
@@ -149,7 +150,7 @@ def obtener_referencia(cfg, modelos):
     versiones = {n: i["version"] for n, (_, i) in modelos.items()}
     if ruta.is_file():
         ref = json.loads(ruta.read_text(encoding="utf-8"))
-        if ref["versiones"] == versiones and ref.get("meses_score") == cfg["cartera_monitoreo"]["meses_referencia_score"] and ref.get("formato") == 2:
+        if ref["versiones"] == versiones and ref.get("meses_score") == cfg["cartera_monitoreo"]["meses_referencia_score"] and ref.get("formato") == 3:
             return ref
     io.guardar_json(ruta, construir_referencia(cfg, modelos))
     return json.loads(ruta.read_text(encoding="utf-8"))
@@ -179,7 +180,7 @@ def _scores(cfg, mes, modelos):
 def historial(cfg, mes):
     """Reportes de meses anteriores, en orden."""
     out = []
-    for f in io.dir_reportes(cfg).glob("monitoreo_p*.json"):
+    for f in io.dir_monitoreo(cfg).glob("monitoreo_p*.json"):
         n = int(f.stem.split("_p")[1])
         if n < int(mes[1:]):
             out.append((n, json.loads(f.read_text(encoding="utf-8"))))
@@ -430,7 +431,7 @@ def monitorear_mes(cfg, mes, modelos=None, reintentos=0):
     rep["diagnostico"] = diagnostico(rep["indicadores"])
     rep = io.limpio(rep)
     contratos.validar_monitoreo(rep)
-    ruta = io.dir_reportes(cfg) / f"monitoreo_{mes}.json"
+    ruta = io.dir_monitoreo(cfg) / f"monitoreo_{mes}.json"
     io.guardar_json(ruta, rep)
     tags = {"mes": mes, **{f"{n}_train_run_id": i["run_id"] for n, (_, i) in modelos.items()},
             **{f"{n}_diagnostico": d["caso"] for n, d in rep["diagnostico"].items()}}

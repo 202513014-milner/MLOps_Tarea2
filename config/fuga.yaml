@@ -17,6 +17,6 @@ max_decay_percent: 10.0
 business_metric: {primary: interest_capture_top_k, top_fraction: 0.20, tie_tolerance: 0.005}
 sensibilidad_top: [0.10, 0.20, 0.30]
 mlflow: {experiment: automl-venta-financiera-fuga}
-referencia_json: reports/data/referencia_modelos.json
+referencia_json: reports/referencia_modelos.json
 reporte_md: reports/data/fuga_reporte.md
 airflow: {dag_id: fuga_training_pipeline, pool: automl_compute}
