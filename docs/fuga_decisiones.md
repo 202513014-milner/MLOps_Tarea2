@@ -60,4 +60,4 @@ se hizo con XGBoost.
 **Puntuación de meses sin target:** el campeón puntúa p7-p12 sin usar targets, sin probabilidades nulas o fuera
 de [0, 1]; probabilidad media entre 0.120 y 0.132. Se probó sobre todos los clientes de cada mes, mientras que el
 modelo se entrena y evalúa solo con compradores, así que esa media no se compara con la tasa de cancelación.
-La inferencia de la cartera completa queda pendiente de los modelos de propensión y monto.
+La inferencia y el monitoreo de la cartera completa (p7-p12, con los tres modelos) ya se ejecutaron; ver D17 y `reports/data/monitoreo_<mes>.json`.
