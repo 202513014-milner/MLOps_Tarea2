@@ -17,7 +17,7 @@ def _monitorear(dag_run, ti, **_):
 
 def _tablero(dag_run, ti, **_):
     from src.cartera.monitoreo import anotar_tablero
-    from src.cartera.tablero import generar
+    from src.cartera.tablero_final import generar_final as generar
     inicio = time.time()
     ruta = generar(CFG)  # recibe toda la config (acordado con el integrante 3)
     anotar_tablero(CFG, dag_run.conf["mes"], time.time() - inicio, ti.try_number - 1)
