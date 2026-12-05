@@ -171,14 +171,26 @@ def generar(cfg):
     conteo = Counter(i["estado"] for i in indicadores)
     modelos = sorted({i["modelo"] for i in indicadores})
     grupos = actual["grupos"]
-    try:
-        esperada = sum(float(g["ganancia_esperada"]) for g in grupos)
-        real = sum(float(g["ganancia_real"]) for g in grupos)
-        clientes = sum(float(g["clientes"]) for g in grupos)
-        cumplimiento = 100 * real / esperada if esperada else None
-        brecha = real - esperada
-    except (ValueError, TypeError, OverflowError):
-        esperada = real = clientes = cumplimiento = brecha = None
+    # Calcular la ganancia esperada independientemente de la real.
+    esperada = sum(float(g["ganancia_esperada"]) for g in grupos) if grupos else None
+    clientes = sum(float(g["clientes"]) for g in grupos) if grupos else None
+
+    # No interpretar los resultados no maduros como ganancia cero.
+    hay_real = bool(grupos) and all(
+        g.get("ganancia_real") is not None for g in grupos
+    )
+    real = sum(float(g["ganancia_real"]) for g in grupos) if hay_real else None
+
+    cumplimiento = (
+        100 * real / esperada
+        if real is not None and esperada
+        else None
+    )
+    brecha = (
+        real - esperada
+        if real is not None and esperada is not None
+        else None
+    )
     simulado = any(r.get("simulado") is True for r in reportes)
     mixto = simulado and not all(r.get("simulado") is True for r in reportes)
     kpis = (_kpi("Ganancia esperada", _num(esperada), "Último periodo")
@@ -225,41 +237,110 @@ def generar(cfg):
                                "verde": c["verde"], "sin_dato": c["sin_dato"]})
     historial_rows = []
     serie_negocio = []
+
     for rep in reportes:
         c = Counter(i["estado"] for i in rep["indicadores"])
+        gs = rep["grupos"]
+
         try:
-            exp = sum(float(g["ganancia_esperada"]) for g in rep["grupos"])
-            rea = sum(float(g["ganancia_real"]) for g in rep["grupos"])
-            cumpl = f"{_num(100 * rea / exp, 1)}%" if exp else "—"
-        except (TypeError, ValueError):
-            cumpl = "—"
-        historial_rows.append({"mes": rep["mes"], "cumplimiento": cumpl, "rojo": c["rojo"], "ambar": c["ambar"]})
-        try:
-            exp_ser = sum(float(g["ganancia_esperada"]) for g in rep["grupos"])
-            rea_ser = sum(float(g["ganancia_real"]) for g in rep["grupos"])
-            serie_negocio.append((str(rep["mes"]), exp_ser, rea_ser))
+            exp = sum(float(g["ganancia_esperada"]) for g in gs) if gs else None
         except (TypeError, ValueError, OverflowError):
-            pass
+            exp = None
+
+        try:
+            if gs and all(g.get("ganancia_real") is not None for g in gs):
+                rea = sum(float(g["ganancia_real"]) for g in gs)
+            else:
+                rea = None
+        except (TypeError, ValueError, OverflowError):
+            rea = None
+
+        cumpl = (
+            f"{_num(100 * rea / exp, 1)}%"
+            if rea is not None and exp
+            else _num(None)
+        )
+
+        historial_rows.append({
+            "mes": rep["mes"],
+            "cumplimiento": cumpl,
+            "rojo": c["rojo"],
+            "ambar": c["ambar"]
+        })
+
+        if exp is not None:
+            serie_negocio.append((str(rep["mes"]), exp, rea))
     # El resumen ejecutivo muestra tres grupos prioritarios; el detalle queda plegado.
     grupos_prioridad = []
+
     for g in grupos:
         try:
-            e, r = float(g["ganancia_esperada"]), float(g["ganancia_real"])
+            esperada_g = float(g["ganancia_esperada"])
+            real_g = (
+                float(g["ganancia_real"])
+                if g.get("ganancia_real") is not None
+                else None
+            )
             tasa = float(g["tasa_venta"]) * 100
-            grupos_prioridad.append({"grupo": g["grupo"], "brecha_val": r - e,
-                                     "brecha": _num(r - e), "tasa": f"{_num(tasa, 1)}%",
-                                     "clientes": g["clientes"]})
+
+            grupos_prioridad.append({
+                "grupo": g["grupo"],
+                "clientes": g["clientes"],
+                "esperada_val": esperada_g,
+                "esperada": _num(esperada_g),
+                "brecha_val": (
+                    real_g - esperada_g
+                    if real_g is not None else None
+                ),
+                "brecha": (
+                    _num(real_g - esperada_g)
+                    if real_g is not None else "?"
+                ),
+                "tasa": f"{_num(tasa, 1)}%"
+            })
         except (ValueError, TypeError, OverflowError):
             continue
-    grupos_prioridad.sort(key=lambda g: g["brecha_val"])
-    prioritarios = _tabla(grupos_prioridad[:3], [('grupo', 'Grupo'), ('clientes', 'Clientes'),
-                          ('brecha', 'Brecha'), ('tasa', 'Tasa de venta')])
-    # Barras CSS autónomas: funcionan sin internet ni bibliotecas de gráficos.
+
+    hay_brechas = bool(grupos_prioridad) and all(
+        g["brecha_val"] is not None for g in grupos_prioridad
+    )
+
+    if hay_brechas:
+        grupos_prioridad.sort(key=lambda g: g["brecha_val"])
+        prioritarios = _tabla(
+            grupos_prioridad[:3],
+            [("grupo", "Grupo"), ("clientes", "Clientes"),
+             ("brecha", "Brecha"), ("tasa", "Tasa de venta")]
+        )
+        prioridad_descripcion = (
+            "Tres grupos con mayor brecha negativa de ganancia real "
+            "respecto de la esperada."
+        )
+    else:
+        grupos_prioridad.sort(
+            key=lambda g: g["esperada_val"], reverse=True
+        )
+        prioritarios = (
+            "<p><strong>Priorización provisional:</strong> "
+            "ganancia real aún no disponible.</p>"
+            + _tabla(
+                grupos_prioridad[:3],
+                [("grupo", "Grupo"), ("clientes", "Clientes"),
+                 ("esperada", "Ganancia esperada"),
+                 ("tasa", "Tasa de venta")]
+            )
+        )
+        prioridad_descripcion = (
+            "Tres grupos con mayor ganancia esperada. "
+            "La brecha real todavía no está disponible."
+        )
+
+    # Barras CSS autonomas para el grafico.
     grafico = []
-    maximo = max((max(e, r, 0) for _, e, r in serie_negocio), default=0) or 1
+    maximo = max((max(e, r if r is not None else 0, 0) for _, e, r in serie_negocio), default=0) or 1
     for periodo, e, r in serie_negocio:
         largo_e = max(0, min(100, e / maximo * 100))
-        largo_r = max(0, min(100, r / maximo * 100))
+        largo_r = max(0, min(100, r / maximo * 100)) if r is not None else 0
         grafico.append(
             f"<div class='trendrow'><strong>{_txt(periodo)}</strong><div class='trendbars'>"
             f"<div class='trendline'><span class='trendlabel'>Esperada</span><div class='track'><div class='fill' style='width:{largo_e:.2f}%'></div></div><span>{_txt(_num(e))}</span></div>"
@@ -294,7 +375,7 @@ h2{{font-size:1.2rem;margin:0 0 12px}} h3{{font-size:1rem}} .muted{{color:var(--
 <main>{advertencia}<section><h2>1. ¿Cómo va el negocio?</h2><p class='muted'>Resultados agregados de los grupos reportados para {_txt(mes)}. Unidad monetaria no especificada en C3.</p><div class='kpis'>{kpis}</div></section>
 <section><h2>2. ¿Cumplimos la ganancia esperada?</h2><div class='flex'><div>{comparacion}</div><div class='advice'><strong>Lectura ejecutiva y siguiente acción</strong><p>{_txt(decision)}</p></div></div></section>
 <section><h2>3. Evolución de la ganancia · P7 a P12</h2><p class='muted'>Comparamos la ganancia real y esperada por periodo, en la misma escala. Unidades reportadas por C3.</p>{grafico_html}</section>
-<section><h2>4. ¿Dónde actuar primero?</h2><p class='muted'>Los tres grupos con la mayor brecha negativa (ganancia real menos esperada) del último periodo. Si todos cumplen, se mostrarán los de menor margen.</p>{prioritarios}<p class='muted'>Esta es una priorización descriptiva; antes de intervenir deben revisarse las causas de la brecha.</p><details><summary>Ver resultados de los diez grupos</summary>{_tabla(grupos_rows, [('grupo','Grupo'),('clientes','Clientes'),('esperada','Ganancia esperada'),('real','Ganancia real'),('brecha','Brecha'),('tasa','Tasa venta')])}</details></section>
+<section><h2>4. ¿Dónde actuar primero?</h2><p class='muted'>{_txt(prioridad_descripcion)}</p>{prioritarios}<p class='muted'>Esta es una priorización descriptiva; antes de intervenir deben revisarse las causas de la brecha.</p><details><summary>Ver resultados de los diez grupos</summary>{_tabla(grupos_rows, [('grupo','Grupo'),('clientes','Clientes'),('esperada','Ganancia esperada'),('real','Ganancia real'),('brecha','Brecha'),('tasa','Tasa venta')])}</details></section>
 <section><h2>5. ¿Qué requiere atención?</h2><p><strong>{conteo['rojo']} alertas rojas</strong> · {conteo['ambar']} ámbar · {conteo['verde']} verdes · {conteo['sin_dato']} sin dato (periodo {_txt(mes)})</p>
 {_indicadores(alertas) if alertas else '<p>No se reportaron alertas rojas ni ámbar en el periodo actual.</p>'}</section>
 <section><h2>6. Seguimiento de alertas</h2><p class='muted'>Comparación de periodos. Los estados proceden del monitoreo; el tablero no recalcula umbrales.</p>
