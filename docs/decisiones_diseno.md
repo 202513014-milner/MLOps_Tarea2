@@ -325,6 +325,16 @@ De esta manera, el monitoreo de MLOps se vincula directamente con los objetivos 
 - **Registro y trazabilidad:** `cartera-monto`, versión 1, alias `champion`. La corrida Airflow terminó en `success` con Run ID `manual__2026-12-03T12:23:09+00:00` e imagen Docker `automl-mlops:ff3153e629a6`.
 - **Referencia para monitoreo:** `reports/referencia_modelos.json` conserva `fuga.auc` y registra `monto.mae` con el MAE de validación p4–p6: `1448.8704778640897`. El MAE OOT se reporta por separado.
 
+**Plan de reentrenamiento (propuesta, sin implementar):**
+
+| Aspecto | Propuesta | Justificación |
+|---|---|---|
+| Frecuencia | Monitoreo mensual; reentrenamiento cada 3 meses o antes si se activa el gatillo (D17) | Supuesto alineado con el plan de fuga; no se compararon otras frecuencias |
+| Datos | Últimos 6 meses con monto observado, en orden temporal | Mismo tamaño que el entrenamiento actual |
+| Reemplazo | MAE al menos 1 % menor en meses no usados para entrenar; si no, se mantiene el champion | En validación, Random Forest y XGBoost difirieron 0.06 % en MAE; el 1 % es un margen provisional |
+| Aprobación | Propone el responsable del modelo; aprueba un responsable comercial o de riesgos (rol propuesto) | Separa a quien entrena de quien decide |
+| Marcha atrás | Volver el alias `champion` a la versión anterior | Recupera el modelo previo si el nuevo falla |
+
 ## CT del modelo de fuga (Integrante 2)
 
 Diseño explicado, **sin implementar**.
@@ -402,3 +412,16 @@ El tablero ejecutivo permitirá comparar la evolución de la ganancia esperada y
 De esta manera, el CT del modelo de propensión se plantea como un proceso controlado de mejora continua, cuyo objetivo final es preservar la utilidad del modelo para la toma de decisiones comerciales.
 
 **Estado de la decisión:** propuesta de diseño pendiente de validación por el equipo. No representa un proceso de reentrenamiento automático ya implementado.
+
+### Criterio de promoción y aprobación (propuesta, sin implementar)
+
+| Aspecto | Propuesta | Justificación |
+|---|---|---|
+| Reemplazo | AUC mayor en más de 0.005 en dos meses no usados para entrenar | Cercano al margen de error al 95 % del AUC en P7–P10 y P12 (0.0045 a 0.0055); dos meses evitan decidir por un mes atípico |
+| Calibración | Observado/esperado entre 0.8 y 1.2 en esos meses | La ganancia esperada usa la probabilidad |
+| Meses con pocos compradores | No concluyentes | En P11 el margen de error sube a 0.0098 |
+| Si no cumple | Se mantiene el champion | No se cambia sin mejora demostrada |
+| Aprobación | Propone el responsable del modelo; aprueba un responsable comercial o de riesgos (rol propuesto) | Separa a quien entrena de quien decide |
+| Marcha atrás | Volver el alias `champion` a la versión anterior | Recupera el modelo previo |
+
+El margen de error se estimó con la aproximación de Hanley–McNeil para un solo modelo; no prueba que dos modelos difieran. Márgenes provisionales. Este criterio completa la identificación de roles y promoción indicada arriba.
