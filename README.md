@@ -338,3 +338,60 @@ La entrega es la URL del mismo repo P2, no este ZIP. Este paquete no incluye ni 
 Los notebooks heredados son material de P2; el reporte de P3 se consulta en data/output/runs/<clave>/report.md.
 
 La entrega de la P3 es por push a `main` (último commit antes del sábado 14/11 9:00 a.m.); la URL y el hash se registran en el aula virtual.
+
+## Tarea 4 — Modelo 2: monto de adquisición
+
+El campeón vigente es Random Forest, seleccionado por el menor MAE promedio de validación temporal p4–p6, con 84 variables predictoras. Obtuvo MAE de S/ 1,448.87, RMSE de S/ 2,905.14 y error absoluto agregado medio de S/ 343,581.11. En el backtesting OOT p7–p12 obtuvo un MAE ponderado de S/ 1,565.34 sobre 48,544 compradores. Las predicciones se limitan al intervalo [0, monto ofertado].
+
+- [Documentación y resultados](docs/monto_adquisicion_README.md)
+- [Reportes y evidencias de MLflow](docs/evidencias/monto_adquisicion/)
+
+## Modelo fuga
+
+CatBoost calibrado con 10 variables, registrado en MLflow como `cartera-fuga` (alias `champion`). En p9: AUC 0.762 y 66.3 % del interés en riesgo capturado en el 20 % superior.
+
+### Cómo ejecutarlo
+
+1. Colocar en `data/input` los archivos `pN_extrac.csv`, `pN_data_extra.csv` y `pN_targets_extra.csv` de p1 a p9.
+2. Levantar los servicios: `docker compose up -d`.
+3. En Airflow (http://localhost:8080) lanzar `fuga_training_pipeline`.
+   - Sin parámetros: corrida real (15 trials, 100 % de compradores).
+   - Prueba rápida: `{"n_trials": 1, "sample_fraction": 0.1}`; registra en `cartera-fuga-prueba` y no toca el campeón.
+4. Revisar `reports/data/fuga_reporte.md` y el modelo en MLflow (http://localhost:5000).
+
+Pruebas: `python -m pytest tests/test_fuga.py`.
+
+### Archivos
+
+| Archivo | Contenido |
+|---|---|
+| `config/fuga.yaml` | Meses, rezago, HPO, métrica de negocio y las 10 variables |
+| `src/fuga/pipeline.py` | Etapas del entrenamiento |
+| `src/fuga/modelo.py` | Campeón calibrado (`feature_names_in_`, `predict_proba`) |
+| `dags/fuga_training_dag.py` | DAG de Airflow |
+| `scripts/fuga_shap.py`, `scripts/fuga_seleccion.py` | Evidencia de la selección de variables |
+
+Para repetir la selección: quitar `variables` de `config/fuga.yaml`, correr el DAG y luego, con `docker compose exec airflow-scheduler`, ejecutar `python scripts/fuga_shap.py` y `python scripts/fuga_seleccion.py`.
+
+Decisiones: `docs/fuga_decisiones.md` y `docs/decisiones_diseno.md`. La inferencia de la cartera completa requiere además los modelos de propensión y monto.
+
+## Práctica 4: inferencia y monitoreo de la cartera
+
+**Inferencia.** Cada mes se puntúa con los tres campeones del Model Registry (`automl-venta-financiera`, `cartera-monto` y `cartera-fuga`, alias `champion`), sin reentrenar. Ganancia esperada = P(toma) × monto estimado × (1 − P(cancela en 3 meses)); sobre ella se arman los 10 grupos de ejecución (D17). Los scores por cliente quedan en `data/output/cartera/<mes>/` y no se suben a Git.
+
+La probabilidad de propensión se corrige en inferencia porque el modelo se entrenó con clases balanceadas (`cartera_inferencia.prevalencia_real`, D17).
+
+**Monitoreo.** Por mes: PSI por variable y ponderado, PSI del score, migración entre buckets, desempeño cuando madura el target, negocio, operación, diagnóstico de concept drift y alerta preventiva por tendencia. Genera `reports/data/monitoreo_<mes>.json` (solo agregados) y al final el tablero `reports/tablero_cartera.html`. Las métricas de backtesting de referencia están en `reports/referencia_modelos.json`.
+
+**Cómo ejecutarlo** (con `python scripts/up.py` y los CSV p1 a p12 en `data/input`):
+
+1. Tener registrados los tres campeones con alias `champion`. En un entorno nuevo, lanzar en Airflow y esperar a que cada uno termine:
+   - `automl_training_pipeline` con los parámetros por defecto (`config/config.yaml`; registra `automl-venta-financiera`). La corrida del parcial tardó cerca de 1 h 40 min. Como la búsqueda tiene límite de tiempo, el campeón puede variar un poco entre máquinas. No usar `config/smoke.yaml` para resultados.
+   - `monto_training_pipeline` (registra `cartera-monto`; en nuestra corrida tardó 1 h 49 min).
+   - `fuga_training_pipeline` (registra `cartera-fuga`).
+
+   Si ya existe el MLflow de la P3 en otro volumen de Docker, `scripts/importar_champion_propension.py` copia el campeón de propensión sin reentrenar (así se hizo en nuestra corrida).
+2. Lanzar `cartera_inference_pipeline` con `{"mes": "p7"}`; dispara el monitoreo y el tablero.
+3. Repetir para p8 a p12 **en orden**, esperando que termine el monitoreo anterior (la migración y la tendencia usan el historial).
+
+Un mes nuevo (p13) se procesa igual: copiar sus CSV y lanzar el DAG con `{"mes": "p13"}`.

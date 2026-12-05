@@ -1,0 +1,22 @@
+# Modelo 3: fuga (cancela_3m). Los 9 algoritmos y sus espacios de Optuna salen de config/config.yaml (parcial).
+random_seed: 42
+input_dir: data/input
+output_dir: data/output
+sample_fraction: 1.0            # decisión: 100 % de compradores (1.0 = corrida real)
+train_meses: [p1, p2, p3, p4, p5, p6]
+validacion_meses: [p4, p5, p6]  # temporal creciente con rezago: p1→p4, p1-p2→p5, p1-p3→p6
+rezago_meses: 3                 # para validar el mes M solo se entrena hasta M-3
+backtest_meses: [p7, p8, p9]    # cancela_3m madura 3 meses después
+# Selección SHAP (docs/fuga_decisiones.md, reports/data/fuga_seleccion.csv). Sin esta lista se usan las 84.
+variables: [urgencia_financiera, ssff_mora_ratio, tea, cre_sldtotfinprm03, prm_svprmecs06m,
+            mora_reciente_flag, fraccion_deuda_ingreso, ssff_pressure_index, cem_cuota_max, monto]
+hpo: {n_trials: 15, timeout_seconds: 600}
+# Regla de campeón del parcial (src.training.GetBestModel)
+min_auc_test: 0.55
+max_decay_percent: 10.0
+business_metric: {primary: interest_capture_top_k, top_fraction: 0.20, tie_tolerance: 0.005}
+sensibilidad_top: [0.10, 0.20, 0.30]
+mlflow: {experiment: automl-venta-financiera-fuga}
+referencia_json: reports/referencia_modelos.json
+reporte_md: reports/data/fuga_reporte.md
+airflow: {dag_id: fuga_training_pipeline, pool: automl_compute}
