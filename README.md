@@ -381,7 +381,7 @@ Decisiones: `docs/fuga_decisiones.md` y `docs/decisiones_diseno.md`. La inferenc
 
 La probabilidad de propensión se corrige en inferencia porque el modelo se entrenó con clases balanceadas (`cartera_inferencia.prevalencia_real`, D17).
 
-**Monitoreo.** Por mes: PSI por variable y ponderado, PSI del score, migración entre buckets, desempeño cuando madura el target, negocio, operación, diagnóstico de concept drift y alerta preventiva por tendencia. Genera `reports/data/monitoreo_<mes>.json` (solo agregados) y al final el tablero `reports/tablero_cartera.html`. Las métricas de backtesting de referencia están en `reports/referencia_modelos.json`.
+**Monitoreo.** Por mes: PSI por variable y ponderado, PSI del score, migración entre buckets, desempeño cuando madura el target, negocio, operación, diagnóstico de concept drift y alerta preventiva por tendencia. Genera `reports/data/monitoreo_<mes>.json` (solo agregados) y al final el tablero `reports/tablero_cartera_final.html`, con las secciones por nivel. GitHub Actions publica el archivo subido a `main` en cada push: https://202513014-milner.github.io/MLOps_Tarea2/. Las métricas de backtesting de referencia están en `reports/referencia_modelos.json`.
 
 **Cómo ejecutarlo** (con `python scripts/up.py` y los CSV p1 a p12 en `data/input`):
 
