@@ -173,11 +173,64 @@ Por medir o revisar (no dependen del integrante 1):
 
 ## D18. Umbrales y acciones del tablero (Integrante 3)
 
-_Pendiente._
+El tablero ejecutivo de monitoreo de cartera tiene como finalidad facilitar el seguimiento del desempeño de los modelos de propensión, monto y fuga, así como evaluar su impacto en los resultados del negocio durante los periodos P7 a P12.
+
+Se establece un enfoque de visualización orientado a la toma de decisiones, priorizando la ganancia esperada, la ganancia real, el porcentaje de cumplimiento, las brechas económicas por grupo de ejecución y las alertas que requieren intervención.
+
+**Criterios de monitoreo y alertas**
+
+Los umbrales se encuentran definidos en la sección `cartera_monitoreo` de `config/config.yaml` y son aplicados por el componente de monitoreo.
+
+Entre los criterios principales se consideran:
+
+- **Deriva de datos y scores:** PSI de 0.10 para alerta ámbar y 0.25 para alerta roja.
+- **Desempeño de clasificación:** caída del AUC de 2 puntos para ámbar y 5 puntos para rojo.
+- **Desempeño de regresión:** incremento del MAE de 10 % para ámbar y 25 % para rojo.
+- **Resultados del negocio:** caída relativa del 10 % durante un mes para ámbar y durante dos meses consecutivos para rojo.
+- **Operación:** duración del proceso equivalente a 1.5 veces la referencia para ámbar y 2 veces para rojo.
+
+El tablero consume los archivos JSON mensuales mediante el contrato C3, validando su estructura con `validar_monitoreo()`. Los estados recibidos pueden ser `verde`, `ambar`, `rojo` o `sin_dato`.
+
+**Presentación y acciones**
+
+- **Verde:** indica que el monitoreo no ha identificado una alerta para el indicador. Se mantiene el seguimiento periódico.
+- **Ámbar:** requiere revisión preventiva del indicador y de su posible efecto sobre los resultados del negocio.
+- **Rojo:** requiere atención prioritaria, análisis de causas y evaluación de las acciones correctivas correspondientes.
+- **Sin dato:** identifica información no disponible o insuficiente; requiere verificar su origen antes de interpretar el resultado.
+
+Las acciones específicas son proporcionadas por el componente de monitoreo a través del campo `accion` del contrato C3. El tablero las presenta sin modificar los umbrales ni sustituir las decisiones técnicas del componente productor.
+
+La visualización utiliza una presentación ejecutiva en verde y blanco, priorizando los indicadores de negocio y manteniendo la información técnica detallada como consulta complementaria.
 
 ## D19. Problema potencial que anticipa el tablero (Integrante 3)
 
-_Pendiente._
+**Problema identificado: deterioro de los resultados económicos de la cartera asociado a cambios en los datos o en el desempeño de los modelos predictivos.**
+
+Los modelos de propensión, monto y fuga participan en la estimación de oportunidades comerciales y en la priorización de clientes. Sin embargo, los cambios en las características de la población, la distribución de las predicciones o el desempeño de los modelos pueden reducir la efectividad de las decisiones basadas en sus resultados.
+
+Un riesgo relevante es que la ganancia real obtenida resulte inferior a la ganancia esperada, incluso cuando el proceso de inferencia continúe ejecutándose normalmente.
+
+**Mecanismo de detección**
+
+El tablero permite identificar este problema mediante:
+
+- La comparación de la ganancia esperada frente a la ganancia real.
+- El seguimiento del porcentaje de cumplimiento y de la brecha económica.
+- La identificación de grupos de ejecución con mayores diferencias entre resultados esperados y observados.
+- El seguimiento histórico de indicadores de deriva, desempeño y negocio.
+- La priorización de alertas rojas y ámbar con sus respectivas acciones recomendadas.
+
+**Impacto potencial en el negocio**
+
+La detección tardía de estas desviaciones podría ocasionar una asignación ineficiente de esfuerzos comerciales, una priorización inadecuada de clientes y una reducción de la rentabilidad esperada de la cartera.
+
+**Acciones de respuesta**
+
+Ante una desviación relevante, se deberá revisar inicialmente los grupos de clientes afectados, contrastar los resultados económicos con los indicadores técnicos y determinar si corresponde ajustar la estrategia comercial, revisar los datos de entrada o evaluar el desempeño de los modelos.
+
+El tablero no ejecuta automáticamente estas medidas, sino que proporciona información para apoyar decisiones oportunas y fundamentadas.
+
+De esta manera, el monitoreo de MLOps se vincula directamente con los objetivos del negocio, permitiendo identificar riesgos antes de que su impacto económico se prolongue durante varios periodos.
 
 ## CT del modelo de monto (Integrante 1)
 
@@ -189,4 +242,57 @@ _Pendiente._
 
 ## CT del modelo de propensión (Integrante 3)
 
-_Pendiente._
+### Objetivo
+
+Establecer un procedimiento de entrenamiento continuo (Continuous Training, CT) para el modelo de propensión, orientado a mantener su capacidad de identificar clientes con mayor probabilidad de aceptar una oferta crediticia y contribuir a la generación de valor de la cartera.
+
+El reentrenamiento no se realizará automáticamente ante cualquier alerta. Primero se evaluará si el deterioro identificado corresponde a cambios en los datos, disminución del desempeño predictivo o modificaciones en las condiciones del negocio.
+
+### Datos y ventana de entrenamiento
+
+Se propone utilizar información histórica de clientes y ofertas crediticias, considerando las variables predictoras definidas en el pipeline de la Práctica 3 y la variable objetivo correspondiente a la aceptación de la oferta.
+
+El conjunto de entrenamiento se actualizará únicamente con registros cuya respuesta real ya se encuentre disponible, evitando incorporar observaciones con etiquetas pendientes.
+
+Como punto de partida se conservará la configuración y el procedimiento de preparación de datos del pipeline anterior. La amplitud de la ventana de entrenamiento deberá validarse de acuerdo con la disponibilidad de información histórica y la evolución de la cartera.
+
+### Frecuencia y condiciones de activación
+
+Se propone realizar una evaluación mensual del estado del modelo, utilizando los reportes de monitoreo generados para los periodos P7 a P12.
+
+Se considerará la revisión de un posible reentrenamiento cuando se presente alguna de las siguientes situaciones:
+
+- Deterioro sostenido del desempeño predictivo respecto de la referencia.
+- Alertas relevantes de deriva de datos o de scores.
+- Pérdida de capacidad para ordenar correctamente a los clientes según su propensión.
+- Disminución persistente de la ganancia obtenida en los grupos de mayor prioridad comercial.
+
+Los umbrales de alerta se tomarán de `config/config.yaml`. Las señales de monitoreo activarán una evaluación técnica, no el reemplazo automático del modelo.
+
+### Validación del modelo candidato
+
+Si se determina que corresponde reentrenar, se generará un modelo candidato (*challenger*) utilizando el pipeline establecido, con controles de calidad de datos y procedimientos reproducibles.
+
+El modelo candidato será comparado con el modelo vigente (*champion*) mediante información de validación temporal no utilizada para el entrenamiento.
+
+Se evaluarán métricas de clasificación apropiadas para el desbalance de clases, además de la capacidad de priorizar clientes y su impacto esperado sobre los indicadores del negocio.
+
+La selección no dependerá únicamente de una mejora estadística; también deberá verificarse que el candidato mantenga un comportamiento estable y una priorización comercial adecuada.
+
+### Aprobación y despliegue
+
+Se propone que el responsable técnico del modelo evalúe los resultados del challenger y presente la evidencia de comparación para su revisión conjunta con el equipo MLOps y el responsable del negocio.
+
+La sustitución del champion requerirá aprobación previa, registro de la versión y posibilidad de revertir el cambio si se identifica un deterioro posterior.
+
+La identificación nominal de los responsables de aprobación y los criterios definitivos de promoción deberán acordarse antes de automatizar esta etapa.
+
+### Seguimiento posterior
+
+Después de incorporar una nueva versión se mantendrá el monitoreo de deriva, performance, resultados del negocio y funcionamiento operativo.
+
+El tablero ejecutivo permitirá comparar la evolución de la ganancia esperada y real, identificar grupos prioritarios y comunicar las alertas que requieren intervención.
+
+De esta manera, el CT del modelo de propensión se plantea como un proceso controlado de mejora continua, cuyo objetivo final es preservar la utilidad del modelo para la toma de decisiones comerciales.
+
+**Estado de la decisión:** propuesta de diseño pendiente de validación por el equipo. No representa un proceso de reentrenamiento automático ya implementado.
