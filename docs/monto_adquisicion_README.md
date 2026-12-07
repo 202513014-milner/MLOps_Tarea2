@@ -43,3 +43,16 @@ El `GetBestModel()` de clasificación del parcial usa criterios para un target b
 ## Modelo campeón
 
 El campeón vigente es Random Forest, seleccionado por el menor MAE promedio de validación temporal p4–p6, con 84 variables predictoras. Obtuvo MAE de S/ 1,448.87, RMSE de S/ 2,905.14 y error absoluto agregado medio de S/ 343,581.11. En el backtesting OOT p7–p12 obtuvo un MAE ponderado de S/ 1,565.34 sobre 48,544 compradores. Las predicciones se limitan al intervalo [0, monto ofertado]. Para el monitoreo, monto.mae usa el MAE de validación p4–p6: 1448.8704778640897.
+
+## Comparación con el baseline dummy_mediana
+
+Se comparó el Random Forest con un Dummy que predice la mediana de los montos válidos de entrenamiento. Ambos usan la misma cohorte y el mismo límite de predicción entre cero y la oferta. Para el backtesting, el Dummy se ajustó con P1–P6 y se mantuvo fijo al evaluar P7–P12.
+
+| Periodo | MAE RF (S/) | MAE Dummy (S/) | MAE normalizado RF | MAE normalizado Dummy | MAE RF relativo al Dummy |
+|---|---:|---:|---:|---:|---:|
+| Validación P4–P6 | 1,448.87 | 9,126.86 | 8.12 % | 51.15 % | 15.87 % |
+| Backtesting P7–P12 | 1,573.42 | 8,916.69 | 8.69 % | 49.24 % | 17.65 % |
+
+El MAE normalizado se calcula como MAE / monto real promedio × 100. El MAE RF relativo al Dummy se calcula como MAE_RF / MAE_Dummy × 100. Los promedios de cada periodo son promedios simples de los resultados mensuales.
+
+Evidencia por mes: docs/evidencias/monto_adquisicion/comparacion_mae_rf_dummy.csv y docs/evidencias/monto_adquisicion/comparacion_mae_rf_dummy_oot.csv.
