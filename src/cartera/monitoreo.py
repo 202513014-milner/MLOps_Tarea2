@@ -40,6 +40,8 @@ ACCIONES = {
                        'Escalar al área comercial y revisar la selección.'),
     "llegada_datos": ('',
                       'Escalar al área de datos y no dar el mes por completo.'),
+    "volumen": ('Verificar que la extracción del mes esté completa antes de usar los scores.',
+                'No dar el mes por completo: escalar al área de datos y repetir la extracción.'),
     "duracion": ('Vigilar la siguiente corrida.',
                  'Revisar logs y recursos, corregir la causa y volver a medir.'),
 }
@@ -345,6 +347,23 @@ def _negocio(cfg, ref, df, scores, anterior):
     return out, grupos, resumen
 
 
+def aviso_relacion_target(reportes, modelo, variables=3, meses=2):
+    """Aviso temprano de concept drift: la relación variable-target está en rojo en `variables` o más
+    variables durante `meses` meses seguidos. Solo avisa: no dispara el gatillo del challenger."""
+    if len(reportes) < meses:
+        return None
+    ultimos = reportes[-meses:]
+    numeros = [int(str(r["mes"]).lstrip("pP")) for r in ultimos]
+    if numeros != list(range(numeros[0], numeros[0] + meses)):
+        return None  # meses no consecutivos: no hay evidencia sostenida
+    rojas = [{i["segmento"] for i in r["indicadores"]
+              if i["modelo"] == modelo and i["indicador"] == "relacion_target"
+              and i["estado"] == "rojo" and i["tipo"] != "preventiva"} for r in ultimos]
+    if all(len(v) >= variables for v in rojas):
+        return {"meses": meses, "variables": sorted(rojas[-1])}
+    return None
+
+
 def diagnostico(indicadores):
     """Cruce drift x desempeño y gatillo del challenger, por modelo."""
     out = {}
@@ -401,6 +420,18 @@ def duracion(cm, operativo, anteriores):
     return por_umbral("cartera", "operativo", "duracion", total, base, ratio, cm["tiempo_ratio"])
 
 
+def volumen(cm, filas, anteriores):
+    """Caída del número de clientes frente a una referencia fija (solo caídas; las subidas no alertan).
+    La referencia móvil (promedio de hasta 3 meses previos) se devuelve solo como contexto, sin semáforo."""
+    cfg = cm["volumen"]
+    ratio = filas / cfg["referencia_filas"]
+    estado = "rojo" if ratio < cfg["rojo"] else "ambar" if ratio < cfg["ambar"] else "verde"
+    previas = [r["operativo"]["filas"] for r in anteriores[-3:] if r["operativo"].get("filas")]
+    movil = sum(previas) / len(previas) if previas else None
+    return ind("cartera", "operativo", "volumen", ratio, cfg["referencia_filas"], estado,
+               gravedad=1 - ratio, limite=1 - cfg["rojo"]), movil
+
+
 def anotar_tablero(cfg, mes, segundos, reintentos):
     """El tablero corre después del reporte: su duración y reintentos se añaden al JSON del mes."""
     ruta = io.dir_monitoreo(cfg) / f"monitoreo_{mes}.json"
@@ -445,6 +476,8 @@ def monitorear_mes(cfg, mes, modelos=None, reintentos=0):
                  "segundos_total": (inferencia_op["segundos"] or 0) + segundos,
                  "construyo_referencia": construyo_ref, "filas": len(df), "archivos_faltantes": faltan}
     indicadores.append(duracion(cm, operativo, anteriores))
+    ind_vol, operativo["filas_ref_movil"] = volumen(cm, len(df), anteriores)
+    indicadores.append(ind_vol)
 
     rep = {"mes": mes, "simulado": io.es_simulado(cfg), "indicadores": indicadores, "migracion": migraciones,
            "grupos": grupos, "negocio": resumen, "psi_score_movil": movil, "psi_variables": psi_vars, "distribucion_score": distribucion,
@@ -454,6 +487,14 @@ def monitorear_mes(cfg, mes, modelos=None, reintentos=0):
                        for n, (_, i) in modelos.items()}}
     rep["indicadores"] += alertas_preventivas(anteriores + [rep], cm["tendencia_meses"], cm["tendencia_horizonte"])
     rep["diagnostico"] = diagnostico(rep["indicadores"])
+    for m, d in rep["diagnostico"].items():
+        aviso = aviso_relacion_target(anteriores + [rep], m, **cm["aviso_relacion_target"])
+        d["aviso_temprano"] = bool(aviso)
+        if aviso and d["caso"] in ("todo_en_orden", "data_drift_benigno"):
+            d["caso"] = "concept_drift_temprano"
+            d["accion"] = (f"Vigilar: la relación variable-target está en rojo en {len(aviso['variables'])} variables "
+                           f"durante {aviso['meses']} meses seguidos, sin caída del indicador principal. "
+                           "Revisar esos tramos y preparar un challenger sin activarlo.")
     rep = io.limpio(rep)
     contratos.validar_monitoreo(rep)
     ruta = io.dir_monitoreo(cfg) / f"monitoreo_{mes}.json"

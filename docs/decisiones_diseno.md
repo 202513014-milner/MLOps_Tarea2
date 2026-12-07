@@ -425,3 +425,40 @@ De esta manera, el CT del modelo de propensión se plantea como un proceso contr
 | Marcha atrás | Volver el alias `champion` a la versión anterior | Recupera el modelo previo |
 
 El margen de error se estimó con la aproximación de Hanley–McNeil para un solo modelo; no prueba que dos modelos difieran. Márgenes provisionales. Este criterio completa la identificación de roles y promoción indicada arriba.
+
+## D22. Detección de concept drift con target rezagado (Integrante 2)
+
+**Problema.** El desempeño real solo se mide cuando madura el target. En fuga, `cancela_3m` llega con tres meses de rezago (D16); propensión y monto no tienen rezago propio. Esperar el dato dejaría sin señal al equipo durante ese tiempo.
+
+**Decisión: dos momentos.**
+
+| Momento | Qué se mira | Qué se concluye |
+|---|---|---|
+| Antes del target | PSI de variables y del score, migración de buckets, relación variable-target en los tramos disponibles, volumen y llegada de datos | Alerta temprana: algo cambió, pero no se confirma pérdida de desempeño |
+| Con el target maduro | AUC/Gini, calibración O/E, MAE y sesgo, ganancia real por grupo | Confirma o descarta concept drift y habilita el gatillo del challenger |
+
+**Cruce drift × desempeño.** `diagnostico()` combina ambos momentos en cinco casos: todo en orden, data drift benigno, concept drift, data y concept drift, y `sin_target`. Mientras el target no madura, el caso es `sin_target`: se decide solo con alertas tempranas, sin reentrenar ni activar el challenger (regla del gatillo, D17).
+
+**Caso monto y aviso temprano.** En monto, la relación variable-target estuvo en rojo en 3 de 5 variables en p8 y p9 y en 4 de 5 en p10–p12, mientras el MAE nunca llegó a rojo (ámbar en p8 y p10–p12). Sin aviso, el diagnóstico seguía en "todo en orden" y esa señal no se veía. Se agregó un aviso temprano: relación variable-target en rojo en 3 o más variables durante 2 meses seguidos (`aviso_relacion_target` en `config.yaml`); el diagnóstico pasa a `concept_drift_temprano`, activo en monto desde p9.
+- **Solo avisa:** no activa el gatillo, porque sin caída del indicador principal no se justifica entrenar un candidato. La acción es revisar esos tramos y preparar un challenger sin activarlo.
+
+**Límite.** Los valores de 3 variables y 2 meses se fijaron observando los mismos meses p7–p12 en los que se evaluó el aviso; no es una validación independiente. No se puede distinguir si p8–p12 fue un cambio real o un efecto de los cortes de tramos. Son criterios iniciales, a recalibrar con más meses.
+
+**Alternativa descartada.** Activar el challenger directamente con la señal temprana: generaría reentrenamientos por señales que aún no pasaron por el desempeño.
+
+## D24. Decisión de negocio que habilita el tablero y siguiente mejora de la cartera (Integrante 2)
+
+**Usuarios.** El tablero tiene dos usuarios: el responsable comercial y el responsable de operación y monitoreo. Se diseñó desde la decisión hacia el dato (método cangrejo): primero qué decide cada uno, luego qué indicador lo sostiene y, al final, de qué reporte sale.
+
+**Decisiones que habilita.**
+
+1. *¿Usamos los scores de este mes?* (operación): llegada de datos, duración, PSI del score y migración de buckets.
+2. *¿A qué grupos contactamos?* (comercial): ganancia esperada, tasa de venta y orden de grupos. En P10, los grupos 1 y 2 reúnen 63.7 % de la ganancia esperada con 13.8 % de los clientes.
+3. *¿Es confiable esa ganancia?* (ambos): calibración, error del monto, relación variable-target y diagnóstico cruzado, que esperan al target según su rezago.
+4. *¿Se activa el challenger?* (operación): estado del gatillo y de la aprobación, vinculado a D20 y D21.
+
+**Qué no hace.** El tablero no ejecuta acciones ni reentrena: presenta la alerta y la acción propuesta, y la persona responsable decide. La ganancia esperada no considera costos de contacto ni capacidad comercial, y la tasa de venta supone que todos los clientes puntuados fueron gestionados (limitación de D17).
+
+**Umbral de volumen de clientes (implementado).** El nivel operativo incluye el indicador `volumen`: filas del mes frente a una referencia fija, p6 (236,914 filas); ámbar bajo 80 % y rojo bajo 60 %, solo caídas (`config.yaml`, bloque `volumen`). Son valores iniciales de criterio: con p7–p12 solo p11 (76,044 filas, 32 %) sale en rojo y los demás meses están entre 102 % y 134 %, de modo que cualquier corte entre 40 % y 90 % da el mismo resultado. Una corrida técnicamente correcta pero incompleta ya no pasa inadvertida: la acción es no dar el mes por completo hasta que el área de datos confirme la llegada. La referencia móvil (promedio de hasta 3 meses previos) se guarda como contexto, sin semáforo, para ver si el cambio es reciente o acumulado.
+
+**Mejora pendiente: subidas.** No se alertan las subidas. En p10 (134 %) no hubo claves ni clientes repetidos y el tipo de documento fue el mismo, así que el aumento fue legítimo y un umbral solo por volumen habría dado una falsa alarma. Una alerta útil sería por duplicados o por cambio de fuente, a coordinar con la validación de datos de entrada (integrante 3).

@@ -426,8 +426,10 @@ cartera_monitoreo:
   migracion_puntos: {ambar: 3, rojo: 6}
   negocio_caida_relativa: 0.10                 # un mes: ámbar; dos seguidos: rojo
   tiempo_ratio: {ambar: 1.5, rojo: 2.0}
+  volumen: {referencia_filas: 236914, ambar: 0.80, rojo: 0.60}   # extra: filas del mes / filas de p6; solo caidas; valores iniciales de criterio
   tendencia_meses: 3                           # extra: valores seguidos empeorando
   tendencia_horizonte: 2                       # extra: avisa si cruzaría el rojo en estos meses
+  aviso_relacion_target: {variables: 3, meses: 2}   # extra: aviso temprano de concept drift; no dispara el gatillo
 
 # ---- Integrante 3: tablero (D18, D19) ----
 cartera_tablero:
