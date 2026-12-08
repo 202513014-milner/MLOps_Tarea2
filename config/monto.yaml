@@ -1,0 +1,66 @@
+# Configuración aislada del modelo 2. No modifica config.yaml de propensión.
+input_dir: data/input
+output_dir: data/output/model2_monto_adquisicion
+train_months: [1, 2, 3, 4, 5, 6]
+oot_months: [7, 8, 9, 10, 11, 12]
+target_buy: target
+target_amount: monto_aceptado
+offer_column: monto
+random_seed: 42
+estimator_threads: 1
+min_train_months: 3
+include_external_boosters: true
+numeric_fill: -9999999
+scale_numeric: true
+categorical_features: []
+# Misma política D15 del bloque cartera_entrenamiento en config.yaml:
+# descartar la versión redundante indicada por el diccionario y conservar la otra.
+drop_features:
+  - contactabilidad
+  - ssff_30d_mora_proxy
+  - ssff_60d_mora_proxy
+  - ssff_90d_mora_proxy
+  - ssff_mora_total_proxy
+  - tenencia_productos
+  - tenencia_configuraciones
+  - navegacion_app_web_total
+  - ssff_mora_30d_score_ultimos_6m
+  - ssff_mora_60d_score_ultimos_6m
+  - ssff_mora_90d_score_ultimos_6m
+  - ssff_mora_total_score_ultimos_6m
+  - ssff_mora_ratio_ultimos_6m
+  - ssff_pressure_index_ultimos_6m
+  - mora_reciente_flag_ultimos_30d
+  - mora_antigua_flag_ultimos_60d
+  - num_productos_tenencia_ultimos_6m
+  - num_configuraciones_tenencia_ultimos_6m
+  - ratio_productos_activos_tenencia_ultimos_6m
+  - deuda_por_producto_tenencia_ultimos_6m
+  - interacciones_app_web_ultimos_1m
+  - share_interacciones_app_ultimos_1m
+  - share_interacciones_web_ultimos_1m
+  - ratio_apertura_html_ultimos_1m
+  - ratio_engagement_app_ultimos_1m
+  - sms_touchpoints_ultimos_1m
+  - html_touchpoints_ultimos_1m
+  - balance_actividad_digital_ultimos_1m
+ridge_alpha: [1.0, 10.0]
+tree_leaf: [5, 20]
+max_features: [0.6, 1.0]
+boost_estimators: [100, 200]
+boost_depth: [2, 3]
+xgb_depth: [4, 6]
+lgb_leaves: [15, 31]
+cat_iterations: [250, 500]
+cat_depth: [5, 7]
+learning_rate: [0.05]
+mlflow:
+  # El DAG de entrenamiento habilita el registro en el MLflow compartido.
+  # Se mantiene desactivado en ejecuciones locales de main_monto.py salvo opt-in.
+  enabled: false
+  tracking_uri: null # en Docker se toma MLFLOW_TRACKING_URI=http://mlflow:5000
+  experiment: automl-venta-financiera-monto-adquisicion
+  # Debe coincidir con cartera.modelos.monto.registry_name en config/config.yaml.
+  registered_model_name: cartera-monto
+  alias: champion
+  promote_champion: false

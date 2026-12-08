@@ -338,3 +338,10 @@ La entrega es la URL del mismo repo P2, no este ZIP. Este paquete no incluye ni 
 Los notebooks heredados son material de P2; el reporte de P3 se consulta en data/output/runs/<clave>/report.md.
 
 La entrega de la P3 es por push a `main` (último commit antes del sábado 14/11 9:00 a.m.); la URL y el hash se registran en el aula virtual.
+
+## Tarea 4 — Modelo 2: monto de adquisición
+
+El campeón vigente es Random Forest, seleccionado por el menor MAE promedio de validación temporal p4–p6, con 84 variables predictoras. Obtuvo MAE de S/ 1,448.87, RMSE de S/ 2,905.14 y error absoluto agregado medio de S/ 343,581.11. En el backtesting OOT p7–p12 obtuvo un MAE ponderado de S/ 1,565.34 sobre 48,544 compradores. Las predicciones se limitan al intervalo [0, monto ofertado].
+
+- [Documentación y resultados](docs/monto_adquisicion_README.md)
+- [Reportes y evidencias de MLflow](docs/evidencias/monto_adquisicion/)
