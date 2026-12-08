@@ -47,3 +47,4 @@ jobs:
             -w /opt/airflow/project \
             automl-mlops:ci \
             -c 'from airflow.models import DagBag; bag = DagBag(dag_folder="dags", include_examples=False); print("DAGs cargados:", list(bag.dags)); assert len(bag.dags) > 0; assert not bag.import_errors, bag.import_errors'
+            
