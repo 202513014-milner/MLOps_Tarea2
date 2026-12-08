@@ -425,3 +425,17 @@ De esta manera, el CT del modelo de propensión se plantea como un proceso contr
 | Marcha atrás | Volver el alias `champion` a la versión anterior | Recupera el modelo previo |
 
 El margen de error se estimó con la aproximación de Hanley–McNeil para un solo modelo; no prueba que dos modelos difieran. Márgenes provisionales. Este criterio completa la identificación de roles y promoción indicada arriba.
+
+## D23. Alcance y limitaciones del CI en GitHub
+
+El workflow `.github/workflows/ci.yml` se ejecuta en cada `push` y en los pull requests dirigidos a `main`. Tiene dos trabajos: ejecuta las pruebas automatizadas con `pytest`; además, construye la imagen Docker de Airflow y utiliza `DagBag` para comprobar que se cargue al menos un DAG y que no haya errores de importación.
+
+Estas verificaciones detectan regresiones cubiertas por las pruebas, problemas al instalar dependencias o construir la imagen y errores de sintaxis o importación en los DAGs. Las pruebas aisladas pueden usar datos sintéticos y servicios locales o simulados. Por ello, un CI verde confirma que pasaron las validaciones configuradas, pero no que los modelos tengan buen desempeño con los CSV reales.
+
+El CI tampoco valida las conexiones reales con el Airflow y MLflow del equipo ni demuestra por sí solo el ciclo completo de reentrenamiento, comparación, aprobación, promoción y rollback de un challenger. Construir la imagen no equivale a desplegarla. La publicación del tablero mediante `pages.yml` es otro workflow y su resultado debe verificarse por separado.
+
+Los runners alojados de GitHub tienen límites de cómputo, duración y almacenamiento, y no disponen de los CSV reales, la GPU ni acceso al Airflow y MLflow del grupo. Para mitigarlo, el CI usa pruebas reproducibles que no requieren los datos reales; el HPO, el entrenamiento y la evaluación con datos reales se ejecutan en la infraestructura del equipo. No se suben al repositorio CSV reales, scores por cliente, credenciales ni modelos pesados. Los secretos necesarios se guardan en GitHub Secrets y se limitan los permisos del workflow.
+
+El workflow también genera dependencia de GitHub Actions. Se reduce ese acoplamiento manteniendo las pruebas y los comandos principales ejecutables localmente. El CI queda a cargo de las validaciones del código; el CD/CT de la cartera se realiza en Airflow y MLflow, con los controles de aprobación y reversión definidos para el proyecto.
+
+Un CI verde en `main` es evidencia de que pasaron las validaciones automatizadas configuradas, no sustituye la evaluación con datos reales ni la demostración del flujo operativo. Antes de la entrega se debe comprobar que la última ejecución del CI en `main` esté en verde y revisar por separado el estado de publicación del tablero.
