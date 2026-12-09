@@ -323,7 +323,21 @@ De esta manera, el monitoreo de MLOps se vincula directamente con los objetivos 
 - **Campeón vigente:** Random Forest, con 84 variables predictoras. En validación p4–p6 obtuvo MAE de S/ 1,448.87, RMSE de S/ 2,905.14 y error absoluto agregado medio de S/ 343,581.11.
 - **Backtesting OOT:** en p7–p12 obtuvo un MAE ponderado de S/ 1,565.34 sobre 48,544 compradores. Las predicciones se limitan a `[0, monto ofertado]`.
 - **Registro y trazabilidad:** `cartera-monto`, versión 1, alias `champion`. La corrida Airflow terminó en `success` con Run ID `manual__2026-12-03T12:23:09+00:00` e imagen Docker `automl-mlops:ff3153e629a6`.
+
+- **Resguardo del DAG de monto:** `monto_training_pipeline` registra una versión candidata con `promote_champion=False` y no ofrece un parámetro para activar la promoción. Por ello, el DAG no modifica el alias `champion`. Una futura promoción deberá pasar por D21 y una aprobación humana verificable; esa integración todavía está pendiente.
 - **Referencia para monitoreo:** `reports/referencia_modelos.json` conserva `fuga.auc` y registra `monto.mae` con el MAE de validación p4–p6: `1448.8704778640897`. El MAE OOT se reporta por separado.
+
+
+**Plan de reentrenamiento (propuesta, sin implementar):**
+
+| Aspecto | Propuesta | Justificación |
+|---|---|---|
+| Frecuencia | Monitoreo mensual; reentrenamiento cada 3 meses o antes si se activa el gatillo (D17) | Supuesto alineado con el plan de fuga; no se compararon otras frecuencias |
+| Datos | Últimos 6 meses con monto observado, en orden temporal | Mismo tamaño que el entrenamiento actual |
+| Reemplazo | MAE al menos 1 % menor en meses no usados para entrenar; si no, se mantiene el champion | En validación, Random Forest y XGBoost difirieron 0.06 % en MAE; el 1 % es un margen provisional |
+| Aprobación | Propone el responsable del modelo; aprueba un responsable comercial o de riesgos (rol propuesto) | Separa a quien entrena de quien decide |
+| Marcha atrás | Volver el alias `champion` a la versión anterior | Recupera el modelo previo si el nuevo falla |
+
 
 ## CT del modelo de fuga (Integrante 2)
 
