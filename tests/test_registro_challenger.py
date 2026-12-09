@@ -1,4 +1,4 @@
-﻿from types import SimpleNamespace
+from types import SimpleNamespace
 
 from src.cartera.registro_challenger import registrar_challenger
 
