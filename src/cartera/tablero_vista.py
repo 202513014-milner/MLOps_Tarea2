@@ -105,6 +105,15 @@ def construir_analisis(meses, umbrales):
     return filas
 
 
+def _adjuntar_d20(reportes, carpeta):
+    """Agrega a cada mes la decisión de D20 (decision_d20_<mes>.json, Persona 1) si existe."""
+    for rep in reportes:
+        archivo = Path(carpeta) / f"decision_d20_{rep.get('mes')}.json"
+        if "d20" not in rep and archivo.is_file():
+            rep["d20"] = json.loads(archivo.read_text(encoding="utf-8"))
+    return reportes
+
+
 def construir_datos(reportes, cfg):
     umbrales_cfg = cfg["cartera_monitoreo"]
     umbrales = {k: umbrales_cfg[k] for k in CLAVES_UMBRAL if k in umbrales_cfg}
@@ -118,6 +127,7 @@ def generar_vista(cfg):
     """Escribe reports/tablero_cartera_vista.html (junto al tablero de la config) y devuelve su ruta."""
     entrada, salida = tablero._config(cfg)
     reportes = tablero._cargar(entrada)
+    _adjuntar_d20(reportes, entrada)
     datos = construir_datos(reportes, cfg)
     carga = json.dumps(datos, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = PLANTILLA.read_text(encoding="utf-8")

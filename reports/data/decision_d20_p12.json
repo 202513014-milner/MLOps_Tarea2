@@ -1,0 +1,39 @@
+{
+  "mes": "p12",
+  "resultados": {
+    "propension": {
+      "modelo": "propension",
+      "mes": "p12",
+      "gatillo_activado": false,
+      "target_maduro": true,
+      "indicadores_rojos": [
+        "relacion_target"
+      ],
+      "motivo": "sin_gatillo",
+      "decision": "mantener_seguimiento",
+      "estado_ejecucion": "no_ejecutado"
+    },
+    "monto": {
+      "modelo": "monto",
+      "mes": "p12",
+      "gatillo_activado": false,
+      "target_maduro": true,
+      "indicadores_rojos": [
+        "relacion_target"
+      ],
+      "motivo": "sin_gatillo",
+      "decision": "mantener_seguimiento",
+      "estado_ejecucion": "no_ejecutado"
+    },
+    "fuga": {
+      "modelo": "fuga",
+      "mes": "p12",
+      "gatillo_activado": false,
+      "target_maduro": false,
+      "indicadores_rojos": [],
+      "motivo": "target_pendiente",
+      "decision": "mantener_seguimiento",
+      "estado_ejecucion": "no_ejecutado"
+    }
+  }
+}

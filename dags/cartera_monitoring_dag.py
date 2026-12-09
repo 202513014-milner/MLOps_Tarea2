@@ -26,9 +26,31 @@ def _tablero(dag_run, ti, **_):
     return str(ruta)
 
 
+
+def _evaluar_d20(dag_run, **_):
+    """Evalua D20 y guarda la decision sin iniciar entrenamientos."""
+    import json
+    from src.cartera.comun_io import dir_monitoreo
+    from src.cartera.politicas_challenger import evaluar_gatillo
+
+    mes = dag_run.conf["mes"]
+    carpeta = dir_monitoreo(CFG)
+    origen = carpeta / f"monitoreo_{mes}.json"
+
+    reporte = json.loads(origen.read_text(encoding="utf-8"))
+    decision = evaluar_gatillo(reporte, CFG)
+
+    destino = carpeta / f"decision_d20_{mes}.json"
+    destino.write_text(
+        json.dumps(decision, ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
+    return str(destino)
+
 with DAG(dag_id=CFG["cartera_monitoreo"]["dag_id"], start_date=datetime(2026, 1, 1), schedule=None,
          catchup=False, max_active_runs=1, tags=["p4", "cartera"],
          default_args={"owner": "mlops", "retries": 1, "retry_delay": timedelta(seconds=30)}) as dag:
     monitorear = PythonOperator(task_id="monitorear_cartera", python_callable=_monitorear)
+    evaluar_d20 = PythonOperator(task_id="evaluar_gatillo_d20", python_callable=_evaluar_d20)
     tablero = PythonOperator(task_id="generar_tablero", python_callable=_tablero)
-    monitorear >> tablero
+    monitorear >> evaluar_d20 >> tablero
