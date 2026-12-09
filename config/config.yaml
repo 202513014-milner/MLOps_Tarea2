@@ -432,3 +432,35 @@ cartera_monitoreo:
 # ---- Integrante 3: tablero (D18, D19) ----
 cartera_tablero:
   salida: reports/tablero_cartera.html
+
+cartera_challenger:
+  habilitado: true
+  disparador:
+    requerir_target_maduro: true
+    principal_rojo: true
+    senales_directas_rojas_distintas: 2
+    principales:
+      propension: caida_auc
+      monto: error_mae
+      fuga: caida_auc
+    usar_solo_alertas_tempranas: false
+  aceptacion:
+    propension:
+      mejora_auc_estricta: 0.005
+      periodos_oot: 2
+      ratio_oe_min: 0.8
+      ratio_oe_max: 1.2
+    monto:
+      reduccion_mae_min_pct: 1.0
+      ventana_entrenamiento_meses: 6
+    fuga:
+      exigir_target_maduro: true
+      meses_maduracion: 3
+      ventana_entrenamiento_meses: 6
+      metrica_negocio: captura_interes
+      mejora_minima_negocio: null  # pendiente de acuerdo, NO promover sin fijarla
+  aprobacion:
+    modo: manual
+    reemplazo_automatico: false
+    conservar_version_anterior: true
+    rollback_habilitado: true
