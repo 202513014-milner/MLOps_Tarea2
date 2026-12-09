@@ -845,13 +845,26 @@
    "nivel": "operativo",
    "indicador": "duracion",
    "segmento": "total",
-   "valor": 65.98628231048585,
-   "referencia": 60.6943212223053,
+   "valor": 52.86485739707947,
+   "referencia": 54.27129108428955,
    "estado": "verde",
    "tipo": "temprana",
    "accion": "",
-   "gravedad": 1.0871903825861675,
+   "gravedad": 0.9740851256878019,
    "limite_rojo": 2.0
+  },
+  {
+   "modelo": "cartera",
+   "nivel": "operativo",
+   "indicador": "volumen",
+   "segmento": "total",
+   "valor": 1.0160902268333656,
+   "referencia": 236914,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": -0.016090226833365584,
+   "limite_rojo": 0.4
   }
  ],
  "migracion": [
@@ -3976,9 +3989,9 @@
   "fuga": 39.17343955510263
  },
  "operativo": {
-  "segundos": 31.27628231048584,
-  "cpu_segundos": 20.525703233999998,
-  "ram_max_mb": 1920.56640625,
+  "segundos": 18.154857397079468,
+  "cpu_segundos": 10.387870943,
+  "ram_max_mb": 1843.40625,
   "reintentos": 0,
   "inferencia": {
    "segundos": 34.71,
@@ -3986,14 +3999,11 @@
    "ram_max_mb": 1759.5390625,
    "reintentos": 0
   },
-  "segundos_total": 65.98628231048585,
+  "segundos_total": 52.86485739707947,
   "construyo_referencia": false,
   "filas": 240726,
   "archivos_faltantes": [],
-  "tablero": {
-   "segundos": 0.11,
-   "reintentos": 0
-  }
+  "filas_ref_movil": 244666.0
  },
  "modelos": {
   "propension": {
@@ -4017,19 +4027,22 @@
    "drift": false,
    "caso": "concept_drift",
    "gatillo_challenger": true,
-   "accion": "Gatillo de challenger."
+   "accion": "Gatillo de challenger.",
+   "aviso_temprano": false
   },
   "monto": {
    "drift": false,
    "caso": "todo_en_orden",
    "gatillo_challenger": false,
-   "accion": "Mantener el champion."
+   "accion": "Mantener el champion.",
+   "aviso_temprano": false
   },
   "fuga": {
    "drift": false,
    "caso": "todo_en_orden",
    "gatillo_challenger": false,
-   "accion": "Mantener el champion."
+   "accion": "Mantener el champion.",
+   "aviso_temprano": false
   }
  }
 }

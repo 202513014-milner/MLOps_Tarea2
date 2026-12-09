@@ -845,13 +845,26 @@
    "nivel": "operativo",
    "indicador": "duracion",
    "segmento": "total",
-   "valor": 63.424853286743165,
-   "referencia": 60.6943212223053,
+   "valor": 54.8005454158783,
+   "referencia": 54.27129108428955,
    "estado": "verde",
    "tipo": "temprana",
    "accion": "",
-   "gravedad": 1.0449882626487697,
+   "gravedad": 1.0097520129153874,
    "limite_rojo": 2.0
+  },
+  {
+   "modelo": "cartera",
+   "nivel": "operativo",
+   "indicador": "volumen",
+   "segmento": "total",
+   "valor": 1.1132858336780436,
+   "referencia": 236914,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": -0.11328583367804357,
+   "limite_rojo": 0.4
   },
   {
    "modelo": "propension",
@@ -4012,9 +4025,9 @@
   "fuga": 49.96815369905234
  },
  "operativo": {
-  "segundos": 28.464853286743164,
-  "cpu_segundos": 20.599858524000002,
-  "ram_max_mb": 1992.28515625,
+  "segundos": 19.840545415878296,
+  "cpu_segundos": 10.976256002000003,
+  "ram_max_mb": 1996.96484375,
   "reintentos": 0,
   "inferencia": {
    "segundos": 34.96,
@@ -4022,14 +4035,11 @@
    "ram_max_mb": 1860.6328125,
    "reintentos": 0
   },
-  "segundos_total": 63.424853286743165,
+  "segundos_total": 54.8005454158783,
   "construyo_referencia": false,
   "filas": 263753,
   "archivos_faltantes": [],
-  "tablero": {
-   "segundos": 0.07,
-   "reintentos": 0
-  }
+  "filas_ref_movil": 242696.0
  },
  "modelos": {
   "propension": {
@@ -4053,19 +4063,22 @@
    "drift": false,
    "caso": "todo_en_orden",
    "gatillo_challenger": false,
-   "accion": "Mantener el champion."
+   "accion": "Mantener el champion.",
+   "aviso_temprano": false
   },
   "monto": {
    "drift": false,
-   "caso": "todo_en_orden",
+   "caso": "concept_drift_temprano",
    "gatillo_challenger": false,
-   "accion": "Mantener el champion."
+   "accion": "Vigilar: la relación variable-target está en rojo en 3 variables durante 2 meses seguidos, sin caída del indicador principal. Revisar esos tramos y preparar un challenger sin activarlo.",
+   "aviso_temprano": true
   },
   "fuga": {
    "drift": false,
    "caso": "todo_en_orden",
    "gatillo_challenger": false,
-   "accion": "Mantener el champion."
+   "accion": "Mantener el champion.",
+   "aviso_temprano": false
   }
  }
 }

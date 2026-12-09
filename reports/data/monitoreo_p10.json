@@ -786,13 +786,26 @@
    "nivel": "operativo",
    "indicador": "duracion",
    "segmento": "total",
-   "valor": 72.61355631828309,
-   "referencia": 60.6943212223053,
+   "valor": 64.09687655448914,
+   "referencia": 54.27129108428955,
    "estado": "verde",
    "tipo": "temprana",
    "accion": "",
-   "gravedad": 1.196381388834075,
+   "gravedad": 1.1810457292224599,
    "limite_rojo": 2.0
+  },
+  {
+   "modelo": "cartera",
+   "nivel": "operativo",
+   "indicador": "volumen",
+   "segmento": "total",
+   "valor": 1.3396337911647265,
+   "referencia": 236914,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": -0.3396337911647265,
+   "limite_rojo": 0.4
   }
  ],
  "migracion": [
@@ -3856,9 +3869,9 @@
   "fuga": 50.714642169069236
  },
  "operativo": {
-  "segundos": 30.43355631828308,
-  "cpu_segundos": 21.801132532,
-  "ram_max_mb": 2281.7890625,
+  "segundos": 21.916876554489136,
+  "cpu_segundos": 12.941897342999994,
+  "ram_max_mb": 2209.03125,
   "reintentos": 0,
   "inferencia": {
    "segundos": 42.18,
@@ -3866,14 +3879,11 @@
    "ram_max_mb": 2067.2734375,
    "reintentos": 0
   },
-  "segundos_total": 72.61355631828309,
+  "segundos_total": 64.09687655448914,
   "construyo_referencia": false,
   "filas": 317378,
   "archivos_faltantes": [],
-  "tablero": {
-   "segundos": 0.12,
-   "reintentos": 0
-  }
+  "filas_ref_movil": 249715.0
  },
  "modelos": {
   "propension": {
@@ -3897,19 +3907,22 @@
    "drift": false,
    "caso": "todo_en_orden",
    "gatillo_challenger": false,
-   "accion": "Mantener el champion."
+   "accion": "Mantener el champion.",
+   "aviso_temprano": false
   },
   "monto": {
    "drift": false,
-   "caso": "todo_en_orden",
+   "caso": "concept_drift_temprano",
    "gatillo_challenger": false,
-   "accion": "Mantener el champion."
+   "accion": "Vigilar: la relación variable-target está en rojo en 4 variables durante 2 meses seguidos, sin caída del indicador principal. Revisar esos tramos y preparar un challenger sin activarlo.",
+   "aviso_temprano": true
   },
   "fuga": {
    "drift": false,
    "caso": "sin_target",
    "gatillo_challenger": false,
-   "accion": "Target aún no madura: decidir solo con alertas tempranas, sin reentrenar."
+   "accion": "Target aún no madura: decidir solo con alertas tempranas, sin reentrenar.",
+   "aviso_temprano": false
   }
  }
 }

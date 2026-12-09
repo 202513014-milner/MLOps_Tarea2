@@ -786,13 +786,26 @@
    "nivel": "operativo",
    "indicador": "duracion",
    "segmento": "total",
-   "valor": 62.27079879760742,
-   "referencia": 60.6943212223053,
+   "valor": 55.89862194061279,
+   "referencia": 54.27129108428955,
    "estado": "verde",
    "tipo": "temprana",
    "accion": "",
-   "gravedad": 1.025974053973319,
+   "gravedad": 1.0299851141148606,
    "limite_rojo": 2.0
+  },
+  {
+   "modelo": "cartera",
+   "nivel": "operativo",
+   "indicador": "volumen",
+   "segmento": "total",
+   "valor": 1.019779329208067,
+   "referencia": 236914,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": -0.01977932920806702,
+   "limite_rojo": 0.4
   },
   {
    "modelo": "propension",
@@ -3892,24 +3905,21 @@
   "fuga": 47.20984679494482
  },
  "operativo": {
-  "segundos": 25.900798797607422,
-  "cpu_segundos": 18.152756201,
-  "ram_max_mb": 1882.76171875,
+  "segundos": 17.998621940612793,
+  "cpu_segundos": 9.846770708999998,
+  "ram_max_mb": 2209.03125,
   "reintentos": 0,
   "inferencia": {
-   "segundos": 36.37,
-   "cpu_segundos": 24.85,
-   "ram_max_mb": 1753.99609375,
+   "segundos": 37.9,
+   "cpu_segundos": 20.34,
+   "ram_max_mb": 1765.81640625,
    "reintentos": 0
   },
-  "segundos_total": 62.27079879760742,
+  "segundos_total": 55.89862194061279,
   "construyo_referencia": false,
   "filas": 241600,
   "archivos_faltantes": [],
-  "tablero": {
-   "segundos": 0.12,
-   "reintentos": 0
-  }
+  "filas_ref_movil": 219058.33333333334
  },
  "modelos": {
   "propension": {
@@ -3933,19 +3943,22 @@
    "drift": true,
    "caso": "data_drift_benigno",
    "gatillo_challenger": false,
-   "accion": "Vigilar; no reentrenar solo por esto."
+   "accion": "Vigilar; no reentrenar solo por esto.",
+   "aviso_temprano": false
   },
   "monto": {
    "drift": false,
-   "caso": "todo_en_orden",
+   "caso": "concept_drift_temprano",
    "gatillo_challenger": false,
-   "accion": "Mantener el champion."
+   "accion": "Vigilar: la relación variable-target está en rojo en 4 variables durante 2 meses seguidos, sin caída del indicador principal. Revisar esos tramos y preparar un challenger sin activarlo.",
+   "aviso_temprano": true
   },
   "fuga": {
    "drift": false,
    "caso": "sin_target",
    "gatillo_challenger": false,
-   "accion": "Target aún no madura: decidir solo con alertas tempranas, sin reentrenar."
+   "accion": "Target aún no madura: decidir solo con alertas tempranas, sin reentrenar.",
+   "aviso_temprano": false
   }
  }
 }

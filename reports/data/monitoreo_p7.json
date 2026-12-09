@@ -845,13 +845,26 @@
    "nivel": "operativo",
    "indicador": "duracion",
    "segmento": "total",
-   "valor": 60.6943212223053,
-   "referencia": 60.6943212223053,
+   "valor": 54.27129108428955,
+   "referencia": 54.27129108428955,
    "estado": "verde",
    "tipo": "temprana",
    "accion": "",
    "gravedad": 1.0,
    "limite_rojo": 2.0
+  },
+  {
+   "modelo": "cartera",
+   "nivel": "operativo",
+   "indicador": "volumen",
+   "segmento": "total",
+   "valor": 1.032720734106047,
+   "referencia": 236914,
+   "estado": "verde",
+   "tipo": "temprana",
+   "accion": "",
+   "gravedad": -0.03272073410604692,
+   "limite_rojo": 0.4
   }
  ],
  "migracion": [
@@ -3976,9 +3989,9 @@
   "fuga": 50.80338284024307
  },
  "operativo": {
-  "segundos": 25.624321222305298,
-  "cpu_segundos": 17.553114425999997,
-  "ram_max_mb": 1925.70703125,
+  "segundos": 19.20129108428955,
+  "cpu_segundos": 9.988052370000002,
+  "ram_max_mb": 1843.40625,
   "reintentos": 0,
   "inferencia": {
    "segundos": 35.07,
@@ -3986,14 +3999,11 @@
    "ram_max_mb": 1783.94921875,
    "reintentos": 0
   },
-  "segundos_total": 60.6943212223053,
+  "segundos_total": 54.27129108428955,
   "construyo_referencia": false,
   "filas": 244666,
   "archivos_faltantes": [],
-  "tablero": {
-   "segundos": 0.1,
-   "reintentos": 0
-  }
+  "filas_ref_movil": null
  },
  "modelos": {
   "propension": {
@@ -4017,19 +4027,22 @@
    "drift": false,
    "caso": "todo_en_orden",
    "gatillo_challenger": false,
-   "accion": "Mantener el champion."
+   "accion": "Mantener el champion.",
+   "aviso_temprano": false
   },
   "monto": {
    "drift": false,
    "caso": "todo_en_orden",
    "gatillo_challenger": false,
-   "accion": "Mantener el champion."
+   "accion": "Mantener el champion.",
+   "aviso_temprano": false
   },
   "fuga": {
    "drift": true,
    "caso": "data_drift_benigno",
    "gatillo_challenger": false,
-   "accion": "Vigilar; no reentrenar solo por esto."
+   "accion": "Vigilar; no reentrenar solo por esto.",
+   "aviso_temprano": false
   }
  }
 }

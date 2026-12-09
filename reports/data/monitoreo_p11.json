@@ -786,13 +786,26 @@
    "nivel": "operativo",
    "indicador": "duracion",
    "segmento": "total",
-   "valor": 26.473365049362183,
-   "referencia": 60.6943212223053,
+   "valor": 23.597602825164795,
+   "referencia": 54.27129108428955,
    "estado": "verde",
    "tipo": "temprana",
    "accion": "",
-   "gravedad": 0.4361753211210337,
+   "gravedad": 0.43480820805451276,
    "limite_rojo": 2.0
+  },
+  {
+   "modelo": "cartera",
+   "nivel": "operativo",
+   "indicador": "volumen",
+   "segmento": "total",
+   "valor": 0.32097723224461194,
+   "referencia": 236914,
+   "estado": "rojo",
+   "tipo": "temprana",
+   "accion": "No dar el mes por completo: escalar al área de datos y repetir la extracción. Responsable: datos o modelo según la causa; en 2 días hábiles y antes de ejecutar una campaña afectada.",
+   "gravedad": 0.6790227677553881,
+   "limite_rojo": 0.4
   },
   {
    "modelo": "propension",
@@ -3928,9 +3941,9 @@
   "fuga": 42.14601772730348
  },
  "operativo": {
-  "segundos": 13.743365049362183,
-  "cpu_segundos": 8.321315955,
-  "ram_max_mb": 1212.5546875,
+  "segundos": 10.867602825164795,
+  "cpu_segundos": 4.382424344999997,
+  "ram_max_mb": 2209.03125,
   "reintentos": 0,
   "inferencia": {
    "segundos": 12.73,
@@ -3938,14 +3951,11 @@
    "ram_max_mb": 1173.890625,
    "reintentos": 0
   },
-  "segundos_total": 26.473365049362183,
+  "segundos_total": 23.597602825164795,
   "construyo_referencia": false,
   "filas": 76044,
   "archivos_faltantes": [],
-  "tablero": {
-   "segundos": 0.11,
-   "reintentos": 0
-  }
+  "filas_ref_movil": 273952.3333333333
  },
  "modelos": {
   "propension": {
@@ -3969,19 +3979,22 @@
    "drift": true,
    "caso": "data_drift_benigno",
    "gatillo_challenger": false,
-   "accion": "Vigilar; no reentrenar solo por esto."
+   "accion": "Vigilar; no reentrenar solo por esto.",
+   "aviso_temprano": false
   },
   "monto": {
    "drift": false,
-   "caso": "todo_en_orden",
+   "caso": "concept_drift_temprano",
    "gatillo_challenger": false,
-   "accion": "Mantener el champion."
+   "accion": "Vigilar: la relación variable-target está en rojo en 4 variables durante 2 meses seguidos, sin caída del indicador principal. Revisar esos tramos y preparar un challenger sin activarlo.",
+   "aviso_temprano": true
   },
   "fuga": {
    "drift": false,
    "caso": "sin_target",
    "gatillo_challenger": false,
-   "accion": "Target aún no madura: decidir solo con alertas tempranas, sin reentrenar."
+   "accion": "Target aún no madura: decidir solo con alertas tempranas, sin reentrenar.",
+   "aviso_temprano": false
   }
  }
 }
