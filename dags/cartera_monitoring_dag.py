@@ -20,6 +20,8 @@ def _tablero(dag_run, ti, **_):
     from src.cartera.tablero_final import generar_final as generar
     inicio = time.time()
     ruta = generar(CFG)  # recibe toda la config (acordado con el integrante 3)
+    from src.cartera.tablero_vista import generar_vista
+    ruta = generar_vista(CFG)  # tablero final por niveles, con el análisis generado desde los monitoreos
     anotar_tablero(CFG, dag_run.conf["mes"], time.time() - inicio, ti.try_number - 1)
     return str(ruta)
 
