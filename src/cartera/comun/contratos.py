@@ -11,6 +11,10 @@ MODELOS = {"propension", "monto", "fuga", "cartera"}
 NIVELES = {"data_drift", "score_drift", "performance", "negocio", "operativo"}
 ESTADOS = {"verde", "ambar", "rojo", "sin_dato"}
 TIPOS = {"directo", "temprana", "preventiva"}
+# C4: alertas tempranas derivadas de C3 (un JSON por mes, junto al monitoreo)
+CAMPOS_ALERTA = ["periodo", "modelo", "nivel", "indicador", "segmento", "tipo", "valor_observado",
+                 "referencia", "umbral_aplicado", "severidad", "motivo", "accion_recomendada"]
+SEVERIDADES = {"alta", "media"}
 
 
 def validar_modelo(modelo):
@@ -65,3 +69,24 @@ def validar_monitoreo(rep):
     for g in rep["grupos"]:
         if not {"grupo", "clientes", "ganancia_esperada", "ganancia_real", "tasa_venta"} <= set(g):
             raise ValueError("grupos incompletos")
+
+
+def validar_alertas(doc):
+    """C4: {periodo, fuente, n_alertas, resumen, alertas: [...]}; cada alerta con acción recomendada."""
+    for k in ("periodo", "fuente", "n_alertas", "resumen", "alertas"):
+        if k not in doc:
+            raise ValueError(f"Falta la clave {k}")
+    if doc["n_alertas"] != len(doc["alertas"]):
+        raise ValueError("n_alertas no coincide con la lista de alertas")
+    for a in doc["alertas"]:
+        faltan = [c for c in CAMPOS_ALERTA if c not in a]
+        if faltan:
+            raise ValueError(f"Alerta sin {faltan}")
+        if a["periodo"] != doc["periodo"]:
+            raise ValueError("Alerta de otro periodo")
+        for campo, validos in (("modelo", MODELOS), ("nivel", NIVELES), ("tipo", TIPOS),
+                               ("severidad", SEVERIDADES)):
+            if a[campo] not in validos:
+                raise ValueError(f"{campo} inválido: {a[campo]}")
+        if not a["accion_recomendada"]:
+            raise ValueError(f"Alerta sin acción: {a['indicador']}")
