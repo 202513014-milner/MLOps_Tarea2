@@ -386,6 +386,9 @@ h2{{font-size:1.2rem;margin:0 0 12px}} h3{{font-size:1rem}} .muted{{color:var(--
 <details><summary>Migración de grupos · matriz del último periodo</summary><p class='muted'>Cada celda muestra el porcentaje declarado por el monitoreo, desde el grupo de la fila al de la columna.</p>{_migracion(actual)}</details>
 <details><summary>Histórico completo de indicadores ({len(todos)})</summary>{_tabla([{'mes':r['mes'],**i} for r in reportes for i in r['indicadores']], [('mes','Periodo'),('modelo','Modelo'),('nivel','Nivel'),('indicador','Indicador'),('valor','Valor'),('referencia','Referencia'),('estado','Estado'),('tipo','Tipo'),('accion','Acción')])}</details></section>
 </main><footer>Generado {_txt(fecha)} · Reportes validados con contrato C3 · Estilo verde/blanco inspirado en URP, sin uso de logotipo oficial</footer></body></html>"""
+    # Vista ejecutiva orientada a decisiones, generada desde JSON C3 validados.
+    from .tablero_negocio import construir_tablero_negocio
+    html = construir_tablero_negocio(reportes, html)
     salida.parent.mkdir(parents=True, exist_ok=True)
     salida.write_text(html, encoding="utf-8")
     return salida
