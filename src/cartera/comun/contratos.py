@@ -13,7 +13,7 @@ ESTADOS = {"verde", "ambar", "rojo", "sin_dato"}
 TIPOS = {"directo", "temprana", "preventiva"}
 # C4: alertas tempranas derivadas de C3 (un JSON por mes, junto al monitoreo)
 CAMPOS_ALERTA = ["periodo", "modelo", "nivel", "indicador", "segmento", "tipo", "valor_observado",
-                 "referencia", "umbral_aplicado", "severidad", "motivo", "accion_recomendada"]
+                 "referencia", "umbral_aplicado", "severidad", "motivo", "accion_recomendada", "fuente_config"]
 SEVERIDADES = {"alta", "media"}
 
 
