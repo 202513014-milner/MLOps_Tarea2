@@ -1,4 +1,4 @@
-﻿"""Identidad reproducible de cohortes para comparaciones D21."""
+"""Identidad reproducible de cohortes para comparaciones D21."""
 import hashlib
 import json
 
