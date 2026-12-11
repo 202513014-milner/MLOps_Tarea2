@@ -348,7 +348,9 @@ El campeón vigente es Random Forest, seleccionado por el menor MAE promedio de 
 
 ## Modelo fuga
 
-CatBoost calibrado con 10 variables, registrado en MLflow como `cartera-fuga` (alias `champion`). En p9: AUC 0.762 y 66.3 % del interés en riesgo capturado en el 20 % superior.
+CatBoost calibrado con 10 variables, registrado en MLflow como `cartera-fuga` v4 (alias `champion`). En p9: AUC 0.762 y 66.3 % del interés en riesgo capturado en el 20 % superior.
+
+Desde el Proyecto Final, cada nuevo entrenamiento registra su versión con el alias `challenger` y **no mueve `champion`**: la promoción queda reservada a D21 + aprobación humana.
 
 ### Cómo ejecutarlo
 
@@ -356,10 +358,10 @@ CatBoost calibrado con 10 variables, registrado en MLflow como `cartera-fuga` (a
 2. Levantar los servicios: `docker compose up -d`.
 3. En Airflow (http://localhost:8080) lanzar `fuga_training_pipeline`.
    - Sin parámetros: corrida real (15 trials, 100 % de compradores).
-   - Prueba rápida: `{"n_trials": 1, "sample_fraction": 0.1}`; registra en `cartera-fuga-prueba` y no toca el campeón.
+   - Prueba rápida: `{"n_trials": 1, "sample_fraction": 0.1}`; registra en `cartera-fuga-prueba`.
 4. Revisar `reports/data/fuga_reporte.md` y el modelo en MLflow (http://localhost:5000).
 
-Pruebas: `python -m pytest tests/test_fuga.py`.
+Pruebas: `python -m pytest tests/test_fuga.py tests/test_fuga_training_safety.py tests/test_fuga_cohorte.py`.
 
 ### Archivos
 
@@ -395,3 +397,34 @@ La probabilidad de propensión se corrige en inferencia porque el modelo se entr
 3. Repetir para p8 a p12 **en orden**, esperando que termine el monitoreo anterior (la migración y la tendencia usan el historial).
 
 Un mes nuevo (p13) se procesa igual: copiar sus CSV y lanzar el DAG con `{"mes": "p13"}`.
+
+## Proyecto Final: champion/challenger, alertas y aprobación
+
+Contratos completos: [`docs/contrato_integracion_v1.md`](docs/contrato_integracion_v1.md). Detalle de D20/D21: [`docs/persona1_d20_d21.md`](docs/persona1_d20_d21.md).
+
+**Flujo.** Monitoreo mensual (C3) → alertas tempranas (C4) → D20 decide si conviene preparar un challenger → el entrenamiento registra la nueva versión como `challenger` → D21 compara champion y challenger sobre los mismos periodos OOT y la misma cohorte → si cumple, queda `pendiente_aprobacion` → la promoción exige autorización humana verificable.
+
+| Componente | Archivo | Salida |
+|---|---|---|
+| Monitoreo (C3) | `src/cartera/monitoreo.py` | `reports/data/monitoreo_<periodo>.json` |
+| Alertas tempranas (C4) | `src/cartera/alertas.py` | `reports/data/alertas_tempranas_<periodo>.json` |
+| D20 · gatillo | `src/cartera/politicas_challenger.py` | `reports/data/decision_d20_<periodo>.json` |
+| D21 · comparación | `src/cartera/comparar_challenger.py`, `src/cartera/cohortes.py` | decisión `rechazado` / `pendiente_aprobacion` |
+| Entrada D21 de fuga | `scripts/entrada_d21_fuga.py` | `data/output/fuga/<corrida>/entrada_d21.json` |
+| Registro y promoción | `src/cartera/registro_challenger.py` | alias `challenger`; promoción y rollback controlados |
+
+**Alertas tempranas.** Se derivan de C3 sin recalcular nada: todo indicador en ámbar o rojo (incluidas las preventivas por tendencia) pasa a una alerta con severidad `media`/`alta`, valor observado, referencia, umbral, motivo, acción recomendada y la sección de configuración de la que sale el umbral. Se generan al terminar cada monitoreo; el tablero no las lee.
+
+**D21 para fuga.** Para cada periodo OOT exige: mismo `n` y mismo `cohorte_hash` (SHA-256 de `partition` + `key_value` de las filas evaluadas); mejora de `captura_interes` (top 20 %) de al menos **0.01 absoluto**; AUC del challenger ≥ champion; y O/E del challenger entre 0.8 y 1.2. Para preparar la entrada del champion vigente:
+
+```bash
+python -m scripts.entrada_d21_fuga --run fuga-af878e39e1f7cde1
+```
+
+**Resguardos.** Ningún pipeline de entrenamiento mueve `champion` (monto: `tests/test_monto_training_dag_safety.py`; fuga: `tests/test_fuga_training_safety.py`). `promover_challenger()` solo actúa con D21 `pendiente_aprobacion`, un aprobador identificado y un verificador de autorización que devuelva `True`.
+
+### Limitaciones
+
+- **D21 integrado solo para fuga.** Monto y propensión no generan todavía una evaluación pareada champion/challenger sobre la misma cohorte ni `cohorte_hash`.
+- **Aprobación humana.** No hay verificador de autorización real ni DAG de aprobación, por lo que la promoción permanece bloqueada. El botón del tablero no está conectado.
+- El champion de fuga (v4) se entrenó antes de `cohorte_hash`; su entrada D21 recalcula la huella con el `dataset.joblib` de la misma corrida y verifica que el número de filas coincida.

@@ -116,3 +116,18 @@ def test_modo_real_rechaza_json_simulado(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="no puede usar reportes simulados"):
         tablero.generar(cfg)
     assert not (tmp_path / "tablero_real.html").exists()
+
+def test_tablero_ignora_decision_d20(tmp_path):
+    cfg = _config_local(tmp_path)
+    entrada = Path(cfg["cartera_tablero"]["entrada"])
+    _guardar(
+        entrada,
+        simulados.monitoreo(mes="p8", seed=8),
+        "monitoreo_p8.json",
+    )
+    (entrada / "decision_d20_p8.json").write_text(
+        json.dumps({"mes": "p8", "gatillo": "preparar_challenger"}),
+        encoding="utf-8",
+    )
+    salida = tablero.generar(cfg)
+    assert salida.is_file()

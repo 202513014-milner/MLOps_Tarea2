@@ -5,6 +5,13 @@ from pathlib import Path
 
 import pandas as pd
 
+from src.cartera.comun.validacion import (
+    validar_cohorte_exacta,
+    validar_esquema_compatible,
+    validar_meses_consecutivos,
+    validar_particion,
+)
+
 LLAVES = ["key_value", "partition"]
 
 
@@ -12,16 +19,34 @@ def meses_disponibles(input_dir):
     """Meses con archivo base, en orden numérico (sirve para p13, p14...)."""
     nums = [int(m.group(1)) for f in Path(input_dir).glob("p*_extrac.csv")
             if (m := re.fullmatch(r"p(\d+)_extrac\.csv", f.name))]
-    return [f"p{n}" for n in sorted(nums)]
+    meses = [f"p{n}" for n in sorted(nums)]
+    validar_meses_consecutivos(meses)
+    _validar_esquemas_mensuales(Path(input_dir), meses)
+    return meses
 
 
-def _unir(base, ruta, nombre):
+def _validar_esquemas_mensuales(root, meses):
+    """Compara encabezados por familia sin cargar el contenido de los CSV."""
+    for familia in ("extrac", "data_extra", "targets_extra"):
+        particiones = {}
+        for mes in meses:
+            ruta = root / f"{mes}_{familia}.csv"
+            if ruta.is_file():
+                particiones[mes] = pd.read_csv(ruta, nrows=0)
+        if len(particiones) > 1:
+            validar_esquema_compatible(particiones)
+
+
+def _unir(base, ruta, nombre, mes, familia):
     extra = pd.read_csv(ruta)
-    if extra.duplicated(LLAVES).any():
-        raise ValueError(f"{nombre}: llave repetida")
+    validar_particion(extra, mes, familia=familia)
     repetidas = [c for c in extra if c in base and c not in LLAVES]
     if repetidas:
         raise ValueError(f"{nombre}: columnas que ya están en la base: {repetidas}")
+    # El contrato del diccionario exige igualdad exacta de cohortes en cada
+    # archivo extra. Una unión left detecta faltantes de extra, pero descartaría
+    # silenciosamente filas que solo existan en extra.
+    validar_cohorte_exacta(base, extra, nombre)
     out = base.merge(extra, on=LLAVES, how="left", validate="one_to_one", indicator=True)
     sin_par = int((out.pop("_merge") != "both").sum())
     if sin_par:
@@ -34,8 +59,8 @@ def cargar_particion(input_dir, mes, con_targets=True, con_extra=True):
     mes = f"p{mes}" if isinstance(mes, int) else mes
     root = Path(input_dir)
     df = pd.read_csv(root / f"{mes}_extrac.csv")
-    if df.duplicated(LLAVES).any():
-        raise ValueError(f"{mes}_extrac.csv: llave repetida")
+    # Validar antes de quitar targets: los CSV de inferencia pueden no tenerlo.
+    validar_particion(df, mes, familia="extrac", exigir_target=con_targets)
     if not con_targets:
         df = df.drop(columns=["target", "target_venta_1"], errors="ignore")
     for activo, sufijo in ((con_extra, "data_extra"), (con_targets, "targets_extra")):
@@ -43,7 +68,7 @@ def cargar_particion(input_dir, mes, con_targets=True, con_extra=True):
             continue
         ruta = root / f"{mes}_{sufijo}.csv"
         if ruta.is_file():
-            df = _unir(df, ruta, ruta.name)
+            df = _unir(df, ruta, ruta.name, mes, sufijo)
         else:
             warnings.warn(f"Falta {ruta.name}: se continúa sin esas columnas")
     return df

@@ -72,7 +72,7 @@ def _config(cfg):
 def _cargar(directorio):
     if not directorio.is_dir():
         raise FileNotFoundError(f"No existe la carpeta: {directorio}")
-    archivos = sorted(directorio.glob("*.json"))
+    archivos = sorted(directorio.glob("monitoreo_*.json"))
     if not archivos:
         raise FileNotFoundError(f"No hay JSON en: {directorio}")
     reportes, meses = [], set()

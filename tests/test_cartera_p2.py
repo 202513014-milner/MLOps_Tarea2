@@ -50,7 +50,8 @@ def test_flujo_completo_con_mes_nuevo(tmp_path):
         n = 600
         base = pd.DataFrame({"key_value": [f"k{i}" for i in range(n)], "partition": f"p{m}",
                              "monto": rng.integers(1000, 40000, n), "ingreso_neto": rng.normal(3000, 500, n),
-                             "target": rng.binomial(1, .5, n)})
+                             "target": rng.binomial(1, .5, n),
+                             "p_fecinformacion": f"{2025 + (m - 1) // 12}{(m - 1) % 12 + 1:02d}01"})
         base.to_csv(tmp_path / f"p{m}_extrac.csv", index=False)
         ll = base[["key_value", "partition"]]
         ll.assign(x=1).to_csv(tmp_path / f"p{m}_data_extra.csv", index=False)

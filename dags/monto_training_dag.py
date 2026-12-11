@@ -1,7 +1,7 @@
 """Entrenamiento y registro del modelo 2 (monto de adquisición) para P4.
 
-Se ejecuta dentro de la misma imagen Docker que Airflow y registra el modelo como
-``cartera-monto@champion``, el nombre que consume la inferencia de la cartera.
+Se ejecuta dentro de la misma imagen Docker que Airflow y registra un candidato.
+No mueve el alias ``champion``; la promoción debe pasar por D21 y aprobación humana.
 """
 import os
 import sys
@@ -10,7 +10,6 @@ from pathlib import Path
 
 import yaml
 from airflow import DAG
-from airflow.models.param import Param
 from airflow.operators.python import PythonOperator
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -26,7 +25,7 @@ def _leer_yaml(path):
 
 
 def _entrenar_monto(**context):
-    """Entrena, registra la versión y mueve el alias del modelo de monto."""
+    """Entrena y registra una versión candidata sin mover el alias champion."""
     cfg = _leer_yaml(MONTO_CONFIG_PATH)
     common = _leer_yaml(COMMON_CONFIG_PATH)
 
@@ -50,7 +49,8 @@ def _entrenar_monto(**context):
         "enabled": True,
         "registered_model_name": modelo_cartera["registry_name"],
         "alias": modelo_cartera["alias"],
-        "promote_champion": bool(context.get("params", {}).get("promote_champion", True)),
+        # El DAG de entrenamiento nunca promueve. La promoción se reserva al flujo D21.
+        "promote_champion": False,
     })
     if not (os.environ.get("MLFLOW_TRACKING_URI") or cfg["mlflow"].get("tracking_uri")):
         raise RuntimeError("El DAG requiere MLFLOW_TRACKING_URI; en Compose debe ser http://mlflow:5000")
@@ -76,7 +76,7 @@ def _entrenar_monto(**context):
 
 with DAG(
     dag_id="monto_training_pipeline",
-    description="Entrena y registra monto; puede promover cartera-monto@champion",
+    description="Entrena y registra un candidato de monto; no promueve el alias champion",
     schedule=None,
     start_date=datetime(2026, 10, 1),
     catchup=False,
@@ -87,10 +87,7 @@ with DAG(
         "retry_delay": timedelta(seconds=60),
         "execution_timeout": timedelta(hours=6),
     },
-    params={
-        "promote_champion": Param(True, type="boolean",
-                                   description="El DAG registra el candidato aprobado bajo el alias champion."),
-    },
+    params={},
     tags=["p4", "cartera", "monto", "training"],
     doc_md=__doc__,
 ) as dag:

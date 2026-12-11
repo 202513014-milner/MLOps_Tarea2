@@ -22,6 +22,7 @@ import pandas as pd
 import yaml
 from sklearn.metrics import roc_auc_score
 
+from src.cartera.cohortes import huella_cohorte
 from src.cartera.comun import datos
 from src.evaluation import obtener_scores
 from src.fuga.modelo import ModeloFugaCalibrado, ajustar_calibrador, puntaje
@@ -365,7 +366,9 @@ def backtesting(cfg, key):
         sin = obtener_scores(modelo.pipeline, df[cols])
         interes = interes_en_riesgo(df)
         auc = float(roc_auc_score(y, p))
-        fila = {"mes": mes, "n": len(df), "auc": auc, "decay_percent": calcular_decay(ref, auc),
+        # Huella de las filas evaluadas este mes: D21 exige que champion y challenger coincidan.
+        fila = {"mes": mes, "n": len(df), "cohorte_hash": huella_cohorte(df),
+                "auc": auc, "decay_percent": calcular_decay(ref, auc),
                 "tasa_real": float(y.mean()), "prob_media": float(p.mean()),
                 "prob_media_sin_calibrar": float(sin.mean()) if hasattr(modelo.pipeline, "predict_proba") else None,
                 **{f"captura_top_{int(f * 100)}": captura_interes(y, p * interes, interes, f)
@@ -376,7 +379,12 @@ def backtesting(cfg, key):
     _escribir(d / "backtesting.json", {"auc_validacion": ref, "meses": filas})
 
 
+# Alias que asigna el entrenamiento de fuga. Nunca es "champion": la promoción la hace el DAG de aprobación.
+ALIAS_CANDIDATO = "challenger"
+
+
 def register_champion(cfg, key):
+    """Registra el modelo entrenado como candidato (alias challenger) sin promoverlo a champion."""
     d = _dir(cfg, key)
     nombre = _leer(d / "get_best_model.json")["campeon"]
     perf = _leer(d / "train.json")[nombre]["performance"]
@@ -385,12 +393,14 @@ def register_champion(cfg, key):
     with _rastreo(cfg, "register_champion", key) as run:
         import mlflow.sklearn
         client = mlflow.MlflowClient()
+        # No se lee ni se mueve el alias champion: la promoción se reserva a D21 + aprobación humana.
         try:
-            actual = client.get_model_version_by_alias(registro, meta["alias"])
+            previas = [v for v in client.search_model_versions(f"name='{registro}'")
+                       if v.tags.get("run_key") == key]
         except mlflow.exceptions.MlflowException:
-            actual = None
-        if actual is not None and actual.tags.get("run_key") == key:
-            version = actual.version
+            previas = []
+        if previas:
+            version = max(previas, key=lambda v: int(v.version)).version
         else:
             mlflow.set_tag("algoritmo_campeon", nombre)
             mlflow.log_metrics({k: v for k, v in perf.items() if v is not None})
@@ -405,9 +415,9 @@ def register_champion(cfg, key):
             for k, v in {"run_key": key, "algoritmo": nombre, "codigo_fuga_hash": hash_codigo(),
                          "data_hash": _leer(d / "validate_data.json")["data_hash"]}.items():
                 client.set_model_version_tag(registro, version, k, v)
-            client.set_registered_model_alias(registro, meta["alias"], version)
+            client.set_registered_model_alias(registro, ALIAS_CANDIDATO, version)
         run_id = run.info.run_id
-    _escribir(d / "register_champion.json", {"registro": registro, "alias": meta["alias"],
+    _escribir(d / "register_champion.json", {"registro": registro, "alias": ALIAS_CANDIDATO,
                                              "version": str(version), "run_id": run_id})
 
 
@@ -420,7 +430,7 @@ def generate_report(cfg, key):
     L = ["# Modelo de fuga (cancela_3m)", ""]
     if cfg["modo_prueba"]:
         L += ["**CORRIDA DE PRUEBA: estas métricas no se reportan.**", ""]
-    L += [f"Campeón: **{best['campeon']}** | registro `{reg['registro']}` v{reg['version']} | "
+    L += [f"Campeón: **{best['campeon']}** | registro `{reg['registro']}` v{reg['version']} (@{reg.get('alias', ALIAS_CANDIDATO)}, pendiente de D21 y aprobación) | "
           f"{info['n_columnas']} variables | corrida `{key}`", "",
           "## Validación temporal (p4, p5, p6)", "",
           "Cortes con rezago de 3 meses: " + "; ".join(f"{', '.join(e)} → {v}" for e, v in cortes(cfg)) + ".", "",

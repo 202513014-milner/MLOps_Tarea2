@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from src.cartera import comun_io as io
-from src.cartera import inferencia, metricas as mt
+from src.cartera import alertas, inferencia, metricas as mt
 from src.cartera.comun import contratos, datos
 
 # Runbook: indicador -> (acción en ámbar, acción en rojo). Ver docs/decisiones_diseno.md
@@ -465,7 +465,8 @@ def monitorear_mes(cfg, mes, modelos=None, reintentos=0):
     met.update(inferencia_segundos=inferencia_op["segundos"], monitoreo_segundos=segundos,
                monitoreo_cpu_segundos=cpu_segundos, monitoreo_ram_max_mb=operativo["ram_max_mb"],
                reintentos=reintentos + (inferencia_op["reintentos"] or 0))
-    io.registrar(cfg, "monitoreo", f"monitoreo_{mes}", tags, met, [ruta])
+    ruta_alertas = alertas.generar_alertas(cfg, mes)
+    io.registrar(cfg, "monitoreo", f"monitoreo_{mes}", tags, met, [ruta, ruta_alertas])
     return ruta
 
 
