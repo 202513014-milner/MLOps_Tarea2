@@ -105,7 +105,7 @@ def comparar_challenger(
             oe_b = _numero(cb[mes], "oe")
             mejora = b - a
             bien = (mejora >= float(margen) and auc_b >= auc_a and
-                    0.8 <= oe_b <= 1.2)
+                    float(pol.get("ratio_oe_min", 0.8)) <= oe_b <= float(pol.get("ratio_oe_max", 1.2)))
             cumple = cumple and bien
             evidencias.append({"mes": mes, "captura_champion": a, "captura_challenger": b,
                                "mejora_captura": round(mejora, 6), "auc_champion": auc_a,
