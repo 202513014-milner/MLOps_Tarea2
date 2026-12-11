@@ -38,6 +38,7 @@ def test_campos_vienen_de_c3_sin_recalcular():
     assert rojo["modelo"] == "fuga" and rojo["indicador"] == "psi_score"
     assert rojo["valor_observado"] == 0.3 and rojo["referencia"] == 0.1
     assert rojo["umbral_aplicado"] == 0.25 and rojo["accion_recomendada"] == "Revisar"
+    assert rojo["fuente_config"] == "config/config.yaml#cartera_monitoreo"
     preventiva = next(a for a in doc["alertas"] if a["tipo"] == "preventiva")
     assert "Tendencia" in preventiva["motivo"]
 

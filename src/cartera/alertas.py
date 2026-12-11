@@ -10,6 +10,8 @@ from pathlib import Path
 from src.cartera import comun_io as io
 from src.cartera.comun import contratos
 
+# Los umbrales que usa el monitoreo C3 se leen de esta sección de la configuración.
+FUENTE_CONFIG = "config/config.yaml#cartera_monitoreo"
 SEVERIDAD = {"rojo": "alta", "ambar": "media"}
 ORDEN = {"alta": 0, "media": 1}
 
@@ -42,6 +44,7 @@ def derivar_alertas(rep, fuente=None):
             "severidad": SEVERIDAD[i["estado"]],
             "motivo": _motivo(i),
             "accion_recomendada": i["accion"],
+            "fuente_config": FUENTE_CONFIG,
         })
     alertas.sort(key=lambda a: (ORDEN[a["severidad"]], a["modelo"], a["indicador"], a["segmento"]))
     doc = {"periodo": rep["mes"], "fuente": fuente or f"monitoreo_{rep['mes']}.json",
