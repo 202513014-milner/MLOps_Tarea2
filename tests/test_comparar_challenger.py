@@ -1,5 +1,7 @@
 import copy
 import pytest
+import pandas as pd
+from src.cartera.cohortes import huella_cohorte
 import yaml
 from src.cartera.comparar_challenger import comparar_challenger
 
@@ -15,7 +17,13 @@ def mod(version, rows):
 
 
 def corte(mes, n=200, **metricas):
-    return {"mes": mes, "n": n, "evaluacion_oot": True,
+    clientes = pd.DataFrame({
+        "partition": [mes] * n,
+        "key_value": [str(i) for i in range(n)],
+    })
+    return {"mes": mes, "n": n,
+            "cohorte_hash": huella_cohorte(clientes),
+            "evaluacion_oot": True,
             "target_maduro": True, **metricas}
 
 
@@ -91,3 +99,30 @@ def test_fuga_lee_umbral_oe_desde_config(cfg):
     del politica['ratio_oe_min']
     del politica['ratio_oe_max']
     assert comparar_challenger('fuga', a, b, config)['decision'] == 'pendiente_aprobacion'
+
+def test_rechaza_huellas_diferentes(cfg):
+    a = mod(1, [corte("p9", mae=1500)])
+    b = mod(2, [corte("p9", mae=1400)])
+    otros = pd.DataFrame({
+        "partition": ["p9"] * 200,
+        "key_value": [str(i + 1000) for i in range(200)],
+    })
+    b["periodos"][0]["cohorte_hash"] = huella_cohorte(otros)
+    with pytest.raises(ValueError, match="Cohortes diferentes"):
+        comparar_challenger("monto", a, b, cfg)
+
+
+def test_rechaza_huella_ausente(cfg):
+    a = mod(1, [corte("p9", mae=1500)])
+    b = mod(2, [corte("p9", mae=1400)])
+    del b["periodos"][0]["cohorte_hash"]
+    with pytest.raises(ValueError, match="Huella de cohorte ausente"):
+        comparar_challenger("monto", a, b, cfg)
+
+
+def test_rechaza_formato_huella_invalido(cfg):
+    a = mod(1, [corte("p9", mae=1500)])
+    b = mod(2, [corte("p9", mae=1400)])
+    b["periodos"][0]["cohorte_hash"] = "hash_invalido"
+    with pytest.raises(ValueError, match="Formato SHA-256"):
+        comparar_challenger("monto", a, b, cfg)
