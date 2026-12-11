@@ -5,6 +5,9 @@ validate_data → prepare_data → hpo.<9 modelos> → select_hpo → train → 
 
 Prueba rápida: lanzar con {"n_trials": 1, "sample_fraction": 0.1} (registra en cartera-fuga-prueba).
 Corrida real: lanzar sin parámetros (15 trials, 100 % de compradores).
+
+No mueve el alias ``champion``: registra la versión como ``challenger``; la promoción
+debe pasar por D21 y aprobación humana.
 """
 import os
 import sys
