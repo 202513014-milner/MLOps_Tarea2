@@ -459,6 +459,8 @@ cartera_challenger:
       ventana_entrenamiento_meses: 6
       metrica_negocio: captura_interes
       mejora_minima_negocio: null  # pendiente de acuerdo, NO promover sin fijarla
+      ratio_oe_min: 0.8
+      ratio_oe_max: 1.2
   aprobacion:
     modo: manual
     reemplazo_automatico: false

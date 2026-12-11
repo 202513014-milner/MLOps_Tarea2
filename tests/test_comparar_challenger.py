@@ -71,3 +71,23 @@ def test_rechaza_poblaciones_distintas(cfg):
     b = mod(2, [corte('p9', mae=1400, n=199)])
     with pytest.raises(ValueError, match='Poblaciones'):
         comparar_challenger('monto', a, b, cfg)
+
+
+def test_fuga_lee_umbral_oe_desde_config(cfg):
+    a = mod(4, [corte('p9', captura_interes=.50, auc=.75)])
+    b = mod(5, [corte('p9', captura_interes=.60, auc=.77, oe=1.10)])
+
+    config = copy.deepcopy(cfg)
+    politica = config['cartera_challenger']['aceptacion']['fuga']
+    politica['mejora_minima_negocio'] = .005
+
+    politica['ratio_oe_min'] = .95
+    politica['ratio_oe_max'] = 1.05
+    assert comparar_challenger('fuga', a, b, config)['decision'] == 'rechazado'
+
+    politica['ratio_oe_max'] = 1.15
+    assert comparar_challenger('fuga', a, b, config)['decision'] == 'pendiente_aprobacion'
+
+    del politica['ratio_oe_min']
+    del politica['ratio_oe_max']
+    assert comparar_challenger('fuga', a, b, config)['decision'] == 'pendiente_aprobacion'
