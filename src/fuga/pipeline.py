@@ -22,6 +22,7 @@ import pandas as pd
 import yaml
 from sklearn.metrics import roc_auc_score
 
+from src.cartera.cohortes import huella_cohorte
 from src.cartera.comun import datos
 from src.evaluation import obtener_scores
 from src.fuga.modelo import ModeloFugaCalibrado, ajustar_calibrador, puntaje
@@ -365,7 +366,9 @@ def backtesting(cfg, key):
         sin = obtener_scores(modelo.pipeline, df[cols])
         interes = interes_en_riesgo(df)
         auc = float(roc_auc_score(y, p))
-        fila = {"mes": mes, "n": len(df), "auc": auc, "decay_percent": calcular_decay(ref, auc),
+        # Huella de las filas evaluadas este mes: D21 exige que champion y challenger coincidan.
+        fila = {"mes": mes, "n": len(df), "cohorte_hash": huella_cohorte(df),
+                "auc": auc, "decay_percent": calcular_decay(ref, auc),
                 "tasa_real": float(y.mean()), "prob_media": float(p.mean()),
                 "prob_media_sin_calibrar": float(sin.mean()) if hasattr(modelo.pipeline, "predict_proba") else None,
                 **{f"captura_top_{int(f * 100)}": captura_interes(y, p * interes, interes, f)
