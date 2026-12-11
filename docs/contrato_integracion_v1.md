@@ -79,9 +79,11 @@ Decisiones:
 D20 decide si corresponde preparar un challenger.
 No ejecuta entrenamiento ni modifica el champion.
 
-## 5. D21 — Comparación técnica (implementación parcial)
+## 5. D21 - Comparación técnica
 
-Fuente: src/cartera/comparar_challenger.py
+Fuentes:
+- src/cartera/comparar_challenger.py
+- src/cartera/cohortes.py
 
 Entrada:
 - modelo
@@ -89,14 +91,64 @@ Entrada:
 - challenger: version, run_id y periodos
 - cfg: políticas de aceptación
 
-Cada periodo contiene:
-mes, n, evaluacion_oot, target_maduro y métricas aplicables.
+Cada periodo debe contener:
+- mes
+- n
+- cohorte_hash
+- evaluacion_oot
+- target_maduro
+- métricas aplicables según el modelo
 
-La comparación exige periodos OOT y cantidades
-de observaciones equivalentes.
+### 5.1 Validaciones implementadas
 
-Pendiente: verificar igualdad de cohortes mediante
-identificadores o huellas reproducibles de los registros.
+D21 exige los mismos periodos OOT, cantidades de
+observaciones equivalentes, target maduro y huellas
+SHA-256 idénticas entre champion y challenger.
+
+La función huella_cohorte() calcula una huella
+reproducible utilizando partition y key_value.
+
+La normalización de identificadores numéricos
+se desarrolla en feat/pf-d21-normalizacion:
+- 101 y 101.0 representan el mismo identificador.
+- Los identificadores de texto conservan sus ceros iniciales.
+- Se rechazan identificadores numéricos no enteros.
+- Se rechazan duplicados después de normalizar.
+
+Esta normalización requiere integración mediante PR.
+
+### 5.2 Regla para generar cohorte_hash
+
+La huella se calcula sobre las filas efectivamente
+evaluadas, después de aplicar los filtros del modelo.
+
+Champion y challenger deben evaluarse sobre la misma
+cohorte por periodo OOT.
+
+La generación debe emplear el mismo procedimiento
+de normalización, ordenamiento y cálculo SHA-256.
+
+Los identificadores deben conservarse desde su origen.
+Si la lectura de CSV elimina ceros iniciales, la huella
+no puede recuperarlos posteriormente.
+
+La coincidencia entre huellas proporcionadas no demuestra
+por sí sola su procedencia. Esta debe vincularse con los
+registros reales de evaluación.
+
+### 5.3 Integración pendiente por modelo
+
+- Fuga: Kimberly incorporará cohorte_hash al
+  backtesting real.
+- Monto: coordinar con Milner la generación de
+  cohorte_hash sobre los compradores efectivamente evaluados.
+- Propensión: responsable de integración por confirmar.
+
+Hasta completar estas conexiones, D21 no dispone de
+evidencia de cohorte generada automáticamente para
+todos los modelos.
+
+### 5.4 Salida de D21
 
 Salida existente:
 modelo, periodos_oot, champion_version, champion_run_id,
@@ -111,8 +163,10 @@ Decisiones:
 Persistencia propuesta:
 reports/data/decision_d21_<periodo>.json
 
-No se genera un archivo si no existe una comparación válida.
-La escritura de esta salida todavía requiere integración.
+La escritura automática de esta salida todavía
+requiere integración.
+
+D21 no modifica directamente el alias champion de MLflow.
 
 ## 6. Alertas tempranas (propuesta)
 
