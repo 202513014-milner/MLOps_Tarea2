@@ -341,6 +341,8 @@ De esta manera, el monitoreo de MLOps se vincula directamente con los objetivos 
 
 ## CT del modelo de fuga (Integrante 2)
 
+- **Resguardo del entrenamiento de fuga:** `register_champion` registra la versión entrenada con el alias `challenger` y no lee ni modifica el alias `champion`. La promoción queda reservada al DAG de aprobación, que requiere la decisión de D21 y una autorización humana verificable. El test `tests/test_fuga_training_safety.py` verifica que el pipeline no asigne el alias `champion`.
+
 Diseño explicado, **sin implementar**.
 
 | Aspecto | Decisión | Justificación | Alternativa descartada |
