@@ -1,6 +1,6 @@
 # Contrato de integración v1 — Proyecto Final MLOps
 
-Estado: PROPUESTA PARA REVISIÓN DEL EQUIPO
+Estado: ACORDADO POR EL EQUIPO (versión de entrega). Las limitaciones están en las secciones 5.3, 7 y 9.
 
 ## 1. Objetivo
 
@@ -136,17 +136,24 @@ La coincidencia entre huellas proporcionadas no demuestra
 por sí sola su procedencia. Esta debe vincularse con los
 registros reales de evaluación.
 
-### 5.3 Integración pendiente por modelo
+### 5.3 Estado de integración por modelo
 
-- Fuga: Kimberly incorporará cohorte_hash al
-  backtesting real.
-- Monto: coordinar con Milner la generación de
-  cohorte_hash sobre los compradores efectivamente evaluados.
-- Propensión: responsable de integración por confirmar.
+- Fuga (integrado): el backtesting publica `cohorte_hash` por mes,
+  calculado sobre las filas evaluadas (PR #25), y
+  `scripts/entrada_d21_fuga.py` arma la entrada de D21 desde una
+  corrida (PR #28). El champion vigente (v4, corrida
+  `fuga-af878e39e1f7cde1`) ya tiene su entrada con p7–p9.
+  Política: `mejora_minima_negocio = 0.01` absoluto sobre
+  `captura_interes` (top 20 %), en cada periodo (PR #29).
+- Monto (limitación): `backtesting_p7_p12.csv` tiene métricas
+  agregadas, pero no las llaves para calcular `cohorte_hash` y solo
+  evalúa al candidato. Falta evaluar champion y challenger sobre los
+  mismos compradores y periodos.
+- Propensión (limitación): falta puntuar ambas versiones sobre la
+  misma cohorte etiquetada, con `n` y `cohorte_hash`.
 
-Hasta completar estas conexiones, D21 no dispone de
-evidencia de cohorte generada automáticamente para
-todos los modelos.
+D21 está integrado de extremo a extremo solo para fuga. Monto y
+propensión quedan documentados como mejora futura.
 
 ### 5.4 Salida de D21
 
@@ -168,28 +175,37 @@ requiere integración.
 
 D21 no modifica directamente el alias champion de MLflow.
 
-## 6. Alertas tempranas (propuesta)
+## 6. C4 — Alertas tempranas (implementado)
 
-Antes de crear un contrato independiente se revisarán
-los indicadores existentes de C3.
+Fuente: `src/cartera/alertas.py`. Validador: `validar_alertas()` en
+`src/cartera/comun/contratos.py`. Responsable: Kimberly (PR #20, #23).
 
-Campos propuestos para una alerta:
-- modelo
-- periodo o fecha_corte
-- indicador
-- valor_observado
-- umbral_aplicado
-- severidad
-- motivo
-- accion_recomendada
-- fuente_config
+Se derivan de C3 sin recalcular indicadores: toda alerta es un
+indicador de `monitoreo_<periodo>.json` en ámbar o rojo, incluidas
+las alertas `preventiva`. `monitorear_mes` las genera al terminar.
 
-Archivo propuesto: alertas_tempranas.json
+Archivo: `reports/data/alertas_tempranas_<periodo>.json`. El tablero
+no lo lee (solo `monitoreo_*.json`).
 
-Pendiente: definir responsable, ruta, agrupación del JSON
-y relación con los indicadores del monitoreo.
+Documento: `periodo`, `fuente` (monitoreo de origen), `simulado`,
+`n_alertas`, `resumen` (conteo por severidad) y `alertas`.
 
-## 7. Aprobación humana (propuesta)
+Cada alerta: `periodo`, `modelo`, `nivel`, `indicador`, `segmento`,
+`tipo`, `valor_observado`, `referencia`, `umbral_aplicado`,
+`severidad` (`alta` si rojo, `media` si ámbar), `motivo`,
+`accion_recomendada` y `fuente_config`
+(`config/config.yaml#cartera_monitoreo`).
+
+## 7. Aprobación humana (control implementado, flujo pendiente)
+
+Estado: `promover_challenger()` en `src/cartera/registro_challenger.py`
+solo promueve con D21 en `pendiente_aprobacion`, un aprobador
+identificable y un `verificador_autorizacion` que devuelva `True`;
+`rollback_champion()` permite volver a la versión anterior. No existe
+todavía un verificador de autorización real ni un DAG que lo invoque,
+por lo que **la promoción permanece bloqueada**. Ningún pipeline de
+entrenamiento mueve el alias champion (monto: c98d35f; fuga: PR #22).
+Esta parte queda documentada como limitación.
 
 La aceptación técnica D21 no constituye autorización
 para modificar el alias champion.
@@ -231,12 +247,16 @@ Persona 3 — Milner:
 CI, validación de datos, documentación y protección
 del pipeline de monto.
 
-Responsabilidades por confirmar:
-- Producción de scores_mock.csv.
-- Generación de alertas_tempranas.json.
-- Implementación del DAG de aprobación.
+Asignadas durante la integración:
+- Datos simulados de scores: `simulados.py` (`scores_<mes>.csv`, validados con C2);
+  no se crea un `scores_mock.csv` aparte.
+- Alertas tempranas (C4), `cohorte_hash` y entrada D21 de fuga: Kimberly.
+- Prueba integral y documentación final: los tres.
+
+Fuera de alcance (limitaciones documentadas):
+- DAG de aprobación con autorización verificable.
 - Conexión del botón del tablero con el flujo de aprobación.
-- Prueba integral y documentación final.
+- Entradas D21 de monto y propensión.
 
 ## 9. Criterios de aceptación de integración
 
@@ -250,27 +270,37 @@ Responsabilidades por confirmar:
 - Las pruebas unitarias de Persona 1 están aprobadas.
 - El PR #18 pasó las comprobaciones de CI en su rama actual.
 
-### Controles pendientes de integración grupal
+### Controles cerrados en la integración
 
-- Confirmar que el tablero ignore decision_d20_*.json.
-- Verificar que champion y challenger usen exactamente
-  la misma cohorte, no solo la misma cantidad de registros.
-- Confirmar que los pipelines de monto y fuga no puedan
-  promocionar directamente el alias champion.
-- Implementar y verificar una autorización humana auténtica.
-- Integrar el DAG de aprobación y el mecanismo de rollback.
-- Ejecutar pruebas conjuntas en integration/proyecto-final.
+- El tablero ignora `decision_d20_*.json` (PR #19).
+- D21 verifica la misma cohorte con `cohorte_hash` (SHA-256), no
+  solo la misma cantidad (PR #24 y normalización de `key_value`).
+- Los pipelines de monto y fuga no promueven el alias champion
+  (c98d35f, PR #22).
+
+### Pendientes
+
+- Ejecutar la prueba conjunta en `integration/proyecto-final`
+  después de integrar el PR #26 (fixtures de validación de datos).
 - Confirmar pruebas, Docker y carga de DAGs en la rama integrada.
+
+### Limitaciones (fuera de alcance de la entrega)
+
+- Autorización humana auténtica y DAG de aprobación: no
+  implementados; la promoción queda bloqueada.
+- Entradas D21 de monto y propensión (ver 5.3).
 
 Estos pendientes son criterios para cerrar la integración;
 no deben presentarse como funcionalidades ya operativas.
 
-## 10. Acuerdos pendientes de la reunión
+## 10. Acuerdos tomados
 
-- Validar las rutas y campos con los módulos actuales.
-- Confirmar el esquema de scores_mock.csv.
-- Definir formato y responsable de alertas tempranas.
-- Acordar la verificación de identidad de cohortes D21.
-- Definir el mecanismo de autorización humana.
-- Asignar la conexión del botón con el DAG.
-- Establecer el orden de integración de los PR.
+- Rutas y campos: validados contra los módulos actuales (secciones 2–6).
+- Scores simulados: se usan los de `simulados.py`, que cumplen C2.
+- Alertas tempranas: formato C4 (sección 6), responsable Kimberly.
+- Identidad de cohortes en D21: `cohorte_hash` SHA-256 con `key_value` normalizado.
+- Política de fuga: `mejora_minima_negocio = 0.01` absoluto sobre
+  `captura_interes` (top 20 %), en cada periodo OOT.
+- Autorización humana, DAG de aprobación y botón del tablero: fuera de
+  alcance; la promoción permanece bloqueada (sección 7).
+- Alcance de D21: integrado para fuga; monto y propensión como limitación.
