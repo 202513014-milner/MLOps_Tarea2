@@ -32,6 +32,13 @@ def _cortes_comparables(champion: dict, challenger: dict) -> tuple[list[str], di
         na, nb = ca[mes].get("n"), cb[mes].get("n")
         if na is None or nb is None or na != nb or not isinstance(na, int) or isinstance(na, bool) or na <= 0:
             raise ValueError(f"Poblaciones de evaluación no comparables en {mes}; se requiere n idéntico y positivo")
+        ha, hb = ca[mes].get("cohorte_hash"), cb[mes].get("cohorte_hash")
+        if not isinstance(ha, str) or not isinstance(hb, str):
+            raise ValueError(f"Huella de cohorte ausente o invalida en {mes}")
+        if len(ha) != 64 or len(hb) != 64 or any(c not in "0123456789abcdef" for c in ha + hb):
+            raise ValueError(f"Formato SHA-256 invalido en {mes}")
+        if ha != hb:
+            raise ValueError(f"Cohortes diferentes en {mes}: las huellas no coinciden")
         if ca[mes].get("evaluacion_oot") is not True or cb[mes].get("evaluacion_oot") is not True:
             raise ValueError(f"El período {mes} no está marcado como evaluación fuera de entrenamiento")
         if ca[mes].get("target_maduro") is not True or cb[mes].get("target_maduro") is not True:
