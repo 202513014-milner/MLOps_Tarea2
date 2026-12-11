@@ -56,7 +56,18 @@ def test_monto_rechaza_mejora_pequena(cfg):
 def test_fuga_sin_margen_no_promueve(cfg):
     a = mod(4, [corte('p9', captura_interes=.5, auc=.75)])
     b = mod(5, [corte('p9', captura_interes=.6, auc=.77, oe=1)])
-    assert comparar_challenger('fuga', a, b, cfg)['motivo'] == 'politica_incompleta'
+    config = copy.deepcopy(cfg)
+    config['cartera_challenger']['aceptacion']['fuga']['mejora_minima_negocio'] = None
+    assert comparar_challenger('fuga', a, b, config)['motivo'] == 'politica_incompleta'
+
+
+def test_fuga_exige_un_punto_porcentual_absoluto(cfg):
+    assert cfg['cartera_challenger']['aceptacion']['fuga']['mejora_minima_negocio'] == 0.01
+    a = mod(4, [corte('p9', captura_interes=.600, auc=.75)])
+    poca = mod(5, [corte('p9', captura_interes=.605, auc=.76, oe=1)])
+    assert comparar_challenger('fuga', a, poca, cfg)['decision'] == 'rechazado'
+    suficiente = mod(5, [corte('p9', captura_interes=.615, auc=.76, oe=1)])
+    assert comparar_challenger('fuga', a, suficiente, cfg)['decision'] == 'pendiente_aprobacion'
 
 
 def test_rechaza_periodos_distintos(cfg):

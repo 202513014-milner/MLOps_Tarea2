@@ -458,7 +458,9 @@ cartera_challenger:
       meses_maduracion: 3
       ventana_entrenamiento_meses: 6
       metrica_negocio: captura_interes
-      mejora_minima_negocio: null  # pendiente de acuerdo, NO promover sin fijarla
+      # Acordado por el equipo: mejora ABSOLUTA de captura_interes (top 20 %) exigida en cada
+      # periodo OOT, misma cohorte. 0.01 = 1 p.p.; el doble de tie_tolerance (0.005).
+      mejora_minima_negocio: 0.01
       ratio_oe_min: 0.8
       ratio_oe_max: 1.2
   aprobacion:

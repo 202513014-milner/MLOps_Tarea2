@@ -342,6 +342,7 @@ De esta manera, el monitoreo de MLOps se vincula directamente con los objetivos 
 ## CT del modelo de fuga (Integrante 2)
 
 - **Resguardo del entrenamiento de fuga:** `register_champion` registra la versión entrenada con el alias `challenger` y no lee ni modifica el alias `champion`. La promoción queda reservada al DAG de aprobación, que requiere la decisión de D21 y una autorización humana verificable. El test `tests/test_fuga_training_safety.py` verifica que el pipeline no asigne el alias `champion`.
+- **Política D21 de fuga (acordada por el equipo):** un challenger de fuga solo queda `pendiente_aprobacion` si, en cada periodo OOT y sobre la misma cohorte (`n` y `cohorte_hash` iguales), mejora la captura del interés en riesgo en el top 20 % en al menos **0.01 absoluto** (1 punto porcentual), no empeora el AUC y su O/E está entre 0.8 y 1.2. El margen es el doble de `tie_tolerance` (0.005), que la selección de modelos usa para considerar empates. Se configura en `cartera_challenger.aceptacion.fuga.mejora_minima_negocio`.
 
 Diseño explicado, **sin implementar**.
 
