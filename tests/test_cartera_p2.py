@@ -46,7 +46,7 @@ def test_cada_alerta_tiene_accion():
 
 def test_flujo_completo_con_mes_nuevo(tmp_path):
     rng = np.random.default_rng(0)
-    for m in list(range(1, 8)) + [13, 12]:
+    for m in range(1, 14):
         n = 600
         base = pd.DataFrame({"key_value": [f"k{i}" for i in range(n)], "partition": f"p{m}",
                              "monto": rng.integers(1000, 40000, n), "ingreso_neto": rng.normal(3000, 500, n),

@@ -25,6 +25,17 @@ def meses_disponibles(input_dir):
     return meses
 
 
+def validar_serie_mensual(input_dir, meses):
+    """Valida continuidad y presencia de los meses solicitados en una entrada."""
+    solicitados = [str(m) if str(m).startswith("p") else f"p{m}" for m in meses]
+    validar_meses_consecutivos(solicitados)
+    disponibles = set(meses_disponibles(input_dir))
+    faltantes = sorted(set(solicitados) - disponibles)
+    if faltantes:
+        raise FileNotFoundError(f"Faltan meses solicitados: {faltantes}")
+    return solicitados
+
+
 def _validar_esquemas_mensuales(root, meses):
     """Compara encabezados por familia sin cargar el contenido de los CSV."""
     for familia in ("extrac", "data_extra", "targets_extra"):
