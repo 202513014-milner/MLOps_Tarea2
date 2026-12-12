@@ -233,6 +233,16 @@ una autorización suficiente.
 La promoción debe permanecer bloqueada hasta implementar
 un mecanismo de verificación confiable.
 
+### Por qué el tablero no tiene botón de aprobación
+
+Es una decisión de diseño. El tablero es de consulta y no incluye
+un botón para promover modelos: no hay un verificador de
+autorización ni un DAG de aprobación, y un botón sin esos controles
+no permitiría comprobar quién aprueba y aparentaría un control que
+no existe. Como siguiente paso se propone implementar la
+autorización verificable y el DAG de aprobación, y recién entonces
+evaluar un botón.
+
 ## 8. Responsabilidades propuestas
 
 Persona 1 — Rosabel:
@@ -253,7 +263,7 @@ Asignadas durante la integración:
 
 Fuera de alcance (limitaciones documentadas):
 - DAG de aprobación con autorización verificable.
-- Conexión del botón del tablero con el flujo de aprobación.
+- Botón de aprobación en el tablero (ver sección 7).
 - Entradas D21 de monto y propensión.
 
 ## 9. Criterios de aceptación de integración
@@ -298,6 +308,7 @@ Estas limitaciones quedan documentadas como fuera del alcance de la entrega y no
 - Identidad de cohortes en D21: `cohorte_hash` SHA-256 con `key_value` normalizado.
 - Política de fuga: `mejora_minima_negocio = 0.01` absoluto sobre
   `captura_interes` (top 20 %), en cada periodo OOT.
-- Autorización humana, DAG de aprobación y botón del tablero: fuera de
-  alcance; la promoción permanece bloqueada (sección 7).
+- Autorización humana y DAG de aprobación: fuera de alcance. El
+  tablero no incluye botón de aprobación; la promoción permanece
+  bloqueada (sección 7).
 - Alcance de D21: integrado para fuga; monto y propensión como limitación.
