@@ -51,9 +51,10 @@ Monto:
 - Evaluación sobre períodos y poblaciones comparables.
 
 Fuga:
-- Exige target maduro.
-- La política de mejora mínima de negocio sigue pendiente
-  de definición en la configuración actual.
+- Exige target maduro y la misma cohorte en cada periodo OOT (`n` y `cohorte_hash`).
+- `captura_interes` del top 20 % del challenger debe superar al champion por al menos `0.01` absoluto (un punto porcentual).
+- El AUC del challenger debe ser igual o superior al del champion.
+- El O/E del challenger debe estar entre `0.8` y `1.2`.
 
 Una evaluación favorable devuelve pendiente_aprobacion.
 Una evaluación desfavorable devuelve rechazado.
@@ -82,17 +83,7 @@ de identidad y aprobación humana.
 
 ## 6. Limitaciones y pendientes
 
-- Falta integrar D21 con versiones reales y métricas OOT
-  generadas sobre las mismas cohortes verificadas por ID.
-- Falta implementar una aprobación humana autenticada.
-- El modelo oficial automl-venta-financiera no fue encontrado
-  en el servidor MLflow local consultado.
-- Los DAGs originales de entrenamiento pueden tener
-  mecanismos independientes de promoción automática.
-- El reentrenamiento completo a partir de D20 todavía
-  no está orquestado.
-- El criterio de mejora mínima de fuga requiere acuerdo
-  con el equipo antes de habilitar su aceptación.
-
-Hasta cerrar estos pendientes no debe habilitarse
-la promoción desde el tablero.
+- D21 está integrado de extremo a extremo para fuga. `scripts/entrada_d21_fuga.py` prepara la entrada del champion y la comparación verifica las cohortes mediante `n` y `cohorte_hash`.
+- Monto y propensión siguen como limitaciones: falta generar entradas para evaluar champion y challenger de forma pareada sobre la misma cohorte y los mismos periodos.
+- La autorización humana autenticada y el DAG de aprobación no están implementados. Por eso la promoción de `champion` permanece bloqueada.
+- El flujo que parte de D20 y orquesta automáticamente el reentrenamiento del challenger no está implementado.
