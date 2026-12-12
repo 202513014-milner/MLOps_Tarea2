@@ -12,3 +12,6 @@ Capturas:
 - `02_docker-build.png`
 - `03_carga-dags.png`
 - `04_pr-merge-checks.png`
+
+
+Docker Compose local: se reconstruyeron y recrearon los servicios desde main (0c8ccc4). Airflow webserver, MLflow y Postgres quedaron saludables; el scheduler quedó en ejecución. Los servicios de inicialización finalizaron correctamente.
