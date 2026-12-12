@@ -109,13 +109,11 @@ La función huella_cohorte() calcula una huella
 reproducible utilizando partition y key_value.
 
 La normalización de identificadores numéricos
-se desarrolla en feat/pf-d21-normalizacion:
+está integrada (PR #24):
 - 101 y 101.0 representan el mismo identificador.
 - Los identificadores de texto conservan sus ceros iniciales.
 - Se rechazan identificadores numéricos no enteros.
 - Se rechazan duplicados después de normalizar.
-
-Esta normalización requiere integración mediante PR.
 
 ### 5.2 Regla para generar cohorte_hash
 
@@ -278,11 +276,11 @@ Fuera de alcance (limitaciones documentadas):
 - Los pipelines de monto y fuga no promueven el alias champion
   (c98d35f, PR #22).
 
-### Pendientes
+### Validación final cerrada
 
-- Ejecutar la prueba conjunta en `integration/proyecto-final`
-  después de integrar el PR #26 (fixtures de validación de datos).
-- Confirmar pruebas, Docker y carga de DAGs en la rama integrada.
+- PR #26 integró validaciones de calidad y PR #33 incorporó validaciones multimensuales.
+- El CI de `integration/proyecto-final` aprobó pruebas, build de Docker y carga de DAGs (run `48741850986`).
+- La integración se fusionó en `main` mediante el PR #32; el equipo reportó también el CI de `main` y el despliegue de Pages aprobados.
 
 ### Limitaciones (fuera de alcance de la entrega)
 
@@ -290,8 +288,7 @@ Fuera de alcance (limitaciones documentadas):
   implementados; la promoción queda bloqueada.
 - Entradas D21 de monto y propensión (ver 5.3).
 
-Estos pendientes son criterios para cerrar la integración;
-no deben presentarse como funcionalidades ya operativas.
+Estas limitaciones quedan documentadas como fuera del alcance de la entrega y no deben describirse como funcionalidades operativas.
 
 ## 10. Acuerdos tomados
 

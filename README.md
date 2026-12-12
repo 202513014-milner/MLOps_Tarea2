@@ -402,6 +402,8 @@ Un mes nuevo (p13) se procesa igual: copiar sus CSV y lanzar el DAG con `{"mes":
 
 Contratos completos: [`docs/contrato_integracion_v1.md`](docs/contrato_integracion_v1.md). Detalle de D20/D21: [`docs/persona1_d20_d21.md`](docs/persona1_d20_d21.md).
 
+CI/CD/CT: [alcance y estado de entrega](docs/cd_ct.md).
+
 **Flujo.** Monitoreo mensual (C3) → alertas tempranas (C4) → D20 decide si conviene preparar un challenger → el entrenamiento registra la nueva versión como `challenger` → D21 compara champion y challenger sobre los mismos periodos OOT y la misma cohorte → si cumple, queda `pendiente_aprobacion` → la promoción exige autorización humana verificable.
 
 | Componente | Archivo | Salida |
