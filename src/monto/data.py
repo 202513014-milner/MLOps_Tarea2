@@ -2,6 +2,7 @@
 from pathlib import Path
 import pandas as pd
 import numpy as np
+from src.cartera.comun.datos import validar_serie_mensual
 
 KEYS = ["key_value", "partition"]
 TARGET_BUY = "target"
