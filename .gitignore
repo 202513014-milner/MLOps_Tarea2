@@ -1,7 +1,6 @@
 # datos y credenciales (nunca al repositorio)
-# Ignorar las corridas excepto la seleccionada al 10%
-/data/output/runs/*
-!/data/output/runs/auto-39583d620951b9bf7e2d/
+# La corrida auto-39583d620951b9bf7e2d se conserva como evidencia; sus archivos ya están rastreados.
+# .gitignore solo afecta archivos nuevos: data/output/** los ignora salvo excepciones explícitas más abajo.
 data/input/
 .env
 .env.*
