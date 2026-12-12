@@ -419,3 +419,47 @@ El tablero ejecutivo permitirá comparar la evolución de la ganancia esperada y
 De esta manera, el CT del modelo de propensión se plantea como un proceso controlado de mejora continua, cuyo objetivo final es preservar la utilidad del modelo para la toma de decisiones comerciales.
 
 **Estado de la decisión:** propuesta de diseño pendiente de validación por el equipo. No representa un proceso de reentrenamiento automático ya implementado.
+
+
+## Proyecto Final: decisiones D20 a D24
+
+### D20: política de gatillo del challenger
+
+El gatillo se activa si el indicador principal del modelo está en rojo (propensión: caída de AUC; monto: error MAE; fuga: caída de AUC) o si hay dos indicadores directos distintos en rojo. Exige target maduro. Las alertas preventivas por sí solas no activan el entrenamiento.
+
+**Por qué:** el indicador principal es la señal directa de pérdida de desempeño, y pedir dos señales en los demás casos evita reentrenar por una señal aislada. **Evidencia:** en P8 se activó en propensión (calibración y relación variable-target); monto y fuga quedaron en seguimiento. D20 no entrena ni modifica el champion. Configuración: `config/config.yaml#cartera_challenger.disparador`.
+
+### D21: reemplazo y aceptación del challenger
+
+Champion y challenger se comparan en los mismos periodos fuera de tiempo (OOT).
+
+| Modelo | Condición de aceptación | Estado |
+|---|---|---|
+| Fuga | `captura_interes` (top 20 %) mejora al menos 0.01 absoluto en cada periodo, AUC no menor y O/E entre 0.8 y 1.2; misma cohorte (`n` y `cohorte_hash`) | Integrado |
+| Propensión | AUC mejora más de 0.005 en al menos 2 periodos y O/E entre 0.8 y 1.2 | Regla definida; falta la entrada comparable |
+| Monto | MAE ponderado al menos 1 % menor | Regla definida; falta la entrada comparable |
+
+Si cumple queda `pendiente_aprobacion`; si no, `rechazado` y se mantiene el champion. La promoción permanece bloqueada porque no hay verificador de autorización ni DAG de aprobación, y por eso el tablero no incluye botón. El modo sombra no está implementado.
+
+Para fuga, esta política (margen 0.01) reemplaza el criterio propuesto en la sección "CT del modelo de fuga".
+
+### D22: concept drift con target rezagado
+
+El concept drift es el cambio en P(y | X), aunque P(X) no cambie. Como el target llega tarde, se separan dos niveles:
+
+- **Alerta temprana (sin target):** PSI de variables y score (ámbar 0.10, rojo 0.25) y migración entre grupos (ámbar 3 puntos, rojo 6).
+- **Confirmación (con target maduro):** caída de AUC (ámbar 2 puntos, rojo 5), aumento del MAE (ámbar 10 %, rojo 25 %), desvío de O/E respecto de 1 (ámbar 0.1, rojo 0.2) y cambio en la relación variable-target.
+
+En fuga se necesitan 3 meses para conocer la cancelación; con los datos actuales P10 a P12 aún no se pueden evaluar. En P8 el AUC de propensión se mantuvo en 0.845, pero la compra real fue 4.8 % frente a 3.2 % esperado: el modelo ordenaba bien y subestimaba. El drift avisa; el desempeño real confirma.
+
+### D23: alcance del CI y limitaciones de GitHub
+
+El CI ejecuta las pruebas con pytest, construye la imagen de Airflow y valida la carga de los DAG con `DagBag`. No prueba el comportamiento con datos reales, el arranque completo del stack, la ejecución de los DAG ni la promoción de modelos.
+
+**Limitaciones de GitHub:** el runner no tiene los datos reales, GPU ni acceso al Airflow y MLflow del grupo; además hay que considerar costos por minutos y almacenamiento, exposición de datos y dependencia del proveedor. **Mitigación:** entrenamiento e inferencia corren en la plataforma del grupo y GitHub queda como repositorio y CI. No se implementó CI/CD/CT local con runner propio. Detalle: `docs/cd_ct.md`.
+
+### D24: decisión de negocio y siguiente mejora
+
+El tablero permite decidir a qué clientes ofrecer primero según la ganancia esperada y cuándo revisar antes de actuar. En P12, los grupos 1 a 3 reúnen 74 % de la ganancia esperada con 21 % de los clientes; son la primera ola propuesta, previa revisión de las alertas.
+
+**Siguiente mejora:** autorización verificable y DAG de aprobación; después, comparación pareada de propensión y monto, modo sombra y modelo de supervivencia para fuga.
