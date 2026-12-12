@@ -146,6 +146,8 @@ def construir_referencia(cfg, modelos):
 
 
 def obtener_referencia(cfg, modelos):
+    cm = cfg["cartera_monitoreo"]
+    datos.validar_serie_mensual(cfg["input_dir"], cm["referencia_meses"])
     ruta = io.dir_salida(cfg) / "referencia.json"
     versiones = {n: i["version"] for n, (_, i) in modelos.items()}
     if ruta.is_file():
